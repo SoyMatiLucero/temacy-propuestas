@@ -1,0 +1,1464 @@
+<title>Propuesta Grupo Canter</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F5EE; --surface:#EEEBE0; --surface-2:#E4E0D2; --ink:#142118; --ink-2:#4F5E51;
+  --line:#D6D1C1; --hl:#2C4A2E; --fill:#C8F24C; --on-fill:#142118; --alert:#B8321F;
+  --logo:#142118;
+  /* Mockups con la paleta de lloviznabebe.com: blanco, gris foto, texto pizarra, rosa de etiquetas y precios */
+  --m-bg:#FFFFFF; --m-surface:#F5F4F4; --m-line:#E6E3E3; --m-ink:#2A2A2A; --m-ink2:#6E6A6A; --m-accent:#CE0531; --m-accent-ink:#A8042A; --m-brand:#CE0531; --m-rosa:#FBE0E6; --m-celeste:#EFEDED; --m-btn:#2A2A2A; --m-btn-ink:#FFFFFF; --m-alert:#CE0531;
+  --sans:"Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --wrap:1180px;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#142118; --surface:#1A2B1E; --surface-2:#213526; --ink:#F7F5EE; --ink-2:#A9B5A6;
+    --line:#2C4A2E; --hl:#C8F24C; --fill:#C8F24C; --on-fill:#142118; --alert:#E6432C; --logo:#C8F24C;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#142118; --surface:#1A2B1E; --surface-2:#213526; --ink:#F7F5EE; --ink-2:#A9B5A6;
+  --line:#2C4A2E; --hl:#C8F24C; --fill:#C8F24C; --on-fill:#142118; --alert:#E6432C; --logo:#C8F24C;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.6}
+img,svg{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--hl);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* Header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{display:block;color:var(--logo);line-height:0}
+.logo-svg{height:28px;width:auto;display:block}
+footer .logo-svg{height:22px}
+.top-meta{color:var(--ink-2);font-size:.9rem;margin-left:14px}
+.top-left{display:flex;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 .95rem/1 var(--sans);padding:12px 18px;border-radius:999px;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn-fill{background:var(--fill);color:var(--on-fill)}
+.btn-line{border-color:var(--line);color:var(--ink);background:transparent}
+.btn:hover{filter:brightness(1.05)}
+.top-actions{display:flex;gap:8px;align-items:center}
+.top .sm{display:none}
+@media (max-width:640px){.top-meta{display:none}.top .btn{padding:10px 14px;font-size:.88rem}}
+@media (max-width:480px){.top .lg{display:none}.top .sm{display:inline}.top-actions{gap:6px}.top .btn{padding:9px 12px}}
+
+/* Hero */
+.hero{padding:clamp(48px,8vw,96px) 0 clamp(40px,6vw,72px)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,72px);align-items:center}
+.context{color:var(--ink-2);font-size:.95rem;margin:0 0 20px}
+h1{font-weight:600;font-size:clamp(2.6rem,6.2vw,4.8rem);line-height:1.02;letter-spacing:-.035em;margin:0 0 24px}
+h1 .hl,h2 .hl{color:var(--hl)}
+.lead{font-size:clamp(1.08rem,1.6vw,1.22rem);color:var(--ink-2);max-width:56ch;margin:0 0 32px}
+.figures{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:8px}
+.fig{padding:18px 16px 0 0}
+.fig b{display:block;font:500 clamp(1.5rem,2.6vw,2rem)/1.1 var(--mono);letter-spacing:-.02em}
+.fig span{display:block;color:var(--ink-2);font-size:.88rem;line-height:1.35;margin-top:6px}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.figures{grid-template-columns:repeat(2,1fr);row-gap:8px}}
+
+/* Atado tag (hero) */
+.tag{position:relative;background:var(--m-bg);color:var(--m-ink);border-radius:18px;padding:22px;border:1px solid var(--m-line);box-shadow:0 30px 60px -30px rgba(20,33,24,.55)}
+.tag-hole{position:absolute;top:16px;right:18px;width:14px;height:14px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--m-line)}
+.tag-head{display:flex;gap:18px;align-items:center;padding-bottom:18px;border-bottom:1px dashed var(--m-line)}
+.qr{width:96px;height:96px;flex:none;background:#fff;border-radius:8px;padding:6px;border:1px solid var(--m-line)}
+.tag-id{font:500 1.5rem/1 var(--mono);letter-spacing:-.01em}
+.tag-sub{color:var(--m-ink2);font-size:.92rem;margin-top:8px;line-height:1.4}
+.tag-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px 0;border-bottom:1px dashed var(--m-line)}
+.tag-rows div span{display:block;color:var(--m-ink2);font-size:.78rem}
+.tag-rows div b{font:500 1.15rem/1.3 var(--mono)}
+.trail{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.trail li{height:6px;border-radius:3px;background:var(--m-line);transition:background .4s}
+.trail li.done{background:color-mix(in srgb,var(--m-accent) 45%,var(--m-line))}
+.trail li.now{background:var(--m-accent)}
+.tag-status{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;font-size:.92rem}
+.tag-status strong{font-weight:600}
+.tag-status .muted{color:var(--m-ink2)}
+.pause{background:none;border:1px solid var(--m-line);color:var(--m-ink2);border-radius:999px;font:500 .78rem var(--sans);padding:5px 10px;cursor:pointer}
+
+/* Sections */
+section.block{padding:clamp(64px,9vw,112px) 0;border-top:1px solid var(--line)}
+h2{font-weight:600;font-size:clamp(1.9rem,3.6vw,2.9rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 16px;max-width:22ch}
+.intro{color:var(--ink-2);max-width:62ch;margin:0 0 44px;font-size:1.1rem}
+h3{font-weight:600;font-size:1.2rem;letter-spacing:-.01em;margin:0 0 8px;line-height:1.3}
+
+/* Problem */
+.problems{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px)}
+.problem{border-top:3px solid var(--ink);padding-top:20px}
+.problem .area{color:var(--ink-2);font-size:.9rem;margin:0 0 10px}
+.problem p{margin:0;color:var(--ink-2)}
+@media (max-width:800px){.problems{grid-template-columns:1fr}}
+
+/* Before / after */
+.ba-wrap{overflow-x:auto;margin-top:56px;border:1px solid var(--line);border-radius:14px}
+table.ba{width:100%;border-collapse:collapse;min-width:640px}
+.ba th,.ba td{text-align:left;padding:16px 20px;vertical-align:top;border-bottom:1px solid var(--line);font-size:.98rem}
+.ba thead th{font-weight:600;font-size:.9rem;color:var(--ink-2);background:var(--surface)}
+.ba tbody tr:last-child td{border-bottom:none}
+.ba td:first-child{font-weight:600;white-space:nowrap}
+.ba.q td:first-child{font-weight:500;white-space:normal}
+.ba.q td.today{white-space:nowrap;font-family:var(--mono);font-size:.9rem}
+.ba td.today{color:var(--ink-2)}
+.ba td.next{position:relative}
+.ba thead th.next-h{color:var(--ink)}
+
+/* System map */
+.map{display:grid;grid-template-columns:1fr 1.1fr 1fr;grid-template-rows:auto auto;gap:14px;align-items:stretch}
+.engine{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--surface);transition:background .2s,border-color .2s}
+.engine:hover{border-color:var(--ink-2)}
+.engine[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.engine[aria-selected="true"] .e-meta{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.engine:focus-visible{outline:2px solid var(--hl);outline-offset:3px}
+.e-name{font-weight:600;font-size:1.15rem}
+.e-meta{color:var(--ink-2);font-size:.88rem}
+.e-count{font:500 .85rem var(--mono)}
+.core{grid-column:2;grid-row:1 / span 2;border-radius:14px;border:1.5px dashed var(--hl);display:flex;flex-direction:column;justify-content:center;padding:24px;text-align:center}
+.core .e-name{font-size:1.25rem}
+.core p{margin:8px auto 0;color:var(--ink-2);font-size:.93rem;max-width:30ch}
+.e1{grid-column:1;grid-row:1}.e2{grid-column:3;grid-row:1}.e3{grid-column:1;grid-row:2}.e4{grid-column:3;grid-row:2}
+@media (max-width:820px){
+  .map{grid-template-columns:1fr 1fr}
+  .core{grid-column:1 / -1;grid-row:auto;order:-1}
+  .e1,.e2,.e3,.e4{grid-column:auto;grid-row:auto}
+}
+
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);margin-top:40px;align-items:start}
+.panel[hidden]{display:none}
+.phase-pill{display:inline-block;font-size:.85rem;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--fill);color:var(--on-fill);margin-bottom:16px}
+.caps{list-style:none;margin:20px 0 0;padding:0}
+.caps li{padding:14px 0;border-top:1px solid var(--line)}
+.caps li b{display:block;font-weight:600}
+.caps li span{color:var(--ink-2);font-size:.98rem}
+.annex-note{color:var(--ink-2);font-size:.9rem;margin-top:18px}
+@media (max-width:900px){.panel{grid-template-columns:1fr}}
+
+/* Mockups: la app de Llovizna, con su paleta */
+.screen{background:var(--m-bg);color:var(--m-ink);border-radius:20px;padding:20px;border:1px solid var(--m-line);font-size:.92rem;box-shadow:0 30px 60px -34px rgba(20,33,24,.45)}
+.phone{max-width:340px;margin:0 auto;border-radius:32px;padding:18px 16px 14px}
+.s-bar{display:flex;justify-content:space-between;color:var(--m-ink2);font:500 .78rem var(--mono);margin-bottom:14px}
+.s-bar .brand{font:600 .9rem var(--sans);color:var(--m-brand);letter-spacing:.01em}
+.s-title{display:flex;justify-content:space-between;align-items:center;background:var(--m-surface);border-radius:12px;padding:12px 14px;font-weight:600;margin-bottom:12px}
+.s-title small{font-weight:400;color:var(--m-ink2)}
+.s-note{color:var(--m-ink2);font-size:.82rem;margin:4px 2px 10px}
+.s-list{background:var(--m-surface);border-radius:12px;padding:4px 14px}
+.s-row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--m-line)}
+.s-row:last-child{border-bottom:none}
+.s-row .v{font-family:var(--mono)}
+.s-row.total{font-weight:600}
+.s-warn{margin-top:10px;border-radius:12px;padding:12px 14px;border:1px solid var(--m-rosa);background:color-mix(in srgb,var(--m-rosa) 45%,var(--m-bg))}
+.s-warn b{color:var(--m-alert)}
+.s-warn b{display:block}
+.s-warn span{color:var(--m-ink2);font-size:.85rem}
+.s-btn{display:block;text-align:center;margin-top:12px;padding:13px;border-radius:12px;font-weight:600;background:var(--m-btn);color:var(--m-btn-ink)}
+.s-btn.ghost{background:transparent;color:var(--m-ink);border:1px solid var(--m-line)}
+.s-sample{color:var(--m-ink2);font-size:.75rem;text-align:center;margin-top:12px}
+.s-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.s-table th{color:var(--m-ink2);font-weight:500;text-align:right;padding:8px 6px;border-bottom:1px solid var(--m-line)}
+.s-table th:first-child,.s-table td:first-child{text-align:left}
+.s-table td{padding:11px 6px;border-bottom:1px solid var(--m-line);text-align:right;font-family:var(--mono)}
+.s-table td:first-child{font-family:var(--sans)}
+.s-table tr:last-child td{border-bottom:none}
+.chip{display:inline-block;font:500 .74rem var(--sans);padding:3px 8px;border-radius:999px;border:1px solid var(--m-line);color:var(--m-ink2);white-space:nowrap}
+.chip.ok{background:var(--m-celeste);border-color:var(--m-celeste);color:var(--m-ink)}
+.chip.bad{background:var(--m-rosa);border-color:var(--m-rosa);color:var(--m-alert)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.kpi{background:var(--m-surface);border-radius:12px;padding:12px}
+.kpi span{display:block;color:var(--m-ink2);font-size:.75rem;line-height:1.3}
+.kpi b{display:block;font:500 1.35rem/1.2 var(--mono);margin-top:6px}
+.ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.rung{background:var(--m-surface);border-radius:12px;padding:12px;text-align:left}
+.rung span{display:block;color:var(--m-ink2);font-size:.75rem}
+.rung b{display:block;font:500 1.4rem/1.2 var(--mono);margin-top:6px}
+.rung.live{outline:1.5px solid var(--m-accent)}
+.rung.live b{color:var(--m-accent-ink)}
+.sku{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:14px 2px 10px;border-top:1px solid var(--m-line)}
+.sku:first-of-type{border-top:none;padding-top:4px}
+.sku small{color:var(--m-ink2)}
+
+/* Journey */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;counter-reset:s}
+.steps button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:14px 10px 12px;border-top:3px solid var(--line);color:var(--ink-2);font-size:.92rem;line-height:1.3}
+.steps button .n{display:block;font:500 .8rem var(--mono);margin-bottom:6px}
+.steps button.done{border-top-color:color-mix(in srgb,var(--hl) 45%,var(--line));color:var(--ink)}
+.steps button[aria-current="step"]{border-top-color:var(--hl);color:var(--ink);font-weight:600}
+.steps button:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
+.j-body{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(24px,4vw,56px);margin-top:28px;align-items:start}
+.j-text h3{font-size:1.45rem}
+.j-text p{color:var(--ink-2);margin:0 0 14px;max-width:52ch}
+.j-who{font-size:.92rem;color:var(--ink-2)}
+.j-who b{color:var(--ink);font-weight:600}
+.counters{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.counter{padding:18px 16px;border-right:1px solid var(--line)}
+.counter:last-child{border-right:none}
+.counter span{display:block;color:var(--ink-2);font-size:.85rem}
+.counter b{display:block;font:500 2rem/1.2 var(--mono);margin-top:6px}
+.counter.off b{color:var(--line)}
+.j-diff{margin-top:12px;font-size:.92rem;color:var(--ink-2);min-height:1.6em}
+.j-nav{display:flex;gap:10px;margin-top:20px}
+.rule{margin-top:48px;padding:22px 24px;border-left:3px solid var(--hl);background:var(--surface);border-radius:0 12px 12px 0}
+.rule b{display:block;font-size:1.15rem;margin-bottom:4px}
+.rule span{color:var(--ink-2)}
+@media (max-width:900px){
+  .steps{grid-template-columns:repeat(4,1fr)}
+  .j-body{grid-template-columns:1fr}
+}
+@media (max-width:480px){.steps{grid-template-columns:repeat(3,1fr)}.counter b{font-size:1.6rem}}
+
+/* Phases */
+.phases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.5vw,28px)}
+.phase{border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.phase.first{border-color:var(--hl);border-width:1.5px}
+.ph-n{font:500 .85rem var(--mono);color:var(--ink-2)}
+.ph-result{font-weight:600;font-size:1.05rem}
+.phase ul{margin:0;padding-left:1.1em;color:var(--ink-2);font-size:.95rem}
+.phase ul li{margin:4px 0}
+.ph-milestones{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:.85rem;color:var(--ink-2)}
+.pilot{margin-top:28px;display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;padding:28px;border-radius:16px;background:var(--surface)}
+.pilot ol{margin:0;padding-left:1.3em;color:var(--ink-2)}
+.pilot ol li{margin:6px 0}
+.pilot p{margin:0;color:var(--ink-2)}
+@media (max-width:900px){.phases{grid-template-columns:1fr}.pilot{grid-template-columns:1fr}}
+
+/* Hero visual: tablero + etiqueta */
+.hero-visual{position:relative;padding:0 0 280px 0}
+.win{padding:16px;font-size:.88rem}
+.win-head{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--m-line)}
+.win-head .brand{font-weight:600;color:var(--m-brand)}
+.win-head .t{color:var(--m-ink2);flex:1}
+.w-label{color:var(--m-ink2);font-size:.75rem;margin:14px 0 8px}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:96px}
+.bars i{display:block;background:var(--m-accent);border-radius:6px 6px 2px 2px;min-height:3px}
+.bars i.today{background:var(--m-ink)}
+.bars-lab{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:6px;font:500 .66rem var(--mono);color:var(--m-ink2);text-align:center}
+.hb{display:grid;grid-template-columns:86px 1fr 44px;gap:8px;align-items:center;margin:6px 0;font-size:.82rem}
+.hb .tr{height:10px;border-radius:5px;background:var(--m-surface);overflow:hidden}
+.hb .tr i{display:block;height:100%;background:var(--m-accent);border-radius:5px}
+.hb .tr i.hot{background:var(--m-alert)}
+.hb b{font:500 .8rem var(--mono);text-align:right}
+.tag-float{position:absolute;left:-48px;bottom:0;width:min(360px,86%);padding:16px}
+.tag-float .qr{width:72px;height:72px}
+.tag-float .tag-id{font-size:1.25rem}
+@media (max-width:900px){.hero-visual{padding:0}.tag-float{position:relative;left:auto;width:auto;margin:-24px 12px 0}}
+
+/* Hoy vs con el sistema */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,32px);margin-top:48px}
+.vs-col{border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.vs-col.today{background:var(--surface)}
+.vs-col.next{background:var(--m-surface)}
+.vs-lab{font-weight:600}
+.vs-col.next .vs-lab{color:var(--m-ink)}
+.paper{position:relative;align-self:flex-start;background:#F3E9D4;color:#3A3A3A;border-radius:6px 6px 6px 22px;padding:20px 26px 18px 34px;transform:rotate(-3deg);box-shadow:0 10px 24px -14px rgba(0,0,0,.45);font-family:"Caveat",cursive;font-size:1.65rem;line-height:1.15}
+.paper::before{content:"";position:absolute;left:12px;top:18px;width:10px;height:10px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 2px #CBB98F}
+.paper s{opacity:.6}
+.sheet{background:#fff;color:#3A3A3A;border-radius:8px;padding:12px 14px;font-size:.82rem;border:1px solid #E2DED5}
+.sheet div{display:grid;grid-template-columns:1.4fr .6fr .8fr;gap:8px;padding:5px 0;border-bottom:1px solid #EEE}
+.sheet div:last-child{border-bottom:none}
+.sheet .h{color:#999;font-size:.72rem}
+.sheet .q{font-family:"Caveat",cursive;font-size:1.1rem;color:#555}
+.vs-note{color:var(--ink-2);font-size:.92rem;margin:0}
+.vs-col.next .vs-note{color:var(--m-ink2)}
+.mini-tag{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--m-line);border-radius:14px;padding:14px;color:var(--m-ink)}
+.mini-tag svg{width:64px;height:64px;flex:none}
+.mini-tag b{font:500 1.1rem var(--mono);display:block}
+.mini-tag span{color:var(--m-ink2);font-size:.84rem;line-height:1.35}
+.sync{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--m-line);border-radius:12px;padding:12px 14px;color:var(--m-ink);font-size:.88rem}
+.sync b{font-family:var(--mono)}
+details.more{margin-top:28px}
+details.more summary{cursor:pointer;color:var(--ink-2);font-weight:500}
+details.more .ba-wrap{margin-top:16px}
+@media (max-width:800px){.vs{grid-template-columns:1fr}}
+
+/* Recorrido con pantalla */
+.j-body{grid-template-columns:1fr 360px;align-items:center}
+.j-screen{display:flex;flex-direction:column;gap:14px}
+.j-screen .phone{width:100%;min-height:440px}
+.store{border:1px solid var(--m-line);border-radius:14px;overflow:hidden;background:#fff}
+.store .ph{height:150px;background:linear-gradient(160deg,#F4F4F3,#ECE9E7);display:flex;align-items:center;justify-content:center;position:relative}
+.store .ph svg{width:110px;height:110px}
+.store .off{position:absolute;left:10px;bottom:10px;background:var(--m-accent);color:#fff;font-weight:600;font-size:.78rem;padding:4px 10px;border-radius:6px}
+.store .bd{padding:12px 14px}
+.store .nm{font-size:.98rem}
+.store .pr{margin-top:4px}.store .pr s{color:var(--m-ink2);font-size:.82rem;margin-right:8px}.store .pr b{font-size:1.05rem}
+.store .tr{color:#D08490;font-size:.88rem;margin-top:2px}
+.talles{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.talles span{border:1px solid var(--m-line);border-radius:6px;padding:4px 8px;font-size:.75rem}
+.talles span.on{border-color:var(--m-ink);font-weight:600}
+.j-counters{margin:24px 0 8px;max-width:460px}
+.j-who{display:inline-block;background:var(--surface);border-radius:999px;padding:4px 12px}
+.counters.sm .counter{padding:12px}
+.counters.sm .counter b{font-size:1.5rem}
+@media (max-width:900px){.j-body{grid-template-columns:1fr}.j-screen .phone{max-width:360px}}
+
+/* Preguntas en tarjetas */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.qcard{background:var(--surface);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;justify-content:space-between}
+.qcard p{margin:0;font-weight:500;line-height:1.35}
+.qcard span{align-self:flex-start;font:500 .78rem var(--mono);padding:3px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink-2)}
+.qcard span.f1{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+
+/* Capacidades cortas */
+.caps li{display:flex;gap:10px;align-items:baseline}
+.caps li::before{content:"";flex:none;width:7px;height:7px;border-radius:2px;background:var(--hl);transform:translateY(-2px)}
+
+/* Panel de objetivos (mockup Dirección) */
+.dash{--d-bg:#FCF6F5;--d-card:#F9ECEB;--d-line:#EEDCDB;--d-ink:#1F2B4A;--d-ink2:#6A6F85;--d-pink:#D27C96;--d-pink-l:#F2CBD3;--d-ok:#2E7A4E;--d-okbg:#DDEFE3;--d-warn:#B36B0A;--d-warnbg:#FCEFD2;
+  background:var(--d-bg);color:var(--d-ink);border:1px solid var(--d-line);border-radius:20px;padding:clamp(16px,2.5vw,28px);font-size:.9rem;box-shadow:0 30px 60px -34px rgba(20,33,24,.4)}
+.d-top{display:flex;align-items:center;gap:24px;padding-bottom:14px;border-bottom:1px solid var(--d-line);flex-wrap:wrap}
+.d-logo{font-size:1.3rem;letter-spacing:.32em;font-weight:500;color:var(--d-ink)}
+.d-nav{display:flex;gap:22px;flex:1;flex-wrap:wrap}
+.d-nav span{color:var(--d-ink);padding-bottom:6px}
+.d-nav span.on{color:var(--d-pink);font-weight:600;border-bottom:2px solid var(--d-pink)}
+.d-user{display:flex;align-items:center;gap:10px}
+.d-av{width:32px;height:32px;border-radius:50%;background:var(--d-pink);color:#fff;display:grid;place-items:center;font-weight:600}
+.d-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:18px 0 16px}
+.d-head h4{margin:0;font-size:1.6rem;font-weight:700;letter-spacing:-.02em}
+.d-head p{margin:2px 0 0;color:var(--d-ink2)}
+.roles{display:flex;gap:6px;background:#fff;border:1px solid var(--d-line);border-radius:999px;padding:4px}
+.roles button{all:unset;cursor:pointer;padding:7px 14px;border-radius:999px;font-weight:600;font-size:.85rem;color:var(--d-ink2)}
+.roles button[aria-pressed="true"]{background:var(--d-pink);color:#fff}
+.roles button:focus-visible{outline:2px solid var(--d-ink);outline-offset:2px}
+.d-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.d-kpi{background:var(--d-card);border:1px solid var(--d-line);border-radius:12px;padding:14px 16px}
+.d-kpi > span{color:var(--d-ink);font-size:.85rem}
+.d-kpi b{display:block;font-size:1.9rem;font-weight:700;letter-spacing:-.02em;margin-top:2px}
+.d-kpi b small{font-size:.8rem;font-weight:400;color:var(--d-ink2);margin-left:6px}
+.d-prog{height:8px;border-radius:4px;background:#fff;margin-top:6px;overflow:hidden}
+.d-prog i{display:block;height:100%;background:var(--d-pink)}
+.d-mid{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-top:12px}
+.d-card{background:#fff;border:1px solid var(--d-line);border-radius:12px;padding:16px}
+.d-card h5{margin:0 0 12px;font-size:1.05rem;font-weight:700}
+.d-legend{display:flex;gap:16px;color:var(--d-ink2);font-size:.8rem;margin-bottom:10px}
+.d-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.d-row{display:grid;grid-template-columns:92px 1fr 48px;gap:10px;align-items:center;margin:10px 0}
+.d-bars{display:flex;flex-direction:column;gap:4px}
+.d-bars i{display:block;height:12px;border-radius:3px;position:relative}
+.d-bars i em{position:absolute;right:-34px;top:-2px;font:normal 500 .72rem var(--mono);color:var(--d-ink2)}
+.d-pct{font-weight:700;text-align:right}
+.ok{color:var(--d-ok)}.warn{color:var(--d-warn)}
+.d-alert{display:flex;gap:12px;background:var(--d-warnbg);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.d-alert svg{flex:none;width:22px;height:22px}
+.d-alert b{display:block}
+.d-alert span{color:var(--d-ink2);font-size:.85rem}
+.d-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.d-table th{background:var(--d-card);text-align:left;font-weight:600;padding:9px 12px}
+.d-table td{padding:9px 12px;border-top:1px solid var(--d-line)}
+.d-table td.n,.d-table th.n{text-align:center}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;padding:3px 10px;border-radius:999px}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st.ok{background:var(--d-okbg)}.st.warn{background:var(--d-warnbg)}
+.d-foot{display:flex;justify-content:space-between;margin-top:12px;color:var(--d-ink2);font-size:.75rem}
+.d-wide{overflow-x:auto}
+.dash [hidden]{display:none!important}
+.deliver{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.deliver b{margin-right:4px}
+.deliver span{background:var(--surface);border-radius:999px;padding:6px 14px;font-size:.92rem}
+@media (max-width:900px){.d-kpis{grid-template-columns:1fr 1fr}.d-mid{grid-template-columns:1fr}.d-nav{display:none}}
+
+.real{margin:0}
+.paper-wrap{overflow-x:auto;padding:6px 4px 14px}
+.psheet{min-width:520px;background:#FCFBF7;color:#1E1E1E;border-radius:4px;padding:12px;transform:rotate(-.8deg);box-shadow:0 14px 30px -16px rgba(0,0,0,.45);font-family:"Instrument Sans",Arial,sans-serif}
+.psheet b{font-weight:700;font-size:.62rem;letter-spacing:.01em}
+.ps-top{display:grid;grid-template-columns:1fr 1.1fr 1.2fr;border:1.5px solid #333;border-bottom:none}
+.ps-box{display:flex;flex-direction:column;gap:6px;padding:6px 8px;border-right:1.5px solid #333}
+.ps-box:last-child{border-right:none}
+.ps-title{justify-content:center}.ps-title b{font-size:.72rem}
+.psheet table{width:100%;border-collapse:collapse;table-layout:fixed}
+.psheet th{font-size:.52rem;font-weight:700;border:1px solid #555;padding:3px 2px;text-align:center;line-height:1.1;white-space:normal}
+.psheet td{border:1px solid #8A8A8A;height:19px;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.psheet .gap{border-top:none;border-bottom:none;background:#FCFBF7}
+.psheet .h{font-family:"Caveat","Bradley Hand","Segoe Print","Comic Sans MS",cursive;font-size:.98rem;color:#26314F;line-height:1}
+.psheet .c{text-align:center}
+.psheet .inc i{font-family:"Instrument Sans",Arial,sans-serif;font-style:normal;font-size:.6rem;font-weight:600;color:#1E1E1E;margin-right:4px}
+.ps-foot{border:1.5px solid #333;border-top:none;padding:6px 8px;font-size:.62rem;line-height:1.25}
+.ps-foot div{margin-top:3px}
+.real figcaption{color:var(--ink-2);font-size:.85rem;margin-top:12px}
+.ptall{background:#fff;border:1px solid var(--m-line);border-radius:14px;padding:16px;color:var(--m-ink);font-size:.85rem}
+.pt-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.pt-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.pt-meta div{background:var(--m-surface);border-radius:8px;padding:8px 10px;font-weight:600;font-size:.84rem}
+.pt-meta span{display:block;font-weight:400;color:var(--m-ink2);font-size:.72rem}
+.ptall table{width:100%;border-collapse:collapse}
+.ptall th{text-align:left;color:var(--m-ink2);font-weight:500;font-size:.75rem;padding:6px 4px;border-bottom:1px solid var(--m-line)}
+.ptall td{padding:7px 4px;border-bottom:1px solid var(--m-line)}
+.ptall td:first-child{font-family:var(--mono)}
+.pt-inc{margin-top:10px;background:var(--m-rosa);border-radius:8px;padding:9px 11px;line-height:1.4}
+.pt-inc span{display:block;font-weight:600;font-size:.75rem;color:var(--m-accent-ink)}
+.pt-qr{display:flex;align-items:center;gap:10px;margin-top:10px;color:var(--m-ink2)}
+.pt-qr svg{width:40px;height:40px;flex:none}
+@media (max-width:560px){.pt-meta{grid-template-columns:1fr 1fr}}
+
+.ll-word{display:block;height:22px;width:auto}
+.s-bar .brand{line-height:0;color:var(--m-ink)}
+.win-head .brand{line-height:0;color:var(--m-ink)}
+.win-head .ll-word{height:28px}
+.d-logo{line-height:0;color:var(--d-ink);letter-spacing:0}
+.ll-full{display:block;height:76px;width:auto}
+.s-bar{align-items:center}
+
+/* Responsive: los hijos de grillas no deben forzar el ancho de la página */
+.hero-grid>*,.vs>*,.vs-col>*,.j-body>*,.j-screen>*,.panel>*,.d-mid>*,.d-kpis>*,.prices>*,.terms>*,.pilot>*,.map>*,.phases>*,.problems>*,.adopt>*,.next-grid>*,.qgrid>*,.figures>*{min-width:0}
+html,body{overflow-x:clip}
+.ptall table{table-layout:fixed}
+.ptall td,.ptall th{overflow-wrap:break-word}
+.paper-wrap{overflow:hidden}
+@media (max-width:560px){
+  .ptall th:nth-child(1),.ptall td:nth-child(1){width:12%}
+  .ptall th:nth-child(2),.ptall td:nth-child(2){width:34%}
+  .ptall th:nth-child(3),.ptall td:nth-child(3){width:17%}
+  .ptall th:nth-child(4),.ptall td:nth-child(4){width:20%}
+  .sync{flex-wrap:wrap;gap:4px 12px}
+  .ptall{font-size:.8rem}
+  .pt-meta div{font-size:.8rem}
+  .vs-col{padding:16px}
+  .d-row{grid-template-columns:78px 1fr 40px}
+  .hb{grid-template-columns:76px 1fr 40px}
+}
+
+/* Anexo técnico */
+.annex{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:env(safe-area-inset-bottom,0px)}
+.annex[hidden]{display:none}
+body.ax-open{overflow:hidden}
+.ax-bar{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.ax-bar-in{display:flex;align-items:center;gap:16px;height:64px}
+.ax-bar-t{color:var(--ink-2);flex:1}
+.ax-body{padding-top:40px;padding-bottom:64px}
+.ax-head h2{max-width:none}
+.ax-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:-12px;max-width:640px}
+.ax-stats div{padding:14px 12px 0 0}
+.ax-stats b{display:block;font:500 1.7rem/1.1 var(--mono)}
+.ax-stats span{color:var(--ink-2);font-size:.88rem}
+.ax-toc{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 20px}
+.ax-toc a{text-decoration:none;font-size:.88rem;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink-2)}
+.ax-toc a:hover{color:var(--ink);border-color:var(--ink-2)}
+.ax-filter{position:sticky;top:calc(64px + env(safe-area-inset-top,0px));z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.ax-filter>span:first-child{color:var(--ink-2);font-size:.9rem}
+.ax-filter button{all:unset;cursor:pointer;font-size:.88rem;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
+.ax-filter button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ax-filter button:focus-visible{outline:2px solid var(--hl);outline-offset:2px}
+.ax-count{margin-left:auto;font:500 .85rem var(--mono);color:var(--ink-2)}
+.ax-sec{padding:44px 0 8px;scroll-margin-top:130px}
+.ax-sec h3{font-size:1.5rem;display:flex;gap:12px;align-items:baseline}
+.ax-n{font:500 .95rem var(--mono);color:var(--ink-2)}
+.ax-intro{color:var(--ink-2);max-width:70ch;margin:0 0 12px}
+.ax-group{margin-top:20px}
+.ax-group[hidden]{display:none}
+.ax-group h4{font-size:1.02rem;margin:0 0 10px}
+.ax-note{color:var(--ink-2);font-size:.92rem;margin:0 0 10px}
+.ax-tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.ax-t{width:100%;border-collapse:collapse;min-width:560px;font-size:.93rem}
+.ax-t th{text-align:left;font-size:.82rem;font-weight:600;color:var(--ink-2);background:var(--surface);padding:10px 14px}
+.ax-t td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+.ax-t tr[hidden]{display:none}
+.ax-id{font:500 .82rem var(--mono);color:var(--hl);white-space:nowrap}
+.ax-name{font-weight:600;white-space:nowrap}
+.ax-t td:last-child{white-space:nowrap}
+.ax-ph{display:inline-block;font-size:.78rem;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2)}
+.ax-ph.ph1{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.ax-ph.ph2{background:var(--ink);color:var(--bg);border-color:var(--ink);opacity:.75}
+.ax-ph.ph3{background:var(--surface-2);color:var(--ink)}
+.ax-ph.phad{border-style:dashed}
+.ax-map{display:grid;gap:10px;margin-top:8px}
+.ax-map div{padding:16px 18px;border-radius:12px;background:var(--surface)}
+.ax-map div.core-l{border:1.5px dashed var(--hl);background:transparent}
+.ax-map b{display:block;margin-bottom:4px}
+.ax-map span{color:var(--ink-2);font-size:.95rem}
+.ax-two{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.ax-ol{margin:0;padding-left:1.4em;color:var(--ink-2)}
+.ax-ol li{margin:7px 0}
+.ax-foot{margin-top:48px;color:var(--ink-2);font-size:.88rem}
+.ax-open-btn{margin-top:20px}
+@media (max-width:760px){.ax-two{grid-template-columns:1fr}.ax-stats{grid-template-columns:1fr 1fr}.ax-bar-t{display:none}.ax-bar-in .btn{padding:10px 14px;font-size:.85rem}.ax-count{margin-left:0;width:100%}}
+
+@page{size:A4;margin:10mm}
+@media print{
+  html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .top{position:static}
+  .top .btn,.pause,.j-nav,.roles,.ax-filter,.ax-toc,.ax-bar .btn,.ax-open-btn,.cta .btns,details.more{display:none!important}
+  .panel[hidden]{display:grid!important}
+  .panel{margin-top:28px;break-inside:avoid}
+  section.block{padding:36px 0}
+  .problem,.vs-col,.screen,.dash,.d-card,.phase,.price,.pilot,.qcard,.gantt,.adopt>div,.next-item,.rule,.ax-group,.ax-map div,.ba-wrap,.counters{break-inside:avoid}
+  h2,h3,h4{break-after:avoid}
+  .annex,.annex[hidden]{display:block!important;position:static;overflow:visible;break-before:page}
+  .ax-bar{position:static;backdrop-filter:none}
+  .ax-body{padding-top:16px}
+  .ax-sec{padding-top:28px}
+  .ax-tw{overflow:visible}
+  .ax-t{min-width:0}
+  .tag-float{box-shadow:none;position:relative;left:auto;bottom:auto;width:auto;margin:-28px 24px 0}
+  .hero-visual{padding-bottom:0}
+  #recorrido .wrap,#objetivos .wrap{break-inside:avoid}
+}
+/* eficiencia */
+.eff-steps{list-style:none;margin:0 0 36px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.eff-steps li{border:1px solid var(--line);border-radius:16px;padding:20px}
+.eff-steps .ph-n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--fill);color:var(--on-fill);font:500 .9rem var(--mono);margin-bottom:10px}
+.eff-steps p{margin:0;color:var(--ink-2);font-size:.97rem}
+.eff-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.eff-grid>*{min-width:0}
+.formula{background:var(--ink);color:var(--bg);border-radius:16px;padding:20px 22px}
+.formula span{display:block;font-size:.85rem;opacity:.75}
+.formula b{display:block;font:500 1.15rem/1.4 var(--mono);margin:6px 0 10px}
+.formula small{display:block;opacity:.8;font-size:.88rem}
+.eff-note{color:var(--ink-2);margin:16px 0}
+.eff-where{display:grid;gap:8px}
+.eff-where div{background:var(--surface);border-radius:12px;padding:12px 14px}
+.eff-where b{display:block;font-size:.95rem}.eff-where span{color:var(--ink-2);font-size:.9rem}
+@media (max-width:900px){.eff-steps{grid-template-columns:1fr}.eff-grid{grid-template-columns:1fr}}
+/* retorno */
+.calc{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:stretch}
+.calc>*{min-width:0}
+.calc-in{border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.calc-in label{display:flex;flex-direction:column;gap:8px;font-weight:600;font-size:.95rem}
+.calc-in label output{font:500 .95rem var(--mono);color:var(--hl)}
+.calc-in input[type=number]{font:500 1.1rem var(--mono);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.calc-in input[type=range]{width:100%;accent-color:var(--hl)}
+.calc-note{margin:0;color:var(--ink-2);font-size:.88rem}
+.calc-hint{font-weight:400;color:var(--ink-2);font-size:.82rem;margin-top:-4px}
+.calc-out{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calc-out>div:first-child,.calc-out .calc-be{grid-column:1/-1}
+@media (max-width:560px){.calc-out{grid-template-columns:1fr}}
+.calc-out>div{border-radius:16px;padding:18px 20px;background:var(--surface)}
+.calc-out span{display:block;font-size:.88rem;color:var(--ink-2)}
+.calc-out b{display:block;font:500 clamp(1.35rem,2.4vw,1.9rem)/1.15 var(--mono);margin:4px 0 2px;overflow-wrap:anywhere}
+.calc-out small{color:var(--ink-2);font-size:.86rem}
+.calc-out .calc-be{background:var(--ink);color:var(--bg)}
+.calc-out .calc-be span,.calc-out .calc-be small{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.ret-extra{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.ret-extra>div{border:1px solid var(--line);border-radius:16px;padding:20px}
+.ret-extra p{margin:0;color:var(--ink-2)}
+@media (max-width:900px){.calc{grid-template-columns:1fr}.ret-extra{grid-template-columns:1fr}}
+.bono{margin-top:16px;border:1.5px solid var(--hl);border-radius:16px;padding:24px}
+.bono-head{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center}
+.bono-head p{margin:0;color:var(--ink-2)}
+.bono-tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media (max-width:480px){.bono-tiers{grid-template-columns:1fr 1fr}}
+.bono-tiers div{background:var(--surface);border-radius:12px;padding:12px;text-align:center}
+.bono-tiers span{display:block;font:500 .85rem var(--mono);color:var(--ink-2)}
+.bono-tiers b{display:block;font:500 1.1rem var(--mono);margin-top:4px}
+.bono-sub{color:var(--ink-2);font-size:.92rem;margin:14px 0 18px}
+.bono h4{margin:0 0 8px;font-size:1rem}
+.bono-acomp{background:var(--surface);border-radius:12px;padding:12px 14px;margin:0 0 18px}
+.bono-acomp b{display:block;font-size:.95rem}.bono-acomp span{color:var(--ink-2);font-size:.92rem}
+.bono-rules{margin:0;padding-left:1.3em;color:var(--ink-2);font-size:.95rem}
+.bono-rules li{margin:8px 0}
+.bono-rules b{color:var(--ink)}
+@media (max-width:800px){.bono-head{grid-template-columns:1fr}}
+.g6 .g-track{grid-template-columns:repeat(6,1fr)}
+.p-disc{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin-top:10px;font-size:.92rem}
+.p-disc s{font-family:var(--mono);opacity:.6}
+.p-disc span{color:var(--fill);font-weight:600}
+.dg-open{background:transparent;cursor:pointer;margin-top:16px;border:1px solid color-mix(in srgb,var(--bg) 40%,transparent);color:var(--bg);padding:10px 16px;font-size:.9rem}
+.dg-stats{max-width:880px}
+.dg-stats div{padding-right:20px}
+.dg-t th.n,.dg-t td.n{text-align:right;font-family:var(--mono);white-space:nowrap}
+.dg-t tr.dg-fase td{background:var(--surface);font-weight:600;font-size:.9rem}
+.dg-t tr.dg-sub td{font-weight:600;border-top:2px solid var(--line)}
+.dg-t tr.dg-disc td{color:var(--hl)}
+.dg-t tr.dg-tot td{font-weight:700;background:var(--surface);font-size:1rem}
+@media print{.dg-open{display:none!important}}
+/* Gantt */
+.gantt{margin-top:28px;padding:24px;border:1px solid var(--line);border-radius:16px}
+.g-row{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:center;margin:8px 0}
+.g-lab{font-size:.85rem;color:var(--ink-2)}
+.g-track{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;min-height:26px;align-items:center}
+.g-bar{height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:600}
+.b1,.b2,.b3{background:var(--ink)}
+.b2{opacity:.7}.b3{opacity:.5}
+.pil{background:var(--fill);color:var(--on-fill)}
+.bm{background:repeating-linear-gradient(45deg,var(--line) 0 6px,transparent 6px 12px);border:1px solid var(--line)}
+.g-axis .g-track span{font:500 .75rem var(--mono);color:var(--ink-2);text-align:center}
+.g-note{margin:14px 0 0;color:var(--ink-2);font-size:.9rem}
+@media (max-width:520px){.g-row{grid-template-columns:52px 1fr;gap:6px}.g-axis .g-track span{font-size:.62rem}}
+
+/* Adopción */
+.adopt{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.5vw,28px);margin-top:28px}
+.adopt div{border-top:3px solid var(--ink);padding-top:16px}
+.adopt p{margin:0;color:var(--ink-2);font-size:.95rem}
+@media (max-width:900px){.adopt{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.adopt{grid-template-columns:1fr}}
+
+/* Investment */
+.prices{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.price{border-radius:16px;padding:28px;border:1px solid var(--line)}
+.price.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.price .p-label{font-size:.95rem;opacity:.8}
+.price .p-amount{font:500 clamp(2.6rem,5vw,3.6rem)/1 var(--mono);letter-spacing:-.04em;margin:14px 0 6px}
+.price .p-amount small{font-size:.35em;letter-spacing:0;font-weight:400;opacity:.75;margin-left:6px}
+.price .p-foot{font-size:.95rem;opacity:.8}
+.terms{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);margin-top:44px}
+.terms h3{font-size:1.05rem}
+.terms ul{margin:0;padding-left:1.1em;color:var(--ink-2);font-size:.95rem}
+.terms li{margin:6px 0}
+@media (max-width:860px){.prices,.terms{grid-template-columns:1fr}}
+
+/* Next */
+.next-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.next-item{padding:20px;border-radius:14px;background:var(--surface)}
+.next-item .eng{font-size:.88rem;color:var(--ink-2);margin-bottom:8px}
+.next-item p{margin:0;color:var(--ink-2);font-size:.95rem}
+.next-note{color:var(--ink-2);font-size:.92rem;margin-top:16px}
+.cta{margin-top:72px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:clamp(28px,4vw,48px);border-radius:20px;background:var(--ink);color:var(--bg)}
+.cta h2{margin:0;color:var(--bg);font-size:clamp(1.6rem,3vw,2.3rem)}
+.cta p{margin:8px 0 0;opacity:.75}
+.cta .btns{display:flex;gap:10px;flex-wrap:wrap}
+.cta .btn-line{border-color:color-mix(in srgb,var(--bg) 35%,transparent);color:var(--bg)}
+@media (max-width:900px){.next-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.next-grid{grid-template-columns:1fr}}
+
+footer{padding:36px 0 48px;color:var(--ink-2);font-size:.88rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+:root{--m-bg:#FFFFFF;--m-surface:#F1F6F6;--m-line:#DFE8E8;--m-ink:#16313A;--m-ink2:#5C737B;--m-accent:#3AA59D;--m-accent-ink:#1E7A73;--m-brand:#1E7A73;--m-rosa:#FBE4DF;--m-celeste:#DCF1EE;--m-btn:#16313A;--m-btn-ink:#FFFFFF;--m-alert:#B4473A}
+.cs-brand{font:600 .9rem var(--sans)!important;color:var(--m-brand)!important;line-height:1.2!important}
+.cs-av{width:56px;height:56px;flex:none;border-radius:50%;background:var(--m-celeste);color:var(--m-accent-ink);display:grid;place-items:center;font:600 1.1rem var(--sans)}
+.tag-float{padding:18px}
+.sheet .h{display:grid}
+.sheet div span{overflow-wrap:anywhere}
+footer .logo{color:var(--logo)}
+.prices.p3{grid-template-columns:repeat(3,1fr)}
+.g6s{grid-template-columns:repeat(6,1fr)!important}
+.g-bar.b1,.g-bar.b2{color:var(--bg)}
+.deliver{margin-top:20px}
+.prices.p3 .p-amount{font-size:clamp(1.8rem,3.2vw,2.5rem)}
+@media (max-width:860px){.prices.p3{grid-template-columns:1fr}}
+
+/* Canter: mockups con la paleta de la marca (rojo Canter, grafito, verde de estado) */
+:root{--m-bg:#FFFFFF;--m-surface:#F5F4F4;--m-line:#E7E3E3;--m-ink:#2A2A2A;--m-ink2:#6B6666;--m-accent:#CE0531;--m-accent-ink:#A8042A;--m-brand:#CE0531;--m-rosa:#FBE6D9;--m-celeste:#FBE8EC;--m-btn:#2A2A2A;--m-btn-ink:#FFFFFF;--m-alert:#B0482B;--m-ok:#2E7A4E;--m-okbg:#DDEFE3}
+.top .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.draft{display:inline-block;font:500 .78rem var(--mono);padding:3px 9px;border-radius:999px;border:1px dashed var(--ink-2);color:var(--ink-2);margin-left:10px;vertical-align:middle}
+h1,h2,h3{text-wrap:balance}
+.cs-brand{font:600 .9rem var(--sans)!important;color:var(--m-brand)!important;line-height:1.2!important}
+
+/* Ficha de unidad (hero) */
+.unit-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.bld{width:44px;height:44px;flex:none;border-radius:10px;background:var(--m-celeste);color:var(--m-accent-ink);display:grid;place-items:center;font:600 1rem var(--mono)}
+.unit-head b{display:block;font-size:1rem}
+.unit-head span{color:var(--m-ink2);font-size:.82rem}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--m-line);font-size:.84rem;line-height:1.35}
+.tl li:first-child{border-top:none}
+.tl .ar{font:500 .68rem var(--mono);color:var(--m-ink2);padding-top:2px}
+.tl .ar i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.tl small{display:block;color:var(--m-ink2);font-size:.76rem}
+.a-cons{background:#2F6FA3}.a-post{background:#C08A2E}.a-leg{background:#8A4F9E}.a-adm{background:#2E7A4E}.a-alq{background:#B0482B}
+.chip.ok2{background:var(--m-okbg);border-color:var(--m-okbg);color:var(--m-ok)}
+.chip.info{background:var(--m-celeste);border-color:var(--m-celeste);color:var(--m-accent-ink)}
+
+/* Chats de hoy */
+.chats{background:#fff;border:1px solid #E2DED5;border-radius:12px;overflow:hidden;color:#2B2B2B}
+.chat{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:9px 12px;border-top:1px solid #EEE;font-size:.84rem}
+.chat:first-child{border-top:none}
+.chat .av{width:36px;height:36px;border-radius:50%;background:#E7E3DA;display:grid;place-items:center;font-weight:600;font-size:.78rem;color:#555}
+.chat b{display:block;font-size:.86rem}
+.chat span{color:#777;font-size:.78rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat em{font-style:normal;background:#3DAA5C;color:#fff;border-radius:999px;font:600 .7rem var(--sans);padding:2px 7px}
+
+/* Bandeja */
+.inbox{background:#fff;border:1px solid var(--m-line);border-radius:14px;overflow:hidden;color:var(--m-ink);font-size:.84rem}
+.ib-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 14px;border-top:1px solid var(--m-line)}
+.ib-row:first-child{border-top:none}
+.ib-row b{display:block;font-size:.86rem}
+.ib-row span{color:var(--m-ink2);font-size:.78rem}
+.ib-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.sugg{margin-top:10px;background:var(--m-celeste);border-radius:10px;padding:10px 12px;font-size:.84rem;line-height:1.45;color:var(--m-ink)}
+.sugg span{display:block;font-weight:600;font-size:.74rem;color:var(--m-accent-ink);margin-bottom:3px}
+.sugg cite{display:block;font-style:normal;color:var(--m-ink2);font-size:.74rem;margin-top:6px}
+
+/* Chat con la IA */
+.bub{border-radius:14px;padding:10px 12px;font-size:.86rem;line-height:1.45;margin:8px 0;max-width:92%}
+.bub.me{background:var(--m-btn);color:var(--m-btn-ink);margin-left:auto;border-bottom-right-radius:4px}
+.bub.ai{background:var(--m-surface);color:var(--m-ink);border-bottom-left-radius:4px}
+.bub.ai ul{margin:6px 0 0;padding-left:1.1em}
+.bub.ai small{display:block;color:var(--m-ink2);font-size:.74rem;margin-top:6px}
+.s-row{align-items:center}
+.s-row>span:first-child{min-width:0}
+.pic{margin:8px 0;border-radius:10px;overflow:hidden;position:relative;border:1px solid var(--m-line)}
+.pic svg{display:block;width:100%;height:auto}
+.pic figcaption{position:absolute;left:8px;bottom:8px;font:500 .66rem var(--mono);background:rgba(20,20,20,.72);color:#fff;padding:3px 7px;border-radius:6px}
+.pic .pc-r{left:auto;right:8px}
+.photo{height:84px;border-radius:10px;background:repeating-linear-gradient(135deg,#E8ECF0 0 10px,#F2F4F6 10px 20px);display:grid;place-items:center;color:var(--m-ink2);font-size:.76rem;margin:8px 0}
+
+/* Contadores de texto */
+.counter b.t{font:600 1.05rem/1.3 var(--sans);margin-top:8px}
+
+/* Calculadora */
+.calc-in input[type=number]{max-width:100%}
+.calc-in .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:480px){.calc-in .row2{grid-template-columns:1fr}}
+.keep{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.5vw,28px);margin-top:28px}
+.keep>*{min-width:0}
+.keep div{border-top:3px solid var(--ink);padding-top:16px}
+.keep p{margin:0;color:var(--ink-2);font-size:.95rem}
+@media (max-width:900px){.keep{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.keep{grid-template-columns:1fr}}
+.copy{all:unset;cursor:pointer;font:500 .85rem var(--sans);padding:8px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);color:var(--bg)}
+.copy:focus-visible{outline:2px solid var(--fill);outline-offset:2px}
+.steps{grid-template-columns:repeat(6,1fr)}
+@media (max-width:900px){.steps{grid-template-columns:repeat(3,1fr)}}
+.trail{grid-template-columns:repeat(6,1fr)}
+.hero-visual{padding-bottom:250px}
+@media (max-width:900px){.hero-visual{padding-bottom:0}}
+.price .p-amount.txt{font:600 clamp(1.5rem,2.6vw,2rem)/1.15 var(--sans);letter-spacing:-.02em}
+/* v2: web actual vs plataforma nueva */
+.legacy{background:#fff;border:1px solid #CFD6DE;border-radius:6px;overflow:hidden;color:#333;font:13px/1.35 Arial,Helvetica,sans-serif}
+.lg-top{background:linear-gradient(#5AA0D8,#3B82C4);color:#fff;padding:8px 10px;font-weight:700;font-size:12px}
+.lg-top small{display:block;font-weight:400;opacity:.85;font-size:10px}
+.lg-body{display:grid;grid-template-columns:96px minmax(0,1fr);gap:8px;padding:8px}
+.lg-menu{background:#F4F6F8;border:1px solid #E1E5EA;border-radius:3px;padding:6px;font-size:10.5px;color:#2A6BB0;display:flex;flex-direction:column;gap:4px}
+.lg-menu i{font-style:normal;color:#777;font-size:9px;margin-top:4px}
+.lg-form{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 8px;font-size:10.5px;align-items:center;min-width:0}
+.lg-form label{text-align:right;color:#555;white-space:nowrap}
+.lg-form span{border:1px solid #C9CED4;border-radius:2px;padding:2px 5px;background:#fff;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:19px}
+.lg-more{grid-column:1/-1;text-align:center;color:#999;font-size:10px;border-top:1px dashed #DDD;padding-top:5px;margin-top:2px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.col{background:var(--m-surface);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.col h5{margin:0 0 2px;font:600 .72rem var(--sans);color:var(--m-ink2);display:flex;justify-content:space-between;gap:4px}
+.card{background:#fff;border:1px solid var(--m-line);border-radius:8px;padding:7px 8px;font-size:.74rem;line-height:1.3;color:var(--m-ink)}
+.card b{display:block;font-weight:600;font-size:.76rem}
+.card small{display:block;color:var(--m-ink2);margin-top:3px}
+.card .late{color:var(--m-alert);font-weight:600}
+.flt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+@media (max-width:560px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.lg-body{grid-template-columns:1fr}.lg-menu{display:none}}
+.problems.p4{grid-template-columns:repeat(2,1fr);row-gap:40px}
+@media (max-width:800px){.problems.p4{grid-template-columns:1fr}}
+.keep.k3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.keep.k3{grid-template-columns:1fr}}
+.sub-h{margin-top:56px}
+.mods .ax-tw{margin-top:16px}
+.mods .ax-t td:nth-child(2){color:var(--ink-2)}
+.mods .ax-t td:last-child{white-space:nowrap}
+.client-logo{height:27px;width:auto;margin-left:10px;display:block}
+@media (max-width:640px){.client-logo{height:22px;margin-left:12px}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .client-logo{background:#fff;border-radius:6px;padding:3px 7px;box-sizing:content-box}}
+:root[data-theme="dark"] .client-logo{background:#fff;border-radius:6px;padding:3px 7px;box-sizing:content-box}
+.cs-brand{display:inline-flex!important;align-items:center;gap:6px}
+.cs-brand::before{content:"";width:10px;height:18px;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB0AAAA1CAYAAAC9bOBUAAAEGElEQVR4nO2YUU8cVRTHf7Ozd3dlYbFDF0QbKvqglpRtpNm0oltNMCnQGLXxwcQvYPwAPvkJfOLZh/rU8KA+NYU0MXQ3jZBFY6HahMQEbDAWZtkCOu3sXobxYXZmYJldBDs1UU6ymezcu/d3zj03/3PuKrZt8ySsuqTb+u27LN77hWiYoJVC0f69UGTjux/YnJgjTpn48FvhQSc+/MS2xr/haVpIkiAl4qi08QDCg7ZgkxLdAKhIqrKCVRuLhAUFsGTFeSJQRRwAJWxokNn/BpQj6BH0CPr/hlbVrScLNeYX7ZZf9do3Zc/4Y6kyXoG+PsHG1VsIY5m00KAm8g7YbxYODV0pFO3frhe4P5nHnFuglSoaSZIijiravDLmwPxolYNAVwpFu3T7LqXJPMbEHFHKaCTpBFTRiorEQgB4T992gxtCq0u6vThV4P6Nb9kcnyFOmRZUUqKdlADQvHrpgGIBIMdch0xMHq3/geI2Zm5eVmZm92yZuis39RbU2Dk5dJ0qY7CVOU0q20fPe++i/DR2xV4ev4YxPU8nFgkSqCKxz6JB5h8WXZapoNF++Q26RnOcGHiVZH+v53G0NJmn+/sFEHEshOedqSreYgnL9jz3o3baEROTdR5SpY2O4UGOX7xA5swpunLZoG1xoLAz8UotSrsG2vk7f8yQG6yikjzfT9fIm/QMnKVn+FxDSDC0LgI/EhNwcgKwlTlNRzZD78jbZM+cIvZ8+m+D9kCDzFQjlGPHaLs4wMmAvPwT2wH1D4IlK8h3hhj9auyxQOqtofZGtKfC4DWHhmmhXqBccyV0efwaa7FoOFBjftFeupmnNF30JFQjSbeIkBg6GwQ9+NlxdXp9+kdKV29SMVbpxPJua6A582rCc+hI703M2KX8LfTCDMb0PK1USQuNZwFEG83kMxAaExHMunerM7O2XvyZ0mTeu+CmRQed2CBa62Y31+tAaFVus728wsKVr219epYHX9wIKG0dtdmN0nHASFURR0zdoTx1BxU4IcCSyTqp3Lnowc5BBJzt9BdxqknCsr2P68jOxVWko9nImkY7lciQ6+hyDVONNHQmEvR6txNuJAr1WxYTEapymzIGyxI2hzIcG/uMwbkp5OjgnvmuRf3XPt4vdbYfFcKbo8s1ttBQz79AOneOly+8zjOvvLir6thCNkxqFJyDo9b3Urh/UGyjY/AnMRKZl0hl++gbGSa9T2lTpGhYMgMPkiUrTl+DRnI4w8kPLh24tNlCNhyLKoCJCdLc1Q1kctmmLcd+psiArXOheudxej/9mOdGcmR7eg/dDdRb00gvf/l5KIW6mf23ropHUAi5Xdmj1zWhCL1HMlWFhLXtCU7p4aPwoIoUzkVKaqSGM7S/NuAJTmjQSK6fvo/eD9TovwBoha+pGoDE0QAAAABJRU5ErkJggg==) center/contain no-repeat;flex:none}
+.phases.ph4{grid-template-columns:repeat(2,1fr)}
+@media (max-width:900px){.phases.ph4{grid-template-columns:1fr}}
+.ax-ph.ph4{background:var(--bg);color:var(--ink-2);border-style:dashed}
+.ax-group td{font-weight:700;background:var(--surface-2)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="top-left">
+      <a class="logo" href="#inicio"><svg class="logo-svg" viewBox="0 0 2044 592" role="img" aria-label="temacy"><g transform="translate(0.000000,592.000000) scale(1.000000,-1.000000)" fill="currentColor"><path d="M84 577 c-9 -1 -16 -15 -16 -29 0 -2 -1 -7 -2 -10 0 -4 -1 -11 -2 -16 -1 -12 -4 -18 -6 -18 -2 -1 -8 -1 -14 -2 -16 0 -24 -5 -24 -13 0 -1 -1 -7 -2 -11 -7 -32 -4 -38 17 -38 13 0 16 -1 16 -5 -1 -1 -1 -6 -2 -9 -1 -4 -2 -13 -3 -19 -2 -11 -3 -17 -5 -31 -1 -4 -2 -12 -3 -17 -1 -6 -2 -12 -2 -13 0 -2 -1 -7 -2 -13 -1 -5 -2 -12 -2 -16 -1 -3 -2 -9 -3 -13 -5 -27 5 -62 24 -82 20 -21 64 -30 93 -20 3 1 6 2 7 2 11 0 45 26 60 46 6 7 8 7 10 3 9 -12 30 -30 48 -38 4 -2 8 -5 9 -5 2 -1 13 -5 23 -8 20 -5 59 -5 80 0 4 1 8 2 9 2 1 0 4 1 7 2 2 1 4 2 5 2 1 0 4 1 7 2 2 1 6 3 8 4 5 2 15 7 20 10 2 1 5 3 7 4 2 1 6 4 9 6 11 8 13 8 11 0 -6 -26 -3 -28 40 -28 40 0 43 2 46 25 0 7 4 28 6 37 1 5 2 10 2 11 0 1 1 5 2 9 5 17 6 22 7 25 1 1 2 5 3 8 1 2 2 5 3 6 0 2 1 3 1 4 0 1 1 3 2 6 1 2 3 6 4 9 6 12 13 26 18 34 19 30 42 45 59 40 9 -3 12 -24 7 -52 -1 -6 -3 -16 -4 -22 -1 -6 -2 -13 -2 -14 0 -1 -1 -7 -2 -13 -3 -20 -6 -36 -6 -38 0 -2 -1 -7 -2 -13 -4 -21 -6 -37 -7 -46 -1 -15 4 -17 48 -16 36 1 35 1 40 31 1 4 2 12 3 20 1 7 3 15 4 19 1 3 2 7 2 10 1 2 1 5 2 6 1 1 1 4 2 7 1 3 2 6 3 8 0 1 1 3 1 4 0 1 1 5 7 18 2 5 4 10 9 20 3 6 12 22 16 28 39 59 77 58 66 -1 -1 -5 -2 -13 -3 -16 -1 -9 -2 -17 -5 -33 -9 -55 -3 -84 20 -107 21 -20 65 -28 91 -18 3 1 6 2 7 2 8 0 38 20 53 36 7 7 7 7 13 0 9 -14 37 -36 46 -36 0 0 3 -1 7 -2 15 -5 50 -5 64 0 3 1 6 2 7 2 1 0 4 1 7 2 10 4 14 6 15 7 1 1 3 2 6 3 8 4 25 17 33 26 4 4 7 7 8 7 1 0 4 -3 4 -6 1 -1 2 -4 4 -6 1 -2 3 -4 3 -5 20 -31 73 -43 112 -26 2 1 5 2 5 2 1 0 14 7 18 10 13 10 26 22 32 31 5 5 6 5 13 -3 9 -10 26 -26 29 -26 0 0 1 -1 2 -1 4 -4 23 -13 39 -17 13 -4 53 -5 71 -1 18 3 50 16 66 26 2 2 5 4 7 5 2 2 8 6 13 10 10 8 11 8 15 0 9 -18 30 -38 41 -38 0 0 2 -1 4 -2 4 -2 21 -4 33 -4 24 0 46 6 65 17 7 4 8 3 6 -5 0 -2 -1 -5 -1 -6 -1 -3 -6 -6 -12 -8 -2 -1 -5 -2 -6 -2 -1 -1 -6 -3 -12 -4 -6 -2 -12 -4 -14 -5 -2 -1 -6 -2 -8 -3 -10 -3 -12 -4 -15 -5 -2 -1 -6 -2 -9 -3 -14 -5 -34 -13 -45 -19 -18 -9 -38 -24 -43 -34 -1 -2 -2 -4 -3 -5 -6 -10 -8 -38 -3 -49 8 -19 13 -25 26 -35 7 -4 22 -12 25 -12 1 0 4 -1 8 -2 12 -4 43 -4 58 1 11 3 19 5 23 7 2 1 5 2 6 3 5 2 9 4 15 9 4 2 8 5 10 6 9 7 37 37 43 48 1 2 3 5 5 8 1 2 3 5 3 7 1 1 2 3 3 4 0 1 1 3 2 4 0 1 1 3 2 4 0 1 2 4 3 7 1 2 3 6 4 8 1 2 2 4 2 5 0 1 1 3 2 5 1 2 2 5 2 6 0 1 1 3 2 6 1 2 2 4 2 5 0 6 4 11 13 15 5 3 12 7 15 8 2 2 5 3 6 4 1 0 3 1 4 2 1 1 5 3 7 5 25 15 57 45 69 63 1 2 4 6 6 8 8 11 15 23 22 40 1 2 3 6 4 8 1 3 2 5 2 6 0 1 1 3 2 4 5 12 5 32 -1 32 -1 0 -3 1 -4 1 -4 2 -29 10 -32 10 -4 0 -9 -4 -11 -9 -1 -2 -3 -6 -4 -8 -1 -2 -2 -4 -2 -5 0 -1 -3 -8 -9 -20 -2 -5 -9 -16 -10 -17 0 -1 -1 -2 -1 -2 0 -5 -29 -37 -44 -50 -14 -11 -14 -12 -9 19 3 21 5 31 6 38 1 7 2 11 5 32 1 6 2 14 3 18 2 16 3 21 5 32 1 6 2 12 2 14 0 1 1 6 2 10 0 3 2 10 2 15 1 5 2 12 2 16 1 4 2 11 3 16 1 4 2 10 2 12 1 5 -2 12 -5 14 -5 3 -72 1 -74 -2 -4 -4 -7 -10 -8 -19 -1 -4 -2 -11 -2 -14 -1 -4 -2 -9 -2 -11 0 -2 -1 -8 -2 -13 -1 -6 -2 -14 -3 -18 -1 -9 -2 -17 -5 -32 -1 -7 -2 -13 -3 -15 -2 -17 -11 -41 -22 -61 -19 -34 -54 -47 -66 -26 -3 5 -6 20 -6 24 1 1 1 7 2 14 1 7 2 18 3 24 1 6 2 15 3 19 0 4 1 11 2 15 3 19 5 30 6 37 1 4 1 10 2 14 1 4 2 13 3 19 8 50 12 46 -39 46 -43 -1 -41 2 -46 -36 -1 -4 -2 -13 -3 -19 -1 -6 -2 -15 -3 -19 -1 -4 -1 -10 -2 -14 -1 -4 -2 -13 -3 -19 -1 -6 -2 -14 -3 -17 0 -8 -3 -18 -5 -22 -13 -22 -36 -48 -54 -59 -9 -6 -9 -6 -12 -7 -1 -1 -4 -2 -7 -3 -2 -1 -4 -2 -5 -2 -1 0 -4 -1 -7 -2 -11 -4 -41 -4 -51 1 -19 8 -29 18 -35 35 -3 10 -4 36 -1 46 1 4 2 7 2 8 0 2 7 17 11 23 5 8 13 17 21 23 9 8 20 14 22 14 1 0 3 1 4 2 9 4 43 4 52 0 2 -1 4 -2 5 -2 1 0 3 -1 6 -2 9 -5 11 -4 35 24 11 13 11 17 -5 30 -7 6 -36 20 -40 20 -1 0 -4 1 -6 2 -17 6 -53 6 -73 0 -15 -4 -21 -6 -34 -13 -16 -8 -27 -16 -40 -28 -20 -19 -36 -41 -42 -59 -8 -19 -11 -33 -12 -43 -2 -17 -11 -42 -19 -50 0 -1 -1 -2 -1 -2 0 -2 -10 -15 -15 -20 -16 -15 -36 -16 -42 -1 -4 7 -4 29 -1 45 1 6 2 13 2 14 0 2 1 8 2 15 1 6 2 14 3 18 1 4 1 10 2 14 1 4 2 13 3 19 2 13 4 22 5 33 1 3 2 11 3 18 4 24 3 31 -4 34 -5 3 -57 3 -66 1 -6 -1 -12 -7 -12 -10 0 -7 -3 -6 -17 3 -5 3 -9 6 -9 6 -1 0 -3 1 -5 2 -21 9 -59 11 -82 3 -21 -6 -30 -11 -50 -25 -11 -7 -31 -27 -38 -38 -2 -2 -5 -7 -8 -11 -7 -11 -20 -39 -23 -50 -1 -3 -1 -6 -2 -7 -1 -1 -2 -6 -2 -10 -3 -15 -4 -19 -7 -25 -1 -4 -3 -9 -5 -11 -1 -3 -3 -6 -3 -7 -19 -37 -50 -53 -63 -32 -3 5 -3 36 0 57 2 15 5 34 8 53 6 45 -7 89 -30 101 -11 7 -27 11 -38 11 -6 0 -27 -4 -30 -5 -2 -1 -4 -2 -5 -2 0 0 -3 -1 -5 -2 -3 -1 -5 -3 -6 -3 -11 -5 -11 -6 -21 -13 -13 -10 -31 -28 -37 -39 -4 -7 -6 -5 -10 13 -9 46 -65 65 -112 39 -1 -1 -3 -2 -4 -2 -5 -2 -15 -10 -20 -15 -3 -3 -7 -6 -9 -8 -2 -1 -6 -6 -10 -10 -10 -12 -12 -9 -7 15 4 22 2 23 -41 23 -38 0 -43 -2 -45 -19 0 -2 -1 -10 -2 -16 -3 -19 -6 -35 -7 -42 -2 -13 -3 -21 -5 -29 0 -5 -2 -12 -2 -16 -1 -7 -4 -18 -6 -21 -1 0 -2 -3 -4 -7 -2 -3 -4 -6 -5 -7 0 -1 -1 -2 -1 -2 0 -1 -10 -14 -14 -18 -10 -12 -26 -24 -40 -31 -12 -6 -18 -8 -26 -9 -3 -1 -7 -2 -9 -3 -26 -7 -61 1 -75 18 -9 11 -9 11 8 12 27 1 53 8 76 18 11 5 14 7 20 10 17 12 36 30 41 40 0 1 2 5 4 7 4 8 9 25 11 40 0 8 -2 23 -6 30 -1 2 -2 4 -2 5 0 2 -9 15 -15 21 -8 8 -15 12 -29 19 -24 10 -65 11 -93 1 -2 -1 -6 -2 -8 -3 -3 0 -6 -1 -7 -2 -1 0 -6 -3 -11 -6 -6 -2 -13 -6 -17 -9 -4 -2 -7 -5 -8 -5 -14 -9 -48 -45 -48 -51 0 0 -1 -1 -1 -2 -2 -2 -11 -19 -11 -20 0 -1 -1 -3 -2 -4 -3 -8 -9 -31 -11 -42 -2 -24 -27 -66 -46 -76 -7 -4 -20 -5 -25 -1 -12 9 -12 28 -2 90 2 13 4 23 5 33 1 3 2 11 3 18 1 6 2 13 3 16 0 9 1 9 24 9 31 0 31 0 37 40 3 20 1 22 -25 23 -26 0 -26 0 -23 10 0 3 1 10 2 15 1 5 2 13 2 17 4 19 3 28 -3 31 -3 2 -58 3 -67 1z m295 -151 c18 -10 10 -39 -15 -56 -3 -1 -6 -3 -7 -4 -6 -4 -22 -11 -30 -13 -3 -1 -7 -2 -9 -3 -8 -2 -24 -3 -24 0 0 39 57 90 85 76z m819 -1 c7 -2 10 -3 19 -10 11 -9 11 -11 5 -35 -2 -9 -8 -26 -9 -30 -4 -11 -13 -29 -21 -40 -1 -2 -3 -5 -4 -7 -4 -6 -22 -23 -25 -23 0 0 -2 -1 -3 -2 -19 -14 -49 -7 -60 15 -8 16 -9 50 -2 64 1 2 2 4 2 5 0 0 1 3 2 5 1 2 3 6 5 10 17 36 58 58 91 48z m574 -293 c0 -8 -20 -29 -33 -36 -23 -11 -45 -3 -30 10 7 6 28 17 46 23 8 3 10 3 12 5 4 1 5 1 5 -2z"/></g></svg></a>
+
+      <span class="top-meta">Propuesta para</span><img class="client-logo" src="data:image/png;base64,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" alt="Grupo Canter" width="90" height="27">
+    </div>
+    <div class="top-actions"><a class="btn btn-line" href="#fases"><span class="lg">Ver las fases</span><span class="sm">Fases</span></a><a class="btn btn-fill" href="#siguiente"><span class="lg">Siguiente paso</span><span class="sm">Contacto</span></a></div>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="context">Postventa, Administración de consorcios y atención al cliente · Diciembre 2026 <span class="draft">borrador v3</span></p>
+      <h1>Cada cliente, <span class="hl">una sola historia.</span></h1>
+      <p class="lead">Una plataforma propia de Canter, hecha desde cero, que reemplaza la web de requerimientos y une Postventa y Consorcios: cada cliente con su historia, sus unidades y sus garantías; cada reclamo desde el mail hasta la conformidad firmada; la agenda del equipo en el celular y los números del mes sin planillas. Sobre esa base sumamos lo que pidieron José, Yani y Juli: WhatsApp por área, app para el cliente y consulta con IA.</p>
+      <div class="figures">
+        <div class="fig"><b class="num">23</b><span>consorcios: 21 edificios, Harmonie y Reserva Tajamar</span></div>
+        <div class="fig"><b class="num">20</b><span>mails por día en Postventa, con respuesta obligatoria en 48 h</span></div>
+        <div class="fig"><b class="num">9.093</b><span>requerimientos en la web actual, que pasan con su historia</span></div>
+        <div class="fig"><b class="num">4</b><span>fases; la primera, Postventa y Consorcios en una plataforma propia</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="screen win" aria-label="Ficha de una unidad, con datos de ejemplo">
+        <div class="win-head"><span class="brand cs-brand">Canter</span><span class="t">Ficha de la unidad</span></div>
+        <div class="unit-head">
+          <div class="bld">11</div>
+          <div><b>Edificio 11 · Unidad 3A</b><span>Propietaria: María R. (desde 2024; antes Jorge L.) · Posesión: 2019</span></div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><span>Garantía</span><b style="font-size:1rem;margin-top:8px"><span class="chip ok2">vigente</span></b></div>
+          <div class="kpi"><span>Pedidos abiertos</span><b>1</b></div>
+          <div class="kpi"><span>Mensajes del mes</span><b>7</b></div>
+        </div>
+        <ul class="tl">
+          <li><span class="ar"><i class="a-post"></i>Postventa</span><span>Mail: humedad en el baño<small>Garantía vigente · respuesta aprobada por Juli</small></span></li>
+          <li><span class="ar"><i class="a-post"></i>Postventa</span><span>Visita jue 10:00 · equipo de Ángel<small>Reclamo 2481 · confirmada por WhatsApp</small></span></li>
+          <li><span class="ar"><i class="a-cons"></i>Consorcios</span><span>Aviso: corte de agua el viernes<small>Enviado a todo el Edificio 11 · por WhatsApp y mail</small></span></li>
+          <li><span class="ar"><i class="a-post"></i>Postventa</span><span>Reclamo 2310 cerrado<small>Fotos, detalle y conformidad firmada · apto de Juli</small></span></li>
+        </ul>
+        <p class="s-sample">Datos de ejemplo</p>
+      </div>
+      <figure class="tag tag-float" aria-label="Reclamo de ejemplo con su recorrido">
+        <div class="tag-head">
+          <div class="cs-av" aria-hidden="true" style="background:var(--m-celeste);color:var(--m-accent-ink)">MR</div>
+          <div>
+            <div class="tag-id">Reclamo 2481</div>
+            <div class="tag-sub">Humedad en el techo del baño<br>Edificio 11 · Unidad 3A</div>
+          </div>
+        </div>
+        <div class="tag-rows">
+          <div><span>Área</span><b id="t-area" style="font-size:.95rem">—</b></div>
+          <div><span>Respaldo</span><b id="t-mail" style="font-size:.95rem">—</b></div>
+          <div><span>Días</span><b id="t-days">—</b></div>
+        </div>
+        <ol class="trail" id="trail" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+        <div class="tag-status">
+          <span><span class="muted">Ahora:</span> <strong id="t-stage">Pedido</strong></span>
+          <button class="pause" id="t-pause" type="button" aria-pressed="false">Pausar</button>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section class="block" id="problema">
+  <div class="wrap">
+    <h2>Lo que nos contaron José, Yani y Juli</h2>
+    <p class="intro">La liquidación, la conciliación y la cobranza funcionan. El tiempo se va en la comunicación, en controlar a mano y en herramientas que no ayudan. Cada área resolvió como pudo: Arquitectura usa Dropbox, Legales Drive, Administración Monday, Consorcios la web y Postventa la web más Claude.</p>
+    <div class="problems p4">
+      <article class="problem">
+        <p class="area">Atención</p>
+        <h3>Seis WhatsApp y un cliente que escribe a todos</h3>
+        <p>Cada área tiene su número. Si una no responde, el cliente escribe a otra. El bot actual sigue confundiendo los códigos de los edificios y no está conectado al sistema.</p>
+      </article>
+      <article class="problem">
+        <p class="area">Postventa</p>
+        <h3>Veinte mails por día que solo una persona sabe filtrar</h3>
+        <p>Cada mail exige saber si la garantía corre, quién era el dueño anterior y si el propietario es prioritario. Esa información está repartida en contratos, planillas y la web. Juli la juntó en carpetas con Claude, pero se queda sin tokens y la IA no ve la foto como ella.</p>
+      </article>
+      <article class="problem">
+        <p class="area">Respaldo y plata</p>
+        <h3>Trabajos difíciles de probar y de cobrar</h3>
+        <p>Hubo juicios donde no se pudo probar una intervención. La conformidad va en Jotform, las facturas de caja chica en Monday y en papel, los certificados cada 15 días y el listado para facturar a los consorcios sale exportando Monday a Excel.</p>
+      </article>
+      <article class="problem">
+        <p class="area">Operativo</p>
+        <h3>Cientos de grupos con proveedores y guardias</h3>
+        <p>Medio día afuera son 150 mensajes. El puesto que coordina proveedores depende del criterio de una persona y es el que más rota: dura un año como mucho.</p>
+      </article>
+      <article class="problem">
+        <p class="area">Información</p>
+        <h3>Lo que sabe un área, las otras no lo ven</h3>
+        <p>Legales avisa por mail los cambios de propietario y a veces se olvida. Nadie sabe en el momento si un cliente tiene una carta documento. Para saber cuánto paga el 3.º A hay que preguntarle a Yani.</p>
+      </article>
+      <article class="problem">
+        <p class="area">Herramientas</p>
+        <h3>Una web de requerimientos que guarda todo y muestra poco</h3>
+        <p>La agenda no funciona en el celular: los chicos abren requerimiento por requerimiento para saber adónde ir. No se puede dar de baja a quien se fue sin perder su historia ni cancelar lo mal cargado. Los filtros no sirven para medir a cada equipo. Cualquier cambio depende de su desarrollador.</p>
+      </article>
+    </div>
+
+    <div class="vs">
+      <div class="vs-col today">
+        <span class="vs-lab">Hoy</span>
+        <div class="chats" role="img" aria-label="Lista de chats de WhatsApp de ejemplo">
+          <div class="chat"><div class="av">CO</div><div><b>Consorcios Canter</b><span>¿Me reenvían el cupón? No puedo entrar…</span></div><em>23</em></div>
+          <div class="chat"><div class="av">PV</div><div><b>Postventa</b><span>Les escribí a consorcios y no me contestaron</span></div><em>9</em></div>
+          <div class="chat"><div class="av">LI</div><div><b>Limpieza · supervisores</b><span>Foto del palier del 2.º piso</span></div><em>41</em></div>
+          <div class="chat"><div class="av">GA</div><div><b>Guardias Harmonie</b><span>Ronda 03:00 sin novedades</span></div><em>68</em></div>
+          <div class="chat"><div class="av">AL</div><div><b>Alquileres</b><span>¿Esto lo ve consorcios o ustedes?</span></div><em>5</em></div>
+        </div>
+        <p class="vs-note">Cada conversación vive en un teléfono distinto. Lo que se respondió en un chat no lo ve el área de al lado ni queda en la ficha del cliente.</p>
+      </div>
+      <div class="vs-col next">
+        <span class="vs-lab">Con el sistema</span>
+        <div class="inbox" aria-label="Bandeja única de ejemplo">
+          <div class="ib-row"><div><b>María R. · Ed. 11 · 3A</b><span>Pide el cupón de noviembre</span></div><div class="ib-meta"><span class="chip info">Consorcios</span><span class="chip ok2">respuesta lista</span></div></div>
+          <div class="ib-row"><div><b>Lucas F. · Ed. 4 · 7B</b><span>Humedad en el techo, adjunta foto</span></div><div class="ib-meta"><span class="chip info">Postventa</span><span class="chip">reclamo 2482</span></div></div>
+          <div class="ib-row"><div><b>Proveedor de limpieza</b><span>Trabajo cerrado con foto · Ed. 2</span></div><div class="ib-meta"><span class="chip info">Operativo</span><span class="chip ok2">cerrado</span></div></div>
+        </div>
+        <div class="sugg"><span>Respuesta sugerida</span>Hola María, te adjunto el cupón de noviembre de la unidad 3A. Vence el 10/12 y lo podés pagar por SIRO con tu código de pago.<cite>Fuente: sistema de consorcios · se envía cuando Azul la aprueba</cite></div>
+        <p class="vs-note">Un número por área, atendido desde una bandeja con usuarios. La IA identifica la unidad, propone la respuesta y deriva lo que no corresponde al área.</p>
+      </div>
+    </div>
+
+    <details class="more">
+      <summary>Ver la comparación tema por tema</summary>
+      <div class="ba-wrap">
+      <table class="ba">
+        <thead><tr><th scope="col">Tema</th><th scope="col">Hoy</th><th scope="col" class="next-h">Con el sistema</th></tr></thead>
+        <tbody>
+          <tr><td>WhatsApp</td><td class="today">Un teléfono por área y grupos sueltos</td><td class="next">Un número por área en una bandeja con usuarios, todo guardado en la ficha</td></tr>
+          <tr><td>Mails</td><td class="today">Mañanas enteras respondiendo uno por uno</td><td class="next">Borrador sugerido con el reglamento y el historial de la unidad</td></tr>
+          <tr><td>Requerimientos</td><td class="today">Formularios largos y pendientes de a uno; difícil desde el celular</td><td class="next">Tablero por área y etapa, alta en pocos campos y cierre con foto desde el celular</td></tr>
+          <tr><td>Reclamos</td><td class="today">Llegan por mail o WhatsApp; la web está deshabilitada</td><td class="next">App con número de reclamo y copia por correo, como pide el acta de posesión</td></tr>
+          <tr><td>Proveedores</td><td class="today">Seguimiento por grupos y llamadas</td><td class="next">Trabajos con foto y cierre; alerta si un proveedor no responde</td></tr>
+          <tr><td>Morosos</td><td class="today">Desde 2 meses, uno por uno por WhatsApp</td><td class="next">Recordatorios por etapa y lista de quién respondió</td></tr>
+          <tr><td>Facturas</td><td class="today">Se bajan del mail y se renombran con el código del edificio</td><td class="next">El proveedor saca la foto y elige el consorcio; alerta si el monto se va de lo habitual</td></tr>
+          <tr><td>Cambios de titular</td><td class="today">Legales manda un mail, si se acuerda</td><td class="next">Legales lo carga en la ficha y consorcios lo ve en el momento</td></tr>
+          <tr><td>Garantías</td><td class="today">Se buscan en el contrato y en planillas, mail por mail</td><td class="next">La ficha dice qué garantía corre, desde la posesión original, con la cláusula</td></tr>
+          <tr><td>Agenda del equipo</td><td class="today">Un número y una hora por trabajo; no anda en el celular</td><td class="next">Lo de hoy de cada persona, ordenado por cercanía, con mapa y contacto</td></tr>
+          <tr><td>Conformidad</td><td class="today">Jotform aparte o papel que se pierde</td><td class="next">Firma, token al propietario, fotos con hora y lugar y audio, en el legajo del trabajo</td></tr>
+          <tr><td>Certificados y caja chica</td><td class="today">Planillas, Monday y facturas en papel</td><td class="next">Salen de la agenda y de la foto de la factura; se cargan solos en Monday</td></tr>
+          <tr><td>Trabajos a consorcios</td><td class="today">Monday a Excel, Excel a Yani, Yani responde en Excel</td><td class="next">Listado mensual por consorcio que Yani valida en la plataforma</td></tr>
+          <tr><td>Consultas de José</td><td class="today">Se le pregunta a Yani o a Juli</td><td class="next">Se le pregunta a la ficha, con la fuente de cada dato</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- PLATAFORMA PROPIA -->
+<section class="block" id="plataforma">
+  <div class="wrap">
+    <h2>La web de requerimientos, <span class="hl">hecha de nuevo</span></h2>
+    <p class="intro">Recorrimos el sistema actual pantalla por pantalla. El circuito sirve: generar, derivar, ejecutar, completar y dar el apto técnico. Lo que no sirve es cómo se usa. Proponemos rehacerlo como una plataforma propia de Canter, con todos sus ABM, y que sea la base donde después se conecta todo lo demás.</p>
+    <div class="vs">
+      <div class="vs-col today">
+        <span class="vs-lab">Hoy</span>
+        <div class="legacy" role="img" aria-label="Esquema del formulario de alta de la web actual">
+          <div class="lg-top">Sistema de Requerimientos<small>Sistema de Administración de Reclamos y Reservas de Amenities.</small></div>
+          <div class="lg-body">
+            <div class="lg-menu"><i>RECLAMOS:</i><span>Inicio</span><span>Generar Reclamo</span><span>Ver Pendientes</span><span>Consultas</span><i>CONSORCIOS Y DEPTOS:</i><span>Ver Consorcios</span><span>Ver Deptos</span></div>
+            <div class="lg-form">
+              <label>(*) Tipo de Req.:</label><span>Seleccionar...</span>
+              <label>(*) Gestión / SubTipo:</label><span>(SIN ESPECIFICAR)</span>
+              <label>Ubicación:</label><span>(SIN ESPECIFICAR)</span>
+              <label>Producto:</label><span>(SIN ESPECIFICAR)</span>
+              <label>Cantidad:</label><span></span>
+              <label>Prioridad:</label><span>Normal</span>
+              <label>Fecha de Venc.:</label><span></span>
+              <label>Fecha de Ejecución:</label><span></span>
+              <label>Título del Req.:</label><span></span>
+              <label>Estado:</label><span>(SIN ESPECIFICAR)</span>
+              <label>Etapa:</label><span>(SIN ESPECIFICAR)</span>
+              <label>(*) Edificio Afectado:</label><span>(SELECCIONAR CONSORCIO)</span>
+              <div class="lg-more">+ detalle, destinatario, 4 adjuntos y copia por mail a 24 usuarios</div>
+            </div>
+          </div>
+        </div>
+        <p class="vs-note">El alta pide más de 15 datos. Los pendientes se eligen de a uno en un desplegable, muchos campos quedan vacíos y lo importante se escribe en el texto del pedido.</p>
+      </div>
+      <div class="vs-col next">
+        <span class="vs-lab">Con la plataforma nueva</span>
+        <div class="screen win" aria-label="Tablero de requerimientos de ejemplo">
+          <div class="win-head"><span class="brand cs-brand">Canter</span><span class="t">Requerimientos · Postventa</span></div>
+          <div class="flt"><span class="chip info">Jerónimo</span><span class="chip bad">3 vencidos</span><span class="chip">1 urgente</span></div>
+          <div class="board">
+            <div class="col"><h5>Visita <span>3</span></h5>
+              <div class="card"><b>Filtración en cochera</b><small>Jerónimo · 088</small></div>
+              <div class="card"><b>Humedad en medianera</b><small>Jerónimo · 062 · semanal</small></div>
+            </div>
+            <div class="col"><h5>Presupuesto <span>1</span></h5>
+              <div class="card"><b>Pared de baño</b><small>Galatea · 034</small><small class="late">venció ayer</small></div>
+            </div>
+            <div class="col"><h5>Ejecución <span>2</span></h5>
+              <div class="card"><b>Puertas de emergencia</b><small>Ejecuta Fixed · sem. 30/11</small></div>
+              <div class="card"><b>Placard y espejo</b><small>Jerónimo · 041</small></div>
+            </div>
+            <div class="col"><h5>Finalizado</h5>
+              <div class="card"><b>Luminarias palier 1</b><small>Dalí · 3 plafones</small></div>
+            </div>
+          </div>
+          <p class="s-sample">Datos de ejemplo</p>
+        </div>
+        <p class="vs-note">Tablero por área y por etapa, con vencimientos a la vista. El alta pide lo justo y el resto se completa en el camino. Funciona igual en la computadora y en el celular, también para Fixed, limpieza y seguridad.</p>
+      </div>
+    </div>
+
+    <div class="keep k3">
+      <div><h3>Todos los ABM, depurados</h3><p>Edificios, unidades, propietarios e inquilinos, usuarios y áreas, tipos y subtipos, ubicaciones, productos y etapas. Hoy hay 25 tipos con 19 de baja, subtipos huérfanos y proveedores cargados como subtipos: se ordenan al migrar.</p></div>
+      <div><h3>El circuito de Postventa, tal cual</h3><p>Entra, Juli autoriza, Lucía agenda, el equipo trabaja, Lucía controla y Juli da el apto técnico. Con visita de inspección y presupuesto a aprobar por el consorcio. Quién ejecuta, cuándo y el contacto son datos, no texto.</p></div>
+      <div><h3>Migración completa</h3><p>Los requerimientos actuales con sus movimientos y fotos, y las unidades con sus propietarios, pasan a la plataforma nueva.</p></div>
+      <div><h3>Agenda, proveedores y reservas</h3><p>La agenda de trabajos que hoy muestra solo un número y una hora, los prestadores que entran a cada edificio y las reservas de los 55 amenities, en el mismo lugar.</p></div>
+      <div><h3>Lo que ven los vecinos</h3><p>Un portal nuevo reemplaza la web de autogestión: reclamos con foto, reservas y quién está autorizado a entrar. Nadie pierde nada al apagar la web vieja.</p></div>
+      <div><h3>Nada se borra</h3><p>Los usuarios de quien se fue se desactivan y su historia queda. Lo mal cargado se cierra con una razón y se puede restaurar. Cada cambio deja rastro de quién y cuándo.</p></div>
+    </div>
+
+    <h3 class="sub-h">Lo que se conecta y lo que se trae adentro</h3>
+    <div class="keep k3" style="margin-top:12px">
+      <div><h3>Lo que hoy hace Claude</h3><p>El resumen de cada mail, la respuesta sugerida, la carga del requerimiento y los avisos por WhatsApp que Juli y Lucía armaron con Claude pasan a la plataforma. Con los datos ordenados, la IA no tiene que leer carpetas enteras para cada mail.</p></div>
+      <div><h3>Monday de Administración</h3><p>Las facturas de caja chica y los certificados se cargan solos en el tablero que usa Administración, hasta que esa área se sume a la plataforma.</p></div>
+      <div><h3>Sistema de consorcios</h3><p>Sigue siendo la fuente de expensas, cobranza por SIRO y liquidación. Lo leemos por la API que su desarrollador ya dejó lista.</p></div>
+      <div><h3>El correo como medio oficial</h3><p>El acta de posesión fija el correo. Cada reclamo deja una copia por correo con su número, y el cierre se informa por mail.</p></div>
+      <div><h3>Jotform</h3><p>Se reemplaza por la conformidad dentro del trabajo: firma, token y audio. Las conformidades anteriores se adjuntan a cada requerimiento al migrar.</p></div>
+      <div><h3>La base de lo que sigue</h3><p>Sobre estas tablas se conectan después WhatsApp, la app del cliente y el resto de las áreas. Por eso va primero.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RECORRIDO -->
+<section class="block" id="recorrido">
+  <div class="wrap">
+    <h2>El recorrido de un reclamo de Postventa</h2>
+    <p class="intro">Con la fase 1 funcionando, siga un reclamo por humedad desde que llega el mail hasta que queda cerrado, firmado y certificado: quién lo toca, qué registra y qué controla la plataforma.</p>
+    <ol class="steps" id="steps"></ol>
+    <div class="j-body">
+      <div class="j-text" aria-live="polite">
+        <h3 id="j-title"></h3>
+        <p id="j-text"></p>
+        <p class="j-who" id="j-who"></p>
+        <p class="j-diff" id="j-diff"></p>
+        <div class="counters j-counters">
+          <div class="counter" id="c-area"><span>Área</span><b class="t">—</b></div>
+          <div class="counter" id="c-mail"><span>Respaldo por correo</span><b class="t">—</b></div>
+          <div class="counter" id="c-est"><span>Estado</span><b class="t">—</b></div>
+        </div>
+        <div class="j-nav">
+          <button class="btn btn-line" type="button" id="j-prev">Paso anterior</button>
+          <button class="btn btn-fill" type="button" id="j-next">Siguiente paso</button>
+        </div>
+      </div>
+      <div class="j-screen">
+        <div class="screen phone" id="j-phone" aria-label="Pantalla que ve cada persona en este paso"></div>
+      </div>
+    </div>
+    <div class="rule">
+      <b>Sin fotos, detalle y conformidad, no está terminado.</b>
+      <span>La regla de la nueva agenda de Postventa, controlada por la plataforma. Cada reclamo tiene su número, su respaldo por correo y su legajo en la ficha del cliente, listo para mostrar ante un reclamo o un juez.</span>
+    </div>
+  </div>
+</section>
+
+<!-- PREGUNTAS -->
+<section class="block" id="preguntas">
+  <div class="wrap">
+    <h2>Preguntas que hoy cuesta responder</h2>
+    <p class="intro">Las que salieron en las tres reuniones, y desde qué fase la plataforma las responde.</p>
+    <div class="qgrid">
+      <div class="qcard"><p>¿Esta garantía corre? ¿Quién era el dueño anterior?</p><span class="f1">Fase 1</span></div>
+      <div class="qcard"><p>¿Qué tiene que hacer hoy cada equipo, y en qué orden?</p><span class="f1">Fase 1</span></div>
+      <div class="qcard"><p>¿Cuánto resolvió el equipo de Ángel y cuánto el de Carolina esta semana?</p><span class="f1">Fase 1</span></div>
+      <div class="qcard"><p>¿Qué trabajos se cerraron sin fotos o sin conformidad?</p><span class="f1">Fase 1</span></div>
+      <div class="qcard"><p>¿Qué le facturo a cada consorcio este mes?</p><span class="f1">Fase 1</span></div>
+      <div class="qcard"><p>¿Qué rubros, productos y contratistas generan más postventa?</p><span class="f1">Fase 1</span></div>
+      <div class="qcard"><p>¿Qué reclamos siguen abiertos en cada edificio y quién los tiene?</p><span class="f1">Fase 1</span></div>
+      <div class="qcard"><p>¿Qué mails llevan más de 48 h sin respuesta?</p><span class="f1">Fase 1</span></div>
+      <div class="qcard"><p>¿Qué le dijimos a este cliente, por cualquier canal?</p><span>Fase 2</span></div>
+      <div class="qcard"><p>¿Cuánto paga el 3.º A y está al día?</p><span>Fase 2</span></div>
+      <div class="qcard"><p>¿Qué consultas se repiten más y cuánto tardamos en responder?</p><span>Fase 2</span></div>
+      <div class="qcard"><p>¿Quién debe más de 2 meses y a quién ya se le avisó?</p><span>Fase 3</span></div>
+      <div class="qcard"><p>¿Cuánto se recaudó para cada obra extraordinaria?</p><span>Fase 3</span></div>
+      <div class="qcard"><p>¿Qué se le prometió a este cliente y qué dice su contrato?</p><span>Fase 4</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SISTEMA -->
+<section class="block" id="sistema">
+  <div class="wrap">
+    <h2>Cuatro bloques sobre una <span class="hl">base común</span></h2>
+    <p class="intro">Edificios, unidades, clientes y garantías se cargan una vez en la plataforma, migrados de la web actual. Todo lo que pasa en Postventa, la atención, el operativo y la administración queda en esa misma ficha. Elija un bloque para ver qué incluye.</p>
+
+    <div class="map" role="tablist" aria-label="Bloques del sistema">
+      <button class="engine e1" role="tab" id="tab-req" aria-controls="p-req" aria-selected="true">
+        <span class="e-name">Postventa y requerimientos</span><span class="e-meta">Mail con IA, circuito, agenda, app de campo, conformidad y certificados</span><span class="e-count">Fase 1</span>
+      </button>
+      <button class="engine e2" role="tab" id="tab-aten" aria-controls="p-aten" aria-selected="false" tabindex="-1">
+        <span class="e-name">Atención</span><span class="e-meta">WhatsApp por área, mail, app de clientes</span><span class="e-count">Fase 2</span>
+      </button>
+      <div class="core">
+        <span class="e-name">Base común</span>
+        <p>Edificios, unidades, clientes por DNI con sus titulares anteriores, cuadro de garantías, usuarios, áreas y catálogos. La historia de cada cliente y cada unidad. Nada se borra: se corrige con rastro.</p>
+        <span class="e-count" style="margin-top:10px">Fase 1</span>
+      </div>
+      <button class="engine e3" role="tab" id="tab-oper" aria-controls="p-oper" aria-selected="false" tabindex="-1">
+        <span class="e-name">Operativo y administración</span><span class="e-meta">Facturación, obras extraordinarias, proveedores, vencimientos y morosos</span><span class="e-count">Fase 3</span>
+      </button>
+      <button class="engine e4" role="tab" id="tab-dire" aria-controls="p-dire" aria-selected="false" tabindex="-1">
+        <span class="e-name">Consulta con IA</span><span class="e-meta">Preguntas en lenguaje natural sobre cualquier cliente o unidad</span><span class="e-count">Fases 2 y 4</span>
+      </button>
+    </div>
+
+    <div class="panel" id="p-req" role="tabpanel" aria-labelledby="tab-req">
+      <div>
+        <span class="phase-pill">Fase 1</span>
+        <h3>Postventa de punta a punta</h3>
+        <ul class="caps"><li>Bandeja del mail de Postventa: resumen con antigüedad, titular, garantía y reclamos previos, y respuesta sugerida que Juli aprueba</li><li>Al aprobar, sale la respuesta y se crea el requerimiento, con control de las 48 h</li><li>Agenda de Lucía con zonas, autos, trabajos de varios días y tareas backup</li><li>App de campo: lo de hoy por cercanía, fotos con hora y lugar, informe y conformidad con firma, token y audio</li><li>Avisos por WhatsApp al propietario y al consorcio, y mail al cerrar</li><li>Vistas y tableros que Juli arma sola; certificado quincenal, caja chica con foto de factura a Monday y listado mensual para Yani</li></ul>
+      </div>
+      <div class="screen phone" aria-label="Pantalla de ejemplo: el día de un equipo en el celular">
+        <div class="s-bar"><span>8:52</span><span class="brand cs-brand">Canter</span></div>
+        <div class="s-title">Hoy · Ángel <small>Kangoo · día Harmonie</small></div>
+        <div class="s-list">
+          <div class="s-row"><span>9:00 Visita · Harmonie T2 · 4B</span><span class="chip info">informe</span></div>
+          <div class="s-row"><span>10:30 Visita · Harmonie T5 · 1A</span><span class="chip info">informe</span></div>
+          <div class="s-row"><span>13:00 Pintura día 2 · Harmonie T1 · 3C</span><span class="chip ok2">confirmado</span></div>
+          <div class="s-row"><span>15:00 Filtración · Harmonie cocheras</span><span class="chip">backup</span></div>
+        </div>
+        <figure class="pic"><svg viewBox="0 0 300 120" role="img" aria-label="Mapa del recorrido del día en Harmonie"><rect width="300" height="120" fill="#EEF0EA"/><path d="M0 30H300M0 84H300M64 0V120M168 0V120M240 0V120" stroke="#fff" stroke-width="9"/><path d="M0 30H300M0 84H300M64 0V120M168 0V120M240 0V120" stroke="#E2E4DE" stroke-width="1"/><rect x="176" y="38" width="56" height="38" rx="5" fill="#D8E6CF"/><text x="204" y="61" font-size="8" text-anchor="middle" fill="#6C8060" font-family="sans-serif">Plaza</text><rect x="74" y="38" width="86" height="38" rx="5" fill="#E4E2DB"/><text x="117" y="52" font-size="8" text-anchor="middle" fill="#8A877D" font-family="sans-serif">Harmonie</text><path d="M30 30 H118 V84 H204 V30 H262" fill="none" stroke="#CE0531" stroke-width="3" stroke-dasharray="6 4" stroke-linecap="round"/><g font-family="sans-serif" font-size="9" font-weight="700" fill="#fff" text-anchor="middle"><circle cx="30" cy="30" r="8" fill="#2E2E2E"/><text x="30" y="33">1</text><circle cx="118" cy="84" r="8" fill="#2E2E2E"/><text x="118" y="87">2</text><circle cx="204" cy="84" r="8" fill="#CE0531"/><text x="204" y="87">3</text><circle cx="262" cy="30" r="8" fill="#8A8A8A"/><text x="262" y="33">4</text></g><circle cx="160" cy="84" r="5" fill="#2F7BF6" stroke="#fff" stroke-width="2"/></svg><figcaption>4 paradas · 1 viaje</figcaption></figure>
+        <span class="s-btn">Llegué · avisar al propietario</span>
+        <span class="s-btn ghost">Me demoro más de 20 min</span>
+        <p class="s-sample">Datos de ejemplo</p>
+      </div>
+    </div>
+
+    <div class="panel" id="p-aten" role="tabpanel" aria-labelledby="tab-aten" hidden>
+      <div>
+        <span class="phase-pill">Fase 2</span>
+        <h3>Una bandeja para todo lo que entra</h3>
+        <ul class="caps"><li>Un número de WhatsApp por área, atendido desde la computadora con usuario propio; reemplaza el bot actual</li><li>Mails de Consorcios y del resto de las áreas con respuesta sugerida a partir del reglamento y del historial</li><li>La app pregunta "¿En qué te podemos ayudar hoy?": el cliente escribe con sus palabras, la IA deriva y el área puede re-derivar</li><li>Revisión del mensaje antes de enviarlo y aviso si un cliente enojado lleva más de 7 h sin respuesta</li><li>El equipo revisa y envía; cuando la respuesta acierta siempre, se automatiza ese tipo de consulta</li><li>App de clientes: expensas, reservas y reclamos con número y foto, que entran como requerimientos</li></ul>
+      </div>
+      <div class="screen phone" aria-label="Pantalla de ejemplo: app del cliente">
+        <div class="s-bar"><span>9:41</span><span class="brand cs-brand">Canter</span></div>
+        <div class="s-title">Hola, María <small>Ed. 11 · 3A</small></div>
+        <p class="s-note">¿En qué te podemos ayudar hoy?</p>
+        <div class="s-list">
+          <div class="s-row"><span>Expensas de noviembre</span><span class="chip ok2">pagadas</span></div>
+          <div class="s-row"><span>Reclamo 2481</span><span class="chip info">visita jue</span></div>
+          <div class="s-row"><span>Reservar el SUM</span><span class="v">›</span></div>
+          <div class="s-row"><span>Pedir libre deuda</span><span class="v">›</span></div>
+        </div>
+        <span class="s-btn">Hacer un pedido</span>
+        <p class="s-sample">Datos de ejemplo</p>
+      </div>
+    </div>
+
+    <div class="panel" id="p-oper" role="tabpanel" aria-labelledby="tab-oper" hidden>
+      <div>
+        <span class="phase-pill">Fase 3</span>
+        <h3>El operativo y la administración sin depender de una persona</h3>
+        <ul class="caps"><li>Factura electrónica a cada consorcio desde los emisores de Postventa (Juli y contratistas), con CUIT o como consumidor final</li><li>Obras extraordinarias: presupuesto aprobado, cuotas, recaudación, contratista y certificación con el precio congelado</li><li>Cada proveedor ve sus trabajos del día, por edificio y por zona</li><li>Alerta cuando un proveedor no respondió a tiempo, antes de que llame el cliente</li><li>Novedades de guardias y limpieza resumidas por edificio, sin leer cada grupo</li><li>Vencimientos de bomberos, tanques, matafuegos y seguros con aviso al proveedor</li><li>Morosos por etapa, facturas con foto y control de montos, libre deuda al instante</li></ul>
+      </div>
+      <div class="screen" aria-label="Pantalla de ejemplo: proveedores">
+        <div class="s-title">Proveedores <small>hoy</small></div>
+        <div style="overflow-x:auto">
+          <table class="s-table">
+            <thead><tr><th>Proveedor</th><th>Abiertos</th><th>Cerrados</th><th>Sin respuesta</th></tr></thead>
+            <tbody>
+              <tr><td>Limpieza</td><td>6</td><td>14</td><td><span class="chip ok">0</span></td></tr>
+              <tr><td>Ascensores</td><td>3</td><td>1</td><td><span class="chip bad">2</span></td></tr>
+              <tr><td>Piletas</td><td>1</td><td>4</td><td><span class="chip ok">0</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="s-warn" style="margin-top:14px"><b>Ascensor detenido · Ed. 7</b><span>Avisado a las 9:12 por la guardia · sin respuesta del técnico hace 2 h</span></div>
+        <p class="s-sample">Datos de ejemplo</p>
+      </div>
+    </div>
+
+    <div class="panel" id="p-dire" role="tabpanel" aria-labelledby="tab-dire" hidden>
+      <div>
+        <span class="phase-pill">Fases 2 y 4</span>
+        <h3>Preguntarle a la ficha, no a una persona</h3>
+        <ul class="caps"><li>Preguntas en lenguaje natural sobre una unidad, un edificio o un cliente</li><li>Cada respuesta indica de dónde sale el dato: expensas, un mail, un reclamo, un contrato</li><li>Responde con lo que sabe y avisa cuando falta información</li><li>Cada usuario ve solo lo que su rol le permite</li><li>En la fase 4: conversaciones grabadas y transcriptas, sin precios ni pagos, y aviso cuando lo dicho no coincide con lo firmado</li></ul>
+      </div>
+      <div class="screen phone" aria-label="Pantalla de ejemplo: consulta con IA">
+        <div class="s-bar"><span>18:20</span><span class="brand cs-brand">Consultar</span></div>
+        <div class="bub me">¿Cuánto paga el 3.º A del edificio 11 y está al día?</div>
+        <div class="bub ai">Expensas de octubre: <b>$ 148.300</b>, pagadas el 08/11 por SIRO.
+          <ul><li>Propietaria: María R.; inquilino desde octubre: Julián P.</li><li>1 reclamo abierto: humedad en el baño, visita el jueves</li></ul>
+          <small>Fuentes: sistema de consorcios, ficha de la unidad, reclamo 2481</small></div>
+        <p class="s-sample">Datos de ejemplo</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- FASES -->
+<section class="block" id="fases">
+  <div class="wrap">
+    <h2>Cuatro fases, empezando por la base</h2>
+    <p class="intro">Primero, Postventa y Consorcios en una plataforma propia que reemplaza la web de requerimientos: es lo que ya usan todos los días. Después los canales de atención, que es lo que Yani pidió resolver. Después la plata y el operativo, y al final el resto de Canter. Cada fase empieza cuando la anterior está aprobada en uso real. Los plazos se confirman al cerrar el alcance.</p>
+    <ol class="phases ph4">
+      <li class="phase first">
+        <span class="ph-n">Fase 1 · Plataforma propia</span>
+        <h3>Postventa y Consorcios, unidos</h3>
+        <p class="ph-result">La web de requerimientos se apaga y cada reclamo va del mail a la conformidad firmada en un solo lugar</p>
+        <ul>
+          <li>Base, clientes con titulares anteriores y cuadro de garantías</li>
+          <li>Requerimientos y circuito de 6 pasos, sin borrar nada</li>
+          <li>Agenda de Lucía y app de campo con mapa, fotos y conformidad</li>
+          <li>Avisos por WhatsApp y mail al propietario y al consorcio</li>
+          <li>Mail de Postventa con IA y ficha del cliente</li>
+          <li>Vistas, tableros, certificados, caja chica y Monday</li>
+          <li>Reservas, portal del vecino, prestadores y migración</li>
+        </ul>
+        <p class="ph-milestones">Se aprueba con 45 días de uso real y acompañamiento diario</p>
+      </li>
+      <li class="phase">
+        <span class="ph-n">Fase 2 · Atención</span>
+        <h3>WhatsApp, app del cliente e IA</h3>
+        <p class="ph-result">El cliente escribe en un solo lugar y no tiene que saber a qué área</p>
+        <ul>
+          <li>WhatsApp por área en la bandeja, empezando por Consorcios</li>
+          <li>App del cliente con derivación por IA, tickets y contratos</li>
+          <li>Expensas leídas del sistema de consorcios</li>
+          <li>Base de conocimiento y consulta con IA</li>
+          <li>Revisión antes de enviar y alertas de atención</li>
+        </ul>
+        <p class="ph-milestones">Se aprueba con un mes real en Harmonie o Reserva Tajamar</p>
+      </li>
+      <li class="phase">
+        <span class="ph-n">Fase 3 · Administración y operativo</span>
+        <h3>La plata y los proveedores</h3>
+        <p class="ph-result">Lo que hoy se controla a mano sale de la plataforma</p>
+        <ul>
+          <li>Factura electrónica a consorcios desde varios emisores</li>
+          <li>Obras extraordinarias de punta a punta</li>
+          <li>Morosos por etapa y débito automático desde el portal</li>
+          <li>Facturas y pagos a proveedores de consorcios</li>
+          <li>Puesto operativo, vencimientos técnicos y guardias</li>
+          <li>Libre deuda, reuniones y votaciones</li>
+        </ul>
+        <p class="ph-milestones">Se cotiza al cerrar la fase 2</p>
+      </li>
+      <li class="phase">
+        <span class="ph-n">Fase 4 · Todo Canter</span>
+        <h3>Arquitectura, Legales y el resto</h3>
+        <p class="ph-result">Cada cliente tiene una sola historia, de la seña en adelante</p>
+        <ul>
+          <li>Arquitectura y gestión de obra</li>
+          <li>Materiales por m² y stock de reposición</li>
+          <li>Legales, Alquileres y Comercial en la ficha</li>
+          <li>Grabación y transcripción de conversaciones</li>
+          <li>Lo dicho contra lo firmado</li>
+        </ul>
+        <p class="ph-milestones">Alcance a definir área por área</p>
+      </li>
+    </ol>
+
+    <div class="deliver"><b>Cada fase se entrega con</b><span>Demostración</span><span>Prueba con datos de Canter</span><span>Capacitación</span><span>Aprobación del responsable</span></div>
+
+    <div class="pilot">
+      <div>
+        <h3>Cómo se aprueba la fase 1</h3>
+        <p>Con 45 días de uso real en Postventa y en todas las áreas que hoy usan la web de requerimientos (Consorcios, L&amp;B, Fixed, limpieza y seguridad), con nosotros pegados a la plataforma y feedback diario de Juli y Lucía.</p>
+      </div>
+      <ol>
+        <li>Antes de programar, un prototipo navegable para validar con Juli, Lucía, Ángel, Carolina y Yani.</li>
+        <li>Se migran edificios, unidades, clientes y requerimientos: primero los de 2026, después el histórico.</li>
+        <li>Cada usuario entra con su cuenta y los permisos de su rol.</li>
+        <li>Los requerimientos nuevos se cargan solo en la plataforma; la web anterior queda para consulta.</li>
+        <li>Ajustamos formularios, agenda y avisos en el día.</li>
+        <li>Al cierre: todos los trabajos con fotos, detalle y conformidad, y el certificado y el listado para Yani saliendo de la plataforma.</li>
+      </ol>
+    </div>
+
+    <details class="more mods">
+      <summary>Ver los 40 módulos de cada fase</summary>
+      <div class="ax-tw">
+        <table class="ax-t">
+          <thead><tr><th>Módulo</th><th>Qué incluye</th><th>Fase</th></tr></thead>
+          <tbody>
+            <tr class="ax-group"><td colspan="3">Fase 1 · Plataforma propia de Postventa y Consorcios</td></tr>
+            <tr><td><span class="ax-id">M·01</span> <span class="ax-name">Base, usuarios y permisos</span></td><td>Ingreso para equipo, operarios, proveedores y clientes; un usuario por persona; roles combinables (Lucía carga, Ángel y Carolina ven, Juli autoriza); usuarios que se desactivan sin perder su historia; registro de quién hizo qué</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
+            <tr><td><span class="ax-id">M·02</span> <span class="ax-name">Edificios y urbanizaciones</span></td><td>21 edificios, Harmonie y Reserva Tajamar con su código, zona, vencimientos y lugar de pago</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
+            <tr><td><span class="ax-id">M·03</span> <span class="ax-name">Unidades</span></td><td>Departamentos, casas, cocheras y locales: piso, tipo, porcentajes, estado judicial, fecha de posesión y ubicaciones por edificio</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
+            <tr><td><span class="ax-id">M·04</span> <span class="ax-name">Clientes y titularidad</span></td><td>Cliente único por DNI con todos sus productos; titulares anteriores con fechas; inquilinos, administradores e inmobiliarias; marca de prioritario o inversor; alta al recibir la unidad, sin esperar la primera expensa</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
+            <tr><td><span class="ax-id">M·05</span> <span class="ax-name">Cuadro de garantías</span></td><td>Garantías por rubro de 15 días a 10 años, por tipo de producto; vigencia calculada desde la posesión original; avisos de mantenimiento al consorcio</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
+            <tr><td><span class="ax-id">M·06</span> <span class="ax-name">Catálogos</span></td><td>Tipos y subtipos depurados, ubicaciones, productos con unidad y precio, estados, etapas y razones de cierre</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
+            <tr><td><span class="ax-id">M·07</span> <span class="ax-name">Requerimientos</span></td><td>Alta corta desde computadora o celular, fotos y videos sin límite, canal de origen, quién ejecuta, cuándo, contacto y quién paga; detección de duplicados</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
+            <tr><td><span class="ax-id">M·08</span> <span class="ax-name">Circuito y cierre</span></td><td>Los 6 pasos de Postventa, visita de inspección y presupuesto con aprobación del consorcio; derivar, demorar, rechazar y cancelar con razón; papelera y restauración; historial limpio; no se cierra sin fotos, detalle y conformidad</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
+            <tr><td><span class="ax-id">M·09</span> <span class="ax-name">Agenda de ejecuciones</span></td><td>Vistas día, semana y mes por persona, equipo, auto y edificio; reglas de jornada, zonas (Harmonie en un día), dos autos, trabajos de varios días, tareas backup y reprogramación</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
+            <tr><td><span class="ax-id">M·10</span> <span class="ax-name">App de campo</span></td><td>Lo de hoy de cada persona, ordenado por cercanía con mapa; fotos con hora y geolocalización; aviso de llegada y de demora; informe de visita; pasos guiados</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
+            <tr><td><span class="ax-id">M·11</span> <span class="ax-name">Conformidad con respaldo</span></td><td>Firma en pantalla, token al mail o celular del propietario y audio opcional; legajo de cada trabajo; reemplaza Jotform</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
+            <tr><td><span class="ax-id">M·12</span> <span class="ax-name">Avisos automáticos</span></td><td>WhatsApp al propietario para confirmar la visita, aviso al consorcio por trabajos en espacios comunes, aviso de cambios de turno, mail de cierre y alertas de vencidos</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
+            <tr><td><span class="ax-id">M·13</span> <span class="ax-name">Equipos y proveedores</span></td><td>Equipos de Postventa y Consorcio, operarios, externos y contratistas; prestadores con DNI, foto, seguro y vencimientos; cierre de sus trabajos con foto y monto</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
+            <tr><td><span class="ax-id">M·14</span> <span class="ax-name">Vistas y tableros</span></td><td>Filtros guardados que arma cada usuario; rendimiento por equipo y operario; resumen diario; control de 48 h; rubros, productos y contratistas que generan postventa</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
+            <tr><td><span class="ax-id">M·15</span> <span class="ax-name">Certificados y trabajos a consorcios</span></td><td>Certificado quincenal desde la agenda; reparto de horas entre Canter y cada consorcio; listado mensual que Yani valida antes del 20; mano de obra, materiales, ganancia y costos fijos por consorcio</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
+            <tr><td><span class="ax-id">M·16</span> <span class="ax-name">Caja chica, facturas y Monday</span></td><td>Fondo fijo y entregas; foto de la factura en la orden de trabajo; aprobación de Juli; carga automática en el Monday de Administración; control del papel; cierre antes del 1 de cada mes; alerta de montos fuera de lo habitual</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
+            <tr><td><span class="ax-id">M·17</span> <span class="ax-name">Mail de Postventa con IA</span></td><td>Bandeja de la casilla de Postventa; resumen con contexto; respuesta sugerida que se aprueba antes de enviar; crea el requerimiento; reconoce comentarios; ofrece días libres de la agenda</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
+            <tr><td><span class="ax-id">M·18</span> <span class="ax-name">Ficha del cliente</span></td><td>Requerimientos, mails de varias cuentas, documentos y contratos, notas del equipo y legajos de cada trabajo, por cliente y por unidad</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
+            <tr><td><span class="ax-id">M·19</span> <span class="ax-name">Reservas de amenities</span></td><td>Los 55 asadores, hidros y SUM: reglas, reservas, confirmación y listado para el encargado</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
+            <tr><td><span class="ax-id">M·20</span> <span class="ax-name">Portal del vecino</span></td><td>Reemplaza la web de autogestión: reclamos con foto, reservas y prestadores autorizados</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
+            <tr><td><span class="ax-id">M·21</span> <span class="ax-name">Consultas</span></td><td>Filtros combinados, búsqueda y exportación a Excel</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
+            <tr><td><span class="ax-id">M·22</span> <span class="ax-name">Migración</span></td><td>Requerimientos con movimientos y fotos, edificios, unidades, personas, catálogos y conformidades; primero 2026, después el histórico</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
+            <tr class="ax-group"><td colspan="3">Fase 2 · Atención y canales</td></tr>
+            <tr><td><span class="ax-id">M·23</span> <span class="ax-name">WhatsApp por área</span></td><td>Un número por área en una bandeja con usuarios; reemplaza el bot actual; todo queda en la ficha</td><td><span class="ax-ph ph2">Fase 2</span></td></tr>
+            <tr><td><span class="ax-id">M·24</span> <span class="ax-name">App del cliente</span></td><td>"¿En qué te podemos ayudar hoy?", texto libre y foto; la IA deriva y el área re-deriva; tickets con estado; varias unidades; contratos visibles; web app con notificaciones; copia formal por correo</td><td><span class="ax-ph ph2">Fase 2</span></td></tr>
+            <tr><td><span class="ax-id">M·25</span> <span class="ax-name">Expensas y estado de cuenta</span></td><td>Lectura del sistema de consorcios por su API</td><td><span class="ax-ph ph2">Fase 2</span></td></tr>
+            <tr><td><span class="ax-id">M·26</span> <span class="ax-name">Base de conocimiento</span></td><td>Reglamentos, manual de uso, cuadro de garantías y comunicados; la misma información para quien compró por inmobiliaria o reventa</td><td><span class="ax-ph ph2">Fase 2</span></td></tr>
+            <tr><td><span class="ax-id">M·27</span> <span class="ax-name">Consulta con IA</span></td><td>Preguntas en lenguaje natural sobre clientes y unidades, con la fuente de cada dato y según el rol</td><td><span class="ax-ph ph2">Fase 2</span></td></tr>
+            <tr><td><span class="ax-id">M·28</span> <span class="ax-name">Alertas de atención</span></td><td>Revisión del mensaje antes de enviarlo; tono del cliente; escalado si lleva más de 7 h sin respuesta; lenguaje claro con el cliente</td><td><span class="ax-ph ph2">Fase 2</span></td></tr>
+            <tr class="ax-group"><td colspan="3">Fase 3 · Administración y operativo</td></tr>
+            <tr><td><span class="ax-id">M·29</span> <span class="ax-name">Factura electrónica</span></td><td>Facturas a los consorcios desde varios emisores (Juli y contratistas), con punto de venta y tipo de comprobante; consorcios con CUIT o consumidor final</td><td><span class="ax-ph ph3">Fase 3</span></td></tr>
+            <tr><td><span class="ax-id">M·30</span> <span class="ax-name">Obras extraordinarias</span></td><td>Presupuesto, aprobación en reunión, cuotas, recaudación, contratista, precio congelado, certificación de mano de obra y material</td><td><span class="ax-ph ph3">Fase 3</span></td></tr>
+            <tr><td><span class="ax-id">M·31</span> <span class="ax-name">Morosos y cobranza</span></td><td>Avisos por etapa, lista de quién respondió y alta y baja del débito automático desde el portal</td><td><span class="ax-ph ph3">Fase 3</span></td></tr>
+            <tr><td><span class="ax-id">M·32</span> <span class="ax-name">Facturas y pagos de consorcios</span></td><td>El proveedor sube la foto y elige el consorcio; agenda de pagos; alerta de montos</td><td><span class="ax-ph ph3">Fase 3</span></td></tr>
+            <tr><td><span class="ax-id">M·33</span> <span class="ax-name">Operativo de consorcios</span></td><td>Trabajos de proveedores por día y zona, alerta si no responden, vencimientos técnicos y novedades de guardias y limpieza resumidas</td><td><span class="ax-ph ph3">Fase 3</span></td></tr>
+            <tr><td><span class="ax-id">M·34</span> <span class="ax-name">Libre deuda, reuniones y votaciones</span></td><td>Libre deuda desde la app, asistencia y presupuestos de reuniones, votos ponderados por porcentaje</td><td><span class="ax-ph ph3">Fase 3</span></td></tr>
+            <tr class="ax-group"><td colspan="3">Fase 4 · El resto de Canter</td></tr>
+            <tr><td><span class="ax-id">M·35</span> <span class="ax-name">Arquitectura y obra</span></td><td>Gestión de obra, extras y ampliaciones, con lo que hoy vive en Dropbox</td><td><span class="ax-ph ph4">Fase 4</span></td></tr>
+            <tr><td><span class="ax-id">M·36</span> <span class="ax-name">Materiales y reposición</span></td><td>Consumos por m², topes de reposición y stock para reparaciones futuras</td><td><span class="ax-ph ph4">Fase 4</span></td></tr>
+            <tr><td><span class="ax-id">M·37</span> <span class="ax-name">Legales</span></td><td>Contratos firmados (seña, boleto, acta de posesión, reglamento), cambios de titular y cartas documento en la ficha</td><td><span class="ax-ph ph4">Fase 4</span></td></tr>
+            <tr><td><span class="ax-id">M·38</span> <span class="ax-name">Alquileres y Comercial</span></td><td>Sus clientes, documentos y conversaciones en la misma ficha</td><td><span class="ax-ph ph4">Fase 4</span></td></tr>
+            <tr><td><span class="ax-id">M·39</span> <span class="ax-name">Grabación y transcripción</span></td><td>Reuniones y llamadas grabadas con aviso, transcriptas, sin registrar precios ni pagos</td><td><span class="ax-ph ph4">Fase 4</span></td></tr>
+            <tr><td><span class="ax-id">M·40</span> <span class="ax-name">Lo dicho contra lo firmado</span></td><td>Aviso cuando una conversación contradice un contrato</td><td><span class="ax-ph ph4">Fase 4</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- RETORNO -->
+<section class="block" id="inversion">
+  <div class="wrap">
+    <h2>Inversión</h2>
+    <p class="intro">El precio de la fase 1 se cierra con el alcance de esta propuesta. Como en todos nuestros proyectos, la propuesta económica sale de un cálculo de retorno: lo que se paga tiene que poder cubrirse con el tiempo que el equipo recupera.</p>
+    <div class="prices p3">
+      <div class="price main">
+        <div class="p-label">Fase 1 · Postventa y Consorcios</div>
+        <div class="p-amount txt">A definir</div>
+        <div class="p-foot">Financiable en 12, 18 o 24 cuotas por contrato.</div>
+      </div>
+      <div class="price">
+        <div class="p-label">Mantenimiento mensual</div>
+        <div class="p-amount txt">A definir</div>
+        <div class="p-foot">Hosting, copias de seguridad, monitoreo, actualizaciones, soporte y los 45 días de acompañamiento del lanzamiento.</div>
+      </div>
+      <div class="price">
+        <div class="p-label">Fases 2, 3 y 4</div>
+        <div class="p-amount txt">Se cotizan aparte</div>
+        <div class="p-foot">Con el mismo criterio, al terminar la fase anterior.</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:48px">Cuánto tiempo recupera el equipo con mails, avisos y controles automáticos</h3>
+    <p class="annex-note" style="margin-top:0">Los valores iniciales son de ejemplo. Cámbielos por los de Canter.</p>
+    <div class="calc" style="margin-top:16px">
+      <div class="calc-in">
+        <div class="row2">
+          <label for="r-pp">Personas que responden mails y WhatsApp o arman controles <input type="number" id="r-pp" min="1" max="50" value="5"></label>
+          <label for="r-hh">Horas por día de cada una <input type="number" id="r-hh" min="0" max="12" step="0.5" value="4"></label>
+        </div>
+        <label for="r-pc">Parte de ese tiempo que se ahorra <output id="r-pco">30%</output><input type="range" id="r-pc" min="10" max="60" step="5" value="30"></label>
+        <label for="r-cost">Costo de una hora de trabajo, en pesos (opcional) <input type="number" id="r-cost" min="0" step="500" placeholder="Ej.: 8000"></label>
+        <p class="calc-note">Se toman 22 días hábiles por mes.</p>
+      </div>
+      <div class="calc-out">
+        <div><span>Horas recuperadas por mes</span><b class="num" id="r-h">—</b><small id="r-hs">—</small></div>
+        <div><span>Equivale a</span><b class="num" id="r-fte">—</b><small>personas de jornada completa (8 h)</small></div>
+        <div><span>Valor del tiempo recuperado</span><b class="num" id="r-val">—</b><small id="r-vs">Cargue el costo por hora</small></div>
+      </div>
+    </div>
+
+    <div class="terms">
+      <div>
+        <h3>Lo que necesitamos de Canter</h3>
+        <ul>
+          <li>Exportación completa de la web de requerimientos, con fotos, o acceso a su base</li>
+          <li>Un usuario de Juli en la web actual y acceso a la API del sistema de consorcios</li>
+          <li>Cuadro de garantías vigente, actas de posesión y manuales de uso tipo</li>
+          <li>Las carpetas que hoy usa Claude en Postventa (contratos y planillas de Reserva, MID y Harmonie)</li>
+          <li>El tablero de Monday que usa Administración para facturas y certificados</li>
+          <li>Responsables: Juli y Lucía en Postventa, Yani o quien la reemplace en Consorcios</li>
+          <li>Feedback diario durante los 45 días del lanzamiento</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Se contrata aparte</h3>
+        <ul>
+          <li>Mensajes de WhatsApp según la tarifa de Meta</li>
+          <li>Consumo de IA (lo que cobra el proveedor de IA por uso)</li>
+          <li>Grabación de llamadas, si se suma en la fase 4 (costo por minuto)</li>
+          <li>Cambios en el sistema de consorcios que dependan de su desarrollador</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Para validar</h3>
+        <ul>
+          <li>Cómo se exportan los datos de la web actual y a nombre de quién están</li>
+          <li>Validez de la conformidad con token y audio, con el abogado de Canter</li>
+          <li>Si la fase 1 tiene que estar lista antes de la licencia de Yani</li>
+          <li>Volumen real de mails, mensajes y reservas por semana</li>
+          <li>Plantillas de WhatsApp que hoy usan Postventa y Consorcios</li>
+          <li>Qué consorcio hace el piloto de la fase 2</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGUIENTE PASO -->
+<section class="block" id="siguiente">
+  <div class="wrap">
+    <h2>Siguiente paso</h2>
+    <p class="intro">Una reunión con José, Yani y Juli para recorrer esta propuesta, confirmar el alcance de la fase 1 y ver cómo se exportan los datos actuales. Con eso cerramos precio y plazos y armamos el prototipo para validar con el equipo.</p>
+    <div class="cta">
+      <div>
+        <h2>Revisemos la fase 1</h2>
+        <p>Matías Lucero · mlucero@temacy.com · +54 9 351 258 5909</p>
+      </div>
+      <div class="btns">
+        <a class="btn btn-line" href="https://wa.me/5493512585909" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>temacy · Propuesta para Grupo Canter · borrador v3 · 01/12/2026</span>
+    <span>Los datos de las pantallas son de ejemplo.</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var BAR='<div class="s-bar"><span>9:41</span><span class="brand cs-brand">Canter</span></div>';
+  var J=[
+    {s:'Mail',t:'Llega el mail del propietario',x:'María escribe a Postventa por una humedad en el techo del baño y adjunta una foto. El mail entra a la bandeja de Postventa dentro de la plataforma, con su reloj de 48 h.',w:'Propietaria · correo',a:'Postventa',m:'Mail',e:'Nuevo',d:0,
+     ui:BAR+'<div class="s-title">Bandeja Postventa <small>quedan 47 h</small></div><div class="bub me">Hay una mancha de humedad en el techo del baño y se está agrandando.</div><figure class="pic"><svg viewBox="0 0 300 130" role="img" aria-label="Mancha de humedad en el techo"><defs><linearGradient id="pac" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F0EA"/><stop offset="1" stop-color="#DDD7CC"/></linearGradient><radialGradient id="pas" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8C7A5E" stop-opacity=".55"/><stop offset=".6" stop-color="#A8957A" stop-opacity=".35"/><stop offset="1" stop-color="#B9A88E" stop-opacity="0"/></radialGradient></defs><rect width="300" height="130" fill="url(#pac)"/><path d="M0 92 L300 78 L300 130 L0 130Z" fill="#E7E2D8"/><path d="M0 92 L300 78" stroke="#CFC7B8" stroke-width="1.5"/><rect x="214" y="96" width="62" height="34" rx="3" fill="#FAFAF8" stroke="#D9D3C8"/><circle cx="245" cy="18" r="9" fill="#FFF8E1" stroke="#D9D3C8"/><path d="M245 0v9" stroke="#BDB5A6" stroke-width="2"/><ellipse cx="118" cy="44" rx="74" ry="34" fill="url(#pas)"/><ellipse cx="150" cy="38" rx="40" ry="22" fill="url(#pas)"/><circle cx="96" cy="58" r="3" fill="#8C7A5E" fill-opacity=".4"/><circle cx="128" cy="66" r="2" fill="#8C7A5E" fill-opacity=".35"/></svg><figcaption>IMG_2481.jpg · foto adjunta</figcaption></figure><p class="s-sample">Datos de ejemplo</p>'},
+    {s:'Contexto',t:'La IA trae todo lo que Juli busca a mano',x:'Reconoce a la propietaria y su unidad, la fecha de posesión, el dueño anterior, la garantía que corre y los reclamos y mails previos. Propone la respuesta en el tono de Canter.',w:'Automático · IA',a:'Postventa',m:'Mail',e:'Resumido',d:0,f:'La unidad de arriba tuvo un reclamo similar en 2025: la IA lo marca como posible origen.',
+     ui:BAR+'<div class="s-title">Resumen <small>Ed. 11 · 3A</small></div><div class="s-list"><div class="s-row"><span>Posesión</span><span>2019 · Jorge L.</span></div><div class="s-row"><span>Titular hoy</span><span>María R. (2024)</span></div><div class="s-row"><span>Garantía humedad</span><span class="chip ok2">vigente</span></div><div class="s-row"><span>Antecedente</span><span>Ed. 11 · 4A</span></div></div><p class="s-sample">Datos de ejemplo</p>'},
+    {s:'Autoriza',t:'Juli revisa, aprueba y sigue',x:'Juli mira la foto, ajusta si hace falta y aprueba. Sale la respuesta con el número de reclamo y se crea el requerimiento autorizado, con su prioridad, y pasa a Lucía.',w:'Juli · bandeja',a:'Postventa',m:'Enviado',e:'Autorizado',d:0,
+     ui:BAR+'<div class="s-title">Respuesta sugerida <small>a aprobar</small></div><div class="sugg"><span>Texto</span>Hola María, recibimos tu reclamo 2481. La humedad está dentro de la garantía. Lucía te va a escribir para acordar el día del trabajo.</div><span class="s-btn">Aprobar y crear requerimiento</span><p class="s-sample">Datos de ejemplo</p>'},
+    {s:'Agenda',t:'Lucía agenda y María confirma',x:'Lucía lo ubica junto a otros trabajos de edificios cercanos (Harmonie tiene su propio día), con auto y equipo. A María le llega un WhatsApp para confirmar; al confirmar, queda en la agenda de Ángel.',w:'Lucía · agenda',a:'Lucía',m:'WhatsApp',e:'Jue 10:00',d:1,f:'Si se cae el turno, Lucía asigna una tarea backup y reprograma.',
+     ui:BAR+'<div class="s-title">Jueves <small>Kangoo · Ángel</small></div><div class="s-list"><div class="s-row"><span>9:00 Visita · Ed. 9 · 2B</span><span class="chip info">informe</span></div><div class="s-row"><span>10:00 Humedad · Ed. 11 · 3A</span><span class="chip ok2">confirmó</span></div><div class="s-row"><span>13:00 Pintura día 2 · Ed. 6 · 1D</span><span class="chip">día 2</span></div><div class="s-row"><span>15:00 Tarea backup · Ed. 9</span><span class="chip">backup</span></div></div><p class="s-sample">Datos de ejemplo</p>'},
+    {s:'En el lugar',t:'El equipo trabaja y María firma',x:'Desde el celular: aviso de llegada, fotos del antes y el después con hora y lugar, detalle del trabajo y conformidad con firma y un token que le llega a María. Si hubo materiales, sube la foto de la factura.',w:'Equipo de Ángel · app de campo',a:'Equipo',m:'Firma + token',e:'Hecho',d:3,
+     ui:BAR+'<div class="s-title">Cerrar trabajo <small>Ed. 11 · 3A</small></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><figure class="pic" style="margin:8px 0 0"><svg viewBox="0 0 300 130" role="img" aria-label="Mancha de humedad en el techo"><defs><linearGradient id="pbc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F0EA"/><stop offset="1" stop-color="#DDD7CC"/></linearGradient><radialGradient id="pbs" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8C7A5E" stop-opacity=".55"/><stop offset=".6" stop-color="#A8957A" stop-opacity=".35"/><stop offset="1" stop-color="#B9A88E" stop-opacity="0"/></radialGradient></defs><rect width="300" height="130" fill="url(#pbc)"/><path d="M0 92 L300 78 L300 130 L0 130Z" fill="#E7E2D8"/><path d="M0 92 L300 78" stroke="#CFC7B8" stroke-width="1.5"/><rect x="214" y="96" width="62" height="34" rx="3" fill="#FAFAF8" stroke="#D9D3C8"/><circle cx="245" cy="18" r="9" fill="#FFF8E1" stroke="#D9D3C8"/><path d="M245 0v9" stroke="#BDB5A6" stroke-width="2"/><ellipse cx="118" cy="44" rx="74" ry="34" fill="url(#pbs)"/><ellipse cx="150" cy="38" rx="40" ry="22" fill="url(#pbs)"/><circle cx="96" cy="58" r="3" fill="#8C7A5E" fill-opacity=".4"/><circle cx="128" cy="66" r="2" fill="#8C7A5E" fill-opacity=".35"/></svg><figcaption>Antes · 09:58</figcaption></figure><figure class="pic" style="margin:8px 0 0"><svg viewBox="0 0 300 130" role="img" aria-label="Techo reparado y pintado"><defs><linearGradient id="pcc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F0EA"/><stop offset="1" stop-color="#DDD7CC"/></linearGradient><radialGradient id="pcs" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8C7A5E" stop-opacity=".55"/><stop offset=".6" stop-color="#A8957A" stop-opacity=".35"/><stop offset="1" stop-color="#B9A88E" stop-opacity="0"/></radialGradient></defs><rect width="300" height="130" fill="url(#pcc)"/><path d="M0 92 L300 78 L300 130 L0 130Z" fill="#E7E2D8"/><path d="M0 92 L300 78" stroke="#CFC7B8" stroke-width="1.5"/><rect x="214" y="96" width="62" height="34" rx="3" fill="#FAFAF8" stroke="#D9D3C8"/><circle cx="245" cy="18" r="9" fill="#FFF8E1" stroke="#D9D3C8"/><path d="M245 0v9" stroke="#BDB5A6" stroke-width="2"/></svg><figcaption>Después · 10:42</figcaption></figure></div><p class="s-sample" style="margin:4px 0 6px;text-align:left">Con hora y ubicación · Ed. 11 · 3A</p><div class="s-list"><div class="s-row"><span>Token de María</span><span class="chip ok2">validado</span></div><div class="s-row"><span>Factura de pintura</span><span class="v">$ 18.400</span></div></div><span class="s-btn">Enviar a Lucía</span><p class="s-sample">Datos de ejemplo</p>'},
+    {s:'Cierre',t:'Apto técnico, legajo y certificado',x:'Lucía controla fotos, detalle y conformidad; Juli da el apto técnico y a María le llega el mail de cierre. Todo queda en la ficha y las horas entran solas al certificado quincenal y, si corresponde, al listado del consorcio.',w:'Lucía y Juli · ficha',a:'Postventa',m:'Mail de cierre',e:'Cerrado',d:3,f:'Tiempo total: 3 días. Entra en el tablero del equipo de Ángel.',
+     ui:BAR+'<div class="s-title">Ficha · 3A <small>legajo</small></div><ul class="tl"><li><span class="ar"><i class="a-post"></i>Postventa</span><span>Humedad resuelta<small>Reclamo 2481 · 3 días · conformidad firmada</small></span></li><li><span class="ar"><i class="a-cons"></i>Consorcios</span><span>Montante: cargo al consorcio<small>Listado de diciembre</small></span></li><li><span class="ar"><i class="a-adm"></i>Administración</span><span>Factura de pintura<small>Cargada en Monday</small></span></li></ul><p class="s-sample">Datos de ejemplo</p>'}
+  ];
+  var stepsEl=document.getElementById('steps'),cur=0;
+  J.forEach(function(st,i){var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML='<span class="n">'+(i+1)+'</span>'+st.s;b.addEventListener('click',function(){go(i);});li.appendChild(b);stepsEl.appendChild(li);});
+  function setC(id,val){var el=document.getElementById(id);el.classList.toggle('off',val==='—');el.querySelector('b').textContent=val;}
+  function go(i){
+    cur=Math.max(0,Math.min(J.length-1,i));var st=J[cur];
+    stepsEl.querySelectorAll('button').forEach(function(b,k){b.classList.toggle('done',k<cur);if(k===cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+    document.getElementById('j-title').textContent=st.t;document.getElementById('j-text').textContent=st.x;
+    document.getElementById('j-who').textContent=st.w;document.getElementById('j-diff').textContent=st.f||'';
+    document.getElementById('j-phone').innerHTML=st.ui;
+    setC('c-area',st.a);setC('c-mail',st.m);setC('c-est',st.e);
+    document.getElementById('j-prev').disabled=cur===0;
+    document.getElementById('j-next').textContent=cur===J.length-1?'Volver al inicio':'Siguiente paso';
+  }
+  document.getElementById('j-prev').addEventListener('click',function(){go(cur-1);});
+  document.getElementById('j-next').addEventListener('click',function(){go(cur===J.length-1?0:cur+1);});
+  go(0);
+
+  var trail=document.querySelectorAll('#trail li'),hs=0,timer=null,paused=false;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tag(i){hs=i;var st=J[i];trail.forEach(function(li,k){li.className=k<i?'done':(k===i?'now':'');});
+    document.getElementById('t-stage').textContent=st.s;document.getElementById('t-area').textContent=st.a;document.getElementById('t-mail').textContent=st.m;document.getElementById('t-days').textContent=st.d;}
+  var pb=document.getElementById('t-pause');
+  function start(){timer=setInterval(function(){tag((hs+1)%J.length);},2400);}
+  if(reduce){tag(3);pb.hidden=true;}else{tag(0);start();}
+  pb.addEventListener('click',function(){paused=!paused;pb.setAttribute('aria-pressed',paused);pb.textContent=paused?'Reanudar':'Pausar';if(paused){clearInterval(timer);}else{start();}});
+
+  var tabs=[].slice.call(document.querySelectorAll('.engine[role="tab"]'));
+  function sel(t){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t);});t.addEventListener('keydown',function(e){var k=e.key,j=null;if(k==='ArrowRight'||k==='ArrowDown')j=(i+1)%tabs.length;if(k==='ArrowLeft'||k==='ArrowUp')j=(i-1+tabs.length)%tabs.length;if(j!==null){e.preventDefault();sel(tabs[j]);tabs[j].focus();}});});
+
+  var fmt=function(n,d){return n.toLocaleString('es-AR',{maximumFractionDigits:d||0});};
+  function calc(){
+    var pp=+document.getElementById('r-pp').value||0,hh=+document.getElementById('r-hh').value||0,pc=+document.getElementById('r-pc').value||0,cost=+document.getElementById('r-cost').value||0;
+    document.getElementById('r-pco').textContent=pc+'%';
+    var base=pp*hh*22,h=base*pc/100;
+    document.getElementById('r-h').textContent=fmt(h);
+    document.getElementById('r-hs').textContent='de '+fmt(base)+' horas por mes en atención';
+    document.getElementById('r-fte').textContent=fmt(h/(8*22),1);
+    if(cost>0){document.getElementById('r-val').textContent='$ '+fmt(h*cost);document.getElementById('r-vs').textContent='por mes, a $ '+fmt(cost)+' la hora';}
+    else{document.getElementById('r-val').textContent='—';document.getElementById('r-vs').textContent='Cargue el costo por hora';}
+  }
+  ['r-pp','r-hh','r-pc','r-cost'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+  calc();
+})();
+</script>
