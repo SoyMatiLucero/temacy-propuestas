@@ -909,6 +909,7 @@ h1,h2,h3{text-wrap:balance}
 @media (max-width:1000px){.fx-grid{grid-template-columns:1fr 1fr}.fx-main{grid-column:1/-1;order:-1}.fx-fill{grid-template-columns:1fr 1fr}}
 @media (max-width:700px){.fx-top{grid-template-columns:auto 1fr}.fx-kpis{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr)}.fx-kpis div{min-width:0;padding:8px 4px}.fx-grid,.fx-quotes,.fx-fill{grid-template-columns:1fr}.fx-search{display:none}.fx-tl li{grid-template-columns:64px 8px 1fr;gap:8px}.fx-when{font-size:.64rem}.fx-kpis span{font-size:.72rem}}
 @media print{.ficha{break-before:page}.fx,.fx-quotes,.fx-fill{break-inside:avoid}.fx-filters{display:none}}
+.price .p-amount{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -992,7 +993,7 @@ h1,h2,h3{text-wrap:balance}
       <div class="m-card"><span class="m-k">Qué se hace primero</span><b>Postventa y Consorcios en una plataforma propia</b><p>Reemplaza la web de requerimientos: del mail del propietario a la conformidad firmada, con agenda, app de campo y certificados.</p></div>
       <div class="m-card"><span class="m-k">Cómo se aprueba</span><b>45 días de uso real</b><p>Con acompañamiento diario. La fase siguiente arranca recién con la anterior aprobada en uso.</p></div>
       <div class="m-card"><span class="m-k">Qué devuelve</span><b class="m-num">96 h/mes</b><p>Con los valores de ejemplo y el escenario prudente: media persona de jornada completa. <a href="#inversion">Ver la cuenta</a></p></div>
-      <div class="m-card"><span class="m-k">Inversión</span><b>Fase 1 a definir</b><p>En 12, 18 o 24 cuotas. Las fases 2, 3 y 4 se cotizan aparte; WhatsApp e IA se pagan por uso.</p></div>
+      <div class="m-card"><span class="m-k">Inversión</span><b class="m-num">USD 1.944/mes</b><p>18 cuotas por la fase 1 (total USD 35.000, con 23 % de descuento) y un fee de USD 490 por mes. Hosting, IA y WhatsApp, por uso.</p></div>
     </div>
     <ol class="m-road" aria-label="Las cuatro fases">
       <li class="on"><span>Fase 1</span>Postventa y Consorcios</li>
@@ -1538,22 +1539,24 @@ h1,h2,h3{text-wrap:balance}
 <section class="block" id="inversion">
   <div class="wrap">
     <h2>Inversión</h2>
-    <p class="intro">El precio de la fase 1 se cierra con el alcance de esta propuesta. Como en todos nuestros proyectos, la propuesta económica sale de un cálculo de retorno: lo que se paga tiene que poder cubrirse con el tiempo que el equipo recupera.</p>
+    <p class="intro">Importes en USD, IVA no incluido, pagaderos en pesos al dólar MEP del día de pago. Como en todos nuestros proyectos, la propuesta económica sale de un cálculo de retorno: lo que se paga tiene que poder cubrirse con el tiempo que el equipo recupera.</p>
     <div class="prices p3">
       <div class="price main">
-        <div class="p-label">Fase 1 · Postventa y Consorcios</div>
-        <div class="p-amount txt">A definir</div>
-        <div class="p-foot">Financiable en 12, 18 o 24 cuotas por contrato.</div>
+        <div class="p-label">Puesta en marcha · fase 1</div>
+        <div class="p-amount">USD 1.944<small>/ mes</small></div>
+        <div class="p-foot">18 cuotas iguales · total USD 35.000</div>
+        <div class="p-disc"><s>USD 45.500</s><span>23 % de descuento incluido</span></div>
+        <div class="p-foot" style="margin-top:14px">Postventa y Consorcios en la plataforma propia, la ficha del cliente, la migración y los 45 días de acompañamiento.</div>
       </div>
       <div class="price">
-        <div class="p-label">Mantenimiento mensual</div>
-        <div class="p-amount txt">A definir</div>
-        <div class="p-foot">Hosting, copias de seguridad, monitoreo, actualizaciones, soporte y los 45 días de acompañamiento del lanzamiento.</div>
+        <div class="p-label">Fee mensual</div>
+        <div class="p-amount">USD 490<small>/ mes</small></div>
+        <div class="p-foot">Copias de seguridad, monitoreo, actualizaciones y soporte de la plataforma.</div>
       </div>
       <div class="price">
-        <div class="p-label">Fases 2, 3 y 4</div>
-        <div class="p-amount txt">Se cotizan aparte</div>
-        <div class="p-foot">Con el mismo criterio, al terminar la fase anterior.</div>
+        <div class="p-label">Consumos variables</div>
+        <div class="p-amount">Por uso</div>
+        <div class="p-foot">Hosting, IA, WhatsApp y correo, aparte del fee. Las fases 2, 3 y 4 se cotizan aparte, al terminar la anterior.</div>
       </div>
     </div>
 
@@ -1635,9 +1638,9 @@ h1,h2,h3{text-wrap:balance}
         <div><span>Dónde está la mayor parte</span><b id="roi-top" style="font-size:1.05rem;font-family:var(--sans);line-height:1.3">—</b><small id="roi-tops">—</small></div>
       </div>
       <div class="roi-money">
-        <label for="roi-cost">Costo mensual de una persona del equipo, con cargas, en pesos<input type="number" id="roi-cost" min="0" step="50000" placeholder="Ej.: 1.500.000" inputmode="numeric"></label>
-        <label for="roi-fee">Cuota mensual de la plataforma, cuando esté el precio<input type="number" id="roi-fee" min="0" step="50000" placeholder="A definir" inputmode="numeric"></label>
-        <div class="roi-verdict" id="roi-verdict" aria-live="polite"><span>Valor del tiempo recuperado</span><b class="num" id="roi-val">—</b><small id="roi-vs">Cargue el costo de una persona para pasarlo a pesos.</small><div class="roi-meter" id="roi-meter" hidden><i id="roi-meter-fill"></i></div></div>
+        <label for="roi-cost">Costo mensual de una persona del equipo, con cargas, en USD<input type="number" id="roi-cost" min="0" step="50" placeholder="Ej.: 1.200" inputmode="numeric"></label>
+        <label for="roi-fee">Lo que paga Canter por mes en las 18 cuotas (cuota + fee), en USD<input type="number" id="roi-fee" min="0" step="50" placeholder="Ej.: 2.434" inputmode="numeric"></label>
+        <div class="roi-verdict" id="roi-verdict" aria-live="polite"><span>Valor del tiempo recuperado</span><b class="num" id="roi-val">—</b><small id="roi-vs">Cargue el costo de una persona para pasarlo a dólares.</small><div class="roi-meter" id="roi-meter" hidden><i id="roi-meter-fill"></i></div></div>
       </div>
       <div class="roi-not">
         <b>Lo que esta cuenta no incluye, y también vale</b>
@@ -1785,8 +1788,8 @@ h1,h2,h3{text-wrap:balance}
     var cost=num(document.getElementById('roi-cost')),fee=num(document.getElementById('roi-fee')),val=fte*cost;
     var v=document.getElementById('roi-val'),vs=document.getElementById('roi-vs'),m=document.getElementById('roi-meter'),mf=document.getElementById('roi-meter-fill'),box=document.getElementById('roi-verdict');
     box.classList.remove('ok','short');m.hidden=true;
-    if(!cost){v.textContent='—';vs.textContent='Cargue el costo de una persona para pasarlo a pesos.';return;}
-    v.textContent='$ '+fmt(val);
+    if(!cost){v.textContent='—';vs.textContent='Cargue el costo de una persona para pasarlo a dólares.';return;}
+    v.textContent='USD '+fmt(val);
     if(!fee){vs.textContent='por mes. Una cuota de hasta ese monto se paga con el tiempo que vuelve.';return;}
     m.hidden=false;var ratio=val/fee;mf.style.width=Math.min(100,fee/val*100)+'%';
     if(ratio>=1){box.classList.add('ok');vs.textContent='por mes. La cuota usa el '+fmt(fee/val*100)+'% de ese valor: se cubre '+fmt(ratio,1)+' veces.';}
