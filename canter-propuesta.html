@@ -807,6 +807,38 @@ h1,h2,h3{text-wrap:balance}
  .roi-out,.roi-money{grid-template-columns:1fr}
  .roi-not ul{columns:1}
 }
+
+/* En un minuto */
+.minute{padding-top:clamp(24px,4vw,48px)}
+.m-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}
+.m-card{background:var(--surface);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.m-k{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2)}
+.m-card b{font-size:1.1rem;line-height:1.25}
+.m-card .m-num{font:500 clamp(1.6rem,3vw,2.2rem)/1.1 var(--mono);color:var(--hl)}
+.m-card p{margin:0;color:var(--ink-2);font-size:.92rem;line-height:1.45}
+.m-card a{color:var(--hl);font-weight:600}
+.m-road{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.m-road li{position:relative;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:.9rem;font-weight:600;line-height:1.3}
+.m-road li span{display:block;font:500 .7rem var(--mono);color:var(--ink-2);font-weight:500;margin-bottom:2px}
+.m-road li.on{background:var(--fill);border-color:var(--fill);color:var(--on-fill)}
+.m-road li.on span{color:var(--on-fill)}
+.m-decide{margin-top:14px;background:var(--ink);color:var(--bg);border-radius:16px;padding:20px 24px}
+.m-decide b{font-size:1rem}
+.m-decide ol{margin:10px 0 0;padding-left:20px;display:grid;grid-template-columns:1fr 1fr;gap:6px 32px;font-size:.93rem;color:color-mix(in srgb,var(--bg) 85%,transparent)}
+@media (max-width:900px){.m-grid,.m-road{grid-template-columns:1fr 1fr}.m-decide ol{grid-template-columns:1fr}}
+@media (max-width:520px){.m-grid,.m-road{grid-template-columns:1fr}}
+/* recorrido completo para imprimir */
+.j-print{display:none}
+@media print{
+ .j-print{display:block;margin-top:24px}
+ .j-print ol{padding-left:20px}.j-print li{margin-bottom:10px;break-inside:avoid}
+ .j-body,.steps{display:none!important}
+ .roi-money,.seg,.roi-tog,.pdf-dl{display:none!important}
+ .roi-row,.roi-out>div,.m-card,.m-decide{break-inside:avoid}
+ html,body{background:var(--bg)!important}
+ .minute{break-before:page;break-after:page}
+ .minute .wrap{break-inside:avoid}
+}
 </style>
 <header class="top">
   <div class="wrap">
@@ -815,7 +847,7 @@ h1,h2,h3{text-wrap:balance}
 
       <span class="top-meta">Propuesta para</span><img class="client-logo" src="data:image/png;base64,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" alt="Grupo Canter" width="90" height="27">
     </div>
-    <div class="top-actions"><a class="btn btn-line" href="#fases"><span class="lg">Ver las fases</span><span class="sm">Fases</span></a><a class="btn btn-fill" href="#siguiente"><span class="lg">Siguiente paso</span><span class="sm">Contacto</span></a></div>
+    <div class="top-actions"><a class="btn btn-line" href="#fases"><span class="lg">Ver las fases</span><span class="sm">Fases</span></a><a class="btn btn-line pdf-dl" href="canter-propuesta.pdf" download><span class="lg">PDF</span><span class="sm">PDF</span></a><a class="btn btn-fill" href="#siguiente"><span class="lg">Siguiente paso</span><span class="sm">Contacto</span></a></div>
   </div>
 </header>
 
@@ -879,6 +911,35 @@ h1,h2,h3{text-wrap:balance}
   </div>
 </section>
 
+<!-- RESUMEN -->
+<section class="block minute" id="resumen">
+  <div class="wrap">
+    <h2>En un minuto</h2>
+    <p class="intro">Lo esencial de la propuesta. El resto de la página es el detalle.</p>
+    <div class="m-grid">
+      <div class="m-card"><span class="m-k">Qué se hace primero</span><b>Postventa y Consorcios en una plataforma propia</b><p>Reemplaza la web de requerimientos: del mail del propietario a la conformidad firmada, con agenda, app de campo y certificados.</p></div>
+      <div class="m-card"><span class="m-k">Cómo se aprueba</span><b>45 días de uso real</b><p>Con acompañamiento diario. La fase siguiente arranca recién con la anterior aprobada en uso.</p></div>
+      <div class="m-card"><span class="m-k">Qué devuelve</span><b class="m-num">96 h/mes</b><p>Con los valores de ejemplo y el escenario prudente: media persona de jornada completa. <a href="#inversion">Ver la cuenta</a></p></div>
+      <div class="m-card"><span class="m-k">Inversión</span><b>Fase 1 a definir</b><p>En 12, 18 o 24 cuotas. Las fases 2, 3 y 4 se cotizan aparte; WhatsApp e IA se pagan por uso.</p></div>
+    </div>
+    <ol class="m-road" aria-label="Las cuatro fases">
+      <li class="on"><span>Fase 1</span>Postventa y Consorcios</li>
+      <li><span>Fase 2</span>WhatsApp, app del cliente e IA</li>
+      <li><span>Fase 3</span>Administración y operativo</li>
+      <li><span>Fase 4</span>Todo Canter</li>
+    </ol>
+    <div class="m-decide">
+      <b>Lo que necesitamos definir con José</b>
+      <ol>
+        <li>Arrancar por Postventa y Consorcios como fase 1.</li>
+        <li>Si la fase 1 tiene que estar en uso antes de la licencia de Yani.</li>
+        <li>Los responsables: Juli y Lucía en Postventa, y quién cubre a Yani en Consorcios.</li>
+        <li>La exportación de la web de requerimientos y el acceso a la API del sistema de consorcios.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
 <!-- PROBLEMA -->
 <section class="block" id="problema">
   <div class="wrap">
@@ -888,7 +949,7 @@ h1,h2,h3{text-wrap:balance}
       <article class="problem">
         <p class="area">Atención</p>
         <h3>Seis WhatsApp y un cliente que escribe a todos</h3>
-        <p>Cada área tiene su número. Si una no responde, el cliente escribe a otra. El bot actual sigue confundiendo los códigos de los edificios y no está conectado al sistema.</p>
+        <p>Cada área tiene su número; si una no responde, el cliente escribe a otra. El bot actual confunde los códigos de los edificios. Y en el operativo, cientos de grupos con proveedores: medio día afuera son 150 mensajes.</p>
       </article>
       <article class="problem">
         <p class="area">Postventa</p>
@@ -898,22 +959,12 @@ h1,h2,h3{text-wrap:balance}
       <article class="problem">
         <p class="area">Respaldo y plata</p>
         <h3>Trabajos difíciles de probar y de cobrar</h3>
-        <p>Hubo juicios donde no se pudo probar una intervención. La conformidad va en Jotform, las facturas de caja chica en Monday y en papel, los certificados cada 15 días y el listado para facturar a los consorcios sale exportando Monday a Excel.</p>
+        <p>Hubo juicios donde no se pudo probar una intervención. La conformidad va en Jotform, las facturas de caja chica en Monday y en papel, y el certificado quincenal y el listado para los consorcios salen exportando Monday a Excel.</p>
       </article>
       <article class="problem">
-        <p class="area">Operativo</p>
-        <h3>Cientos de grupos con proveedores y guardias</h3>
-        <p>Medio día afuera son 150 mensajes. El puesto que coordina proveedores depende del criterio de una persona y es el que más rota: dura un año como mucho.</p>
-      </article>
-      <article class="problem">
-        <p class="area">Información</p>
+        <p class="area">Información y herramientas</p>
         <h3>Lo que sabe un área, las otras no lo ven</h3>
-        <p>Legales avisa por mail los cambios de propietario y a veces se olvida. Nadie sabe en el momento si un cliente tiene una carta documento. Para saber cuánto paga el 3.º A hay que preguntarle a Yani.</p>
-      </article>
-      <article class="problem">
-        <p class="area">Herramientas</p>
-        <h3>Una web de requerimientos que guarda todo y muestra poco</h3>
-        <p>La agenda no funciona en el celular: los chicos abren requerimiento por requerimiento para saber adónde ir. No se puede dar de baja a quien se fue sin perder su historia ni cancelar lo mal cargado. Los filtros no sirven para medir a cada equipo. Cualquier cambio depende de su desarrollador.</p>
+        <p>Legales avisa por mail los cambios de propietario y a veces se olvida. La web de requerimientos no funciona en el celular, no deja dar de baja a quien se fue sin perder su historia y no sirve para medir a cada equipo. Cualquier cambio depende de su desarrollador.</p>
       </article>
     </div>
 
@@ -1073,6 +1124,7 @@ h1,h2,h3{text-wrap:balance}
         <div class="screen phone" id="j-phone" aria-label="Pantalla que ve cada persona en este paso"></div>
       </div>
     </div>
+    <div class="j-print" id="j-print"><h3>El recorrido, paso a paso</h3><ol></ol></div>
     <div class="rule">
       <b>Sin fotos, detalle y conformidad, no está terminado.</b>
       <span>La regla de la nueva agenda de Postventa, controlada por la plataforma. Cada reclamo tiene su número, su respaldo por correo y su legajo en la ficha del cliente, listo para mostrar ante un reclamo o un juez.</span>
@@ -1518,6 +1570,7 @@ h1,h2,h3{text-wrap:balance}
       </div>
       <div class="btns">
         <a class="btn btn-line" href="https://wa.me/5493512585909" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="btn btn-line pdf-dl" href="canter-propuesta.pdf" download>Descargar en PDF</a>
       </div>
     </div>
   </div>
@@ -1549,6 +1602,7 @@ h1,h2,h3{text-wrap:balance}
      ui:BAR+'<div class="s-title">Ficha · 3A <small>legajo</small></div><ul class="tl"><li><span class="ar"><i class="a-post"></i>Postventa</span><span>Humedad resuelta<small>Reclamo 2481 · 3 días · conformidad firmada</small></span></li><li><span class="ar"><i class="a-cons"></i>Consorcios</span><span>Montante: cargo al consorcio<small>Listado de diciembre</small></span></li><li><span class="ar"><i class="a-adm"></i>Administración</span><span>Factura de pintura<small>Cargada en Monday</small></span></li></ul><p class="s-sample">Datos de ejemplo</p>'}
   ];
   var stepsEl=document.getElementById('steps'),cur=0;
+  var jp=document.querySelector('#j-print ol');J.forEach(function(st){var li=document.createElement('li');li.innerHTML='<b></b> ';li.querySelector('b').textContent=st.s+'. '+st.t+'.';li.appendChild(document.createTextNode(st.x+(st.f?' '+st.f:'')));jp.appendChild(li);});
   J.forEach(function(st,i){var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML='<span class="n">'+(i+1)+'</span>'+st.s;b.addEventListener('click',function(){go(i);});li.appendChild(b);stepsEl.appendChild(li);});
   function setC(id,val){var el=document.getElementById(id);el.classList.toggle('off',val==='—');el.querySelector('b').textContent=val;}
   function go(i){
