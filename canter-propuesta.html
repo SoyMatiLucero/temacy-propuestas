@@ -750,6 +750,63 @@ h1,h2,h3{text-wrap:balance}
 @media (max-width:900px){.phases.ph4{grid-template-columns:1fr}}
 .ax-ph.ph4{background:var(--bg);color:var(--ink-2);border-style:dashed}
 .ax-group td{font-weight:700;background:var(--surface-2)}
+
+/* ROI por tarea */
+.roi-row[hidden]{display:none}
+.roi-n input::-webkit-outer-spin-button,.roi-n input::-webkit-inner-spin-button,.roi-money input::-webkit-outer-spin-button,.roi-money input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.roi-n input,.roi-money input{-moz-appearance:textfield}
+.roi{margin-top:20px;border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.5vw,28px);background:var(--bg)}
+.roi-bar-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-bottom:18px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+.seg button{font:600 .9rem var(--sans);border:0;background:none;color:var(--ink-2);padding:8px 16px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.roi-tog{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;cursor:pointer}
+.roi-tog input{accent-color:var(--hl);width:18px;height:18px}
+.roi-sc-note{flex-basis:100%;margin:0;color:var(--ink-2);font-size:.86rem}
+.roi-head,.roi-row{display:grid;grid-template-columns:minmax(0,2.4fr) repeat(3,minmax(0,.7fr)) minmax(0,1fr);gap:12px;align-items:center}
+.roi-head{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--ink-2);padding:0 0 8px;border-bottom:1px solid var(--line)}
+.roi-row{padding:14px 0;border-bottom:1px solid var(--line)}
+.roi-task b{display:block;font-size:.98rem}
+.roi-task>span{display:block;color:var(--ink-2);font-size:.84rem;line-height:1.35;margin-top:2px}
+.roi-tags{display:flex!important;gap:6px;flex-wrap:wrap;margin-top:6px!important}
+.roi-ph,.roi-src{font:500 .68rem var(--mono);padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2)}
+.roi-src.dato{background:var(--fill);border-color:var(--fill);color:var(--on-fill)}
+.roi-n span{display:none}
+.roi-n input{width:100%;font:500 1rem var(--mono);padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);text-align:right}
+.roi-n input:focus{border-color:var(--hl)}
+.roi-res{display:grid;grid-template-columns:auto 1fr;column-gap:6px;align-items:baseline}
+.roi-res b{font:600 1.15rem var(--mono);text-align:right}
+.roi-res>span{color:var(--ink-2);font-size:.8rem}
+.roi-bar{grid-column:1/-1;display:block;height:6px;border-radius:3px;background:var(--surface);margin-top:6px;overflow:hidden}
+.roi-bar i{display:block;height:100%;background:var(--hl);border-radius:3px;transition:width .3s}
+.roi-out{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;margin-top:22px}
+.roi-out>div,.roi-verdict{border-radius:16px;padding:18px 20px;background:var(--surface)}
+.roi-out span,.roi-verdict span{display:block;font-size:.88rem;color:var(--ink-2)}
+.roi-out b,.roi-verdict b{display:block;font:500 clamp(1.35rem,2.4vw,1.9rem)/1.15 var(--mono);margin:4px 0 4px;overflow-wrap:anywhere}
+.roi-out small,.roi-verdict small{color:var(--ink-2);font-size:.86rem;line-height:1.4;display:block}
+.roi-out .roi-big{background:var(--ink);color:var(--bg)}
+.roi-out .roi-big b{font-size:clamp(2rem,4vw,2.8rem);color:var(--fill)}
+.roi-out .roi-big span,.roi-out .roi-big small{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.roi-money{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px;margin-top:10px;align-items:stretch}
+.roi-money label{display:flex;flex-direction:column;justify-content:space-between;gap:10px;font-weight:600;font-size:.9rem;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.roi-money input{font:500 1.1rem var(--mono);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.roi-verdict.ok{background:color-mix(in srgb,var(--fill) 35%,var(--surface))}
+.roi-verdict.short{background:color-mix(in srgb,var(--alert) 12%,var(--surface))}
+.roi-meter{height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 12%,transparent);margin-top:10px;overflow:hidden}
+.roi-meter i{display:block;height:100%;background:var(--ink);border-radius:4px}
+.roi-not{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.roi-not b{font-size:.95rem}
+.roi-not ul{margin:8px 0 0;padding-left:18px;color:var(--ink-2);font-size:.9rem;columns:2;column-gap:28px}
+.roi-not li{break-inside:avoid;margin-bottom:6px}
+@media (max-width:900px){
+ .roi-head{display:none}
+ .roi-row{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:10px}
+ .roi-task,.roi-res{grid-column:1/-1}
+ .roi-n span{display:block;font-size:.74rem;color:var(--ink-2);margin-bottom:4px}
+ .roi-res{grid-template-columns:auto auto 1fr}.roi-bar{grid-column:auto;align-self:center;margin:0 0 0 8px}
+ .roi-out,.roi-money{grid-template-columns:1fr}
+ .roi-not ul{columns:1}
+}
 </style>
 <header class="top">
   <div class="wrap">
@@ -1319,22 +1376,96 @@ h1,h2,h3{text-wrap:balance}
       </div>
     </div>
 
-    <h3 style="margin-top:48px">Cuánto tiempo recupera el equipo con mails, avisos y controles automáticos</h3>
-    <p class="annex-note" style="margin-top:0">Los valores iniciales son de ejemplo. Cámbielos por los de Canter.</p>
-    <div class="calc" style="margin-top:16px">
-      <div class="calc-in">
-        <div class="row2">
-          <label for="r-pp">Personas que responden mails y WhatsApp o arman controles <input type="number" id="r-pp" min="1" max="50" value="5"></label>
-          <label for="r-hh">Horas por día de cada una <input type="number" id="r-hh" min="0" max="12" step="0.5" value="4"></label>
+    <h3 style="margin-top:56px">Cuánto tiempo le devuelve la plataforma al equipo</h3>
+    <p class="intro" style="margin-top:8px">Cada fila es una tarea que nos contaron Juli, Yani y José. Las cantidades marcadas <em>de la reunión</em> salen de lo que nos dijeron; las <em>estimadas</em> y los minutos de cada tarea son una estimación nuestra. Todo se puede cambiar: ponga los números de Canter y la cuenta se rehace sola.</p>
+    <div class="roi">
+      <div class="roi-bar-top">
+        <div class="seg" role="group" aria-label="Escenario">
+          <button type="button" data-sc="0.6" aria-pressed="true">Prudente</button>
+          <button type="button" data-sc="1" aria-pressed="false">Probable</button>
         </div>
-        <label for="r-pc">Parte de ese tiempo que se ahorra <output id="r-pco">30%</output><input type="range" id="r-pc" min="10" max="60" step="5" value="30"></label>
-        <label for="r-cost">Costo de una hora de trabajo, en pesos (opcional) <input type="number" id="r-cost" min="0" step="500" placeholder="Ej.: 8000"></label>
-        <p class="calc-note">Se toman 22 días hábiles por mes.</p>
+        <label class="roi-tog"><input type="checkbox" id="roi-f2"> Sumar la fase 2 (WhatsApp de Consorcios)</label>
+        <p class="roi-sc-note" id="roi-sc-note">Prudente: cuenta solo el 60% del ahorro de cada tarea.</p>
       </div>
-      <div class="calc-out">
-        <div><span>Horas recuperadas por mes</span><b class="num" id="r-h">—</b><small id="r-hs">—</small></div>
-        <div><span>Equivale a</span><b class="num" id="r-fte">—</b><small>personas de jornada completa (8 h)</small></div>
-        <div><span>Valor del tiempo recuperado</span><b class="num" id="r-val">—</b><small id="r-vs">Cargue el costo por hora</small></div>
+      <div class="roi-head" aria-hidden="true"><span>Tarea</span><span>Cantidad</span><span>Min. hoy</span><span>Min. después</span><span>Ahorro</span></div>
+        <div class="roi-row" data-id="mail" data-f="1" data-u="dia">
+          <div class="roi-task"><b>Leer y responder mails de Postventa</b><span>Juli: buscar garantía, titular, posesión y antecedentes de cada mail</span><span class="roi-tags"><span class="roi-ph">Fase 1</span><span class="roi-src dato">cantidad de la reunión</span></span></div>
+          <label class="roi-n"><span>Cantidad por día</span><input type="number" min="0" step="1" value="20" data-k="c" aria-label="Leer y responder mails de Postventa: cantidad por día"></label>
+          <label class="roi-n"><span>Min. hoy</span><input type="number" min="0" step="1" value="12" data-k="h" aria-label="Leer y responder mails de Postventa: minutos hoy"></label>
+          <label class="roi-n"><span>Min. después</span><input type="number" min="0" step="1" value="4" data-k="w" aria-label="Leer y responder mails de Postventa: minutos con la plataforma"></label>
+          <div class="roi-res"><b class="num" data-o="h">—</b><span>h/mes</span><i class="roi-bar"><i data-o="bar"></i></i></div>
+        </div>
+        <div class="roi-row" data-id="turno" data-f="1" data-u="dia">
+          <div class="roi-task"><b>Coordinar turnos con propietarios</b><span>Lucía: llamar, confirmar, avisar llegada o demora</span><span class="roi-tags"><span class="roi-ph">Fase 1</span><span class="roi-src dato">cantidad de la reunión</span></span></div>
+          <label class="roi-n"><span>Cantidad por día</span><input type="number" min="0" step="1" value="8" data-k="c" aria-label="Coordinar turnos con propietarios: cantidad por día"></label>
+          <label class="roi-n"><span>Min. hoy</span><input type="number" min="0" step="1" value="10" data-k="h" aria-label="Coordinar turnos con propietarios: minutos hoy"></label>
+          <label class="roi-n"><span>Min. después</span><input type="number" min="0" step="1" value="3" data-k="w" aria-label="Coordinar turnos con propietarios: minutos con la plataforma"></label>
+          <div class="roi-res"><b class="num" data-o="h">—</b><span>h/mes</span><i class="roi-bar"><i data-o="bar"></i></i></div>
+        </div>
+        <div class="roi-row" data-id="cierre" data-f="1" data-u="dia">
+          <div class="roi-task"><b>Controlar cierres</b><span>Lucía: juntar fotos, detalle y conformidad de cada trabajo</span><span class="roi-tags"><span class="roi-ph">Fase 1</span><span class="roi-src dato">cantidad de la reunión</span></span></div>
+          <label class="roi-n"><span>Cantidad por día</span><input type="number" min="0" step="1" value="8" data-k="c" aria-label="Controlar cierres: cantidad por día"></label>
+          <label class="roi-n"><span>Min. hoy</span><input type="number" min="0" step="1" value="8" data-k="h" aria-label="Controlar cierres: minutos hoy"></label>
+          <label class="roi-n"><span>Min. después</span><input type="number" min="0" step="1" value="2" data-k="w" aria-label="Controlar cierres: minutos con la plataforma"></label>
+          <div class="roi-res"><b class="num" data-o="h">—</b><span>h/mes</span><i class="roi-bar"><i data-o="bar"></i></i></div>
+        </div>
+        <div class="roi-row" data-id="hist" data-f="1" data-u="dia">
+          <div class="roi-task"><b>Buscar la historia de una unidad</b><span>Todas las áreas: qué pasó, quién fue, qué se le dijo</span><span class="roi-tags"><span class="roi-ph">Fase 1</span><span class="roi-src">cantidad estimada</span></span></div>
+          <label class="roi-n"><span>Cantidad por día</span><input type="number" min="0" step="1" value="15" data-k="c" aria-label="Buscar la historia de una unidad: cantidad por día"></label>
+          <label class="roi-n"><span>Min. hoy</span><input type="number" min="0" step="1" value="10" data-k="h" aria-label="Buscar la historia de una unidad: minutos hoy"></label>
+          <label class="roi-n"><span>Min. después</span><input type="number" min="0" step="1" value="1" data-k="w" aria-label="Buscar la historia de una unidad: minutos con la plataforma"></label>
+          <div class="roi-res"><b class="num" data-o="h">—</b><span>h/mes</span><i class="roi-bar"><i data-o="bar"></i></i></div>
+        </div>
+        <div class="roi-row" data-id="caja" data-f="1" data-u="mes">
+          <div class="roi-task"><b>Cargar facturas de caja chica</b><span>Ángel y Carolina: Monday a mano y papel</span><span class="roi-tags"><span class="roi-ph">Fase 1</span><span class="roi-src">cantidad estimada</span></span></div>
+          <label class="roi-n"><span>Cantidad por mes</span><input type="number" min="0" step="1" value="60" data-k="c" aria-label="Cargar facturas de caja chica: cantidad por mes"></label>
+          <label class="roi-n"><span>Min. hoy</span><input type="number" min="0" step="1" value="6" data-k="h" aria-label="Cargar facturas de caja chica: minutos hoy"></label>
+          <label class="roi-n"><span>Min. después</span><input type="number" min="0" step="1" value="1" data-k="w" aria-label="Cargar facturas de caja chica: minutos con la plataforma"></label>
+          <div class="roi-res"><b class="num" data-o="h">—</b><span>h/mes</span><i class="roi-bar"><i data-o="bar"></i></i></div>
+        </div>
+        <div class="roi-row" data-id="cert" data-f="1" data-u="mes">
+          <div class="roi-task"><b>Armar el certificado de mano de obra</b><span>Juli: cada 15 días, qué hizo cada chico y dónde</span><span class="roi-tags"><span class="roi-ph">Fase 1</span><span class="roi-src dato">cantidad de la reunión</span></span></div>
+          <label class="roi-n"><span>Cantidad por mes</span><input type="number" min="0" step="1" value="2" data-k="c" aria-label="Armar el certificado de mano de obra: cantidad por mes"></label>
+          <label class="roi-n"><span>Min. hoy</span><input type="number" min="0" step="1" value="180" data-k="h" aria-label="Armar el certificado de mano de obra: minutos hoy"></label>
+          <label class="roi-n"><span>Min. después</span><input type="number" min="0" step="1" value="20" data-k="w" aria-label="Armar el certificado de mano de obra: minutos con la plataforma"></label>
+          <div class="roi-res"><b class="num" data-o="h">—</b><span>h/mes</span><i class="roi-bar"><i data-o="bar"></i></i></div>
+        </div>
+        <div class="roi-row" data-id="list" data-f="1" data-u="mes">
+          <div class="roi-task"><b>Armar el listado para facturar a consorcios</b><span>Juli y Yani: antes del 20, exportando Monday a Excel</span><span class="roi-tags"><span class="roi-ph">Fase 1</span><span class="roi-src dato">cantidad de la reunión</span></span></div>
+          <label class="roi-n"><span>Cantidad por mes</span><input type="number" min="0" step="1" value="1" data-k="c" aria-label="Armar el listado para facturar a consorcios: cantidad por mes"></label>
+          <label class="roi-n"><span>Min. hoy</span><input type="number" min="0" step="1" value="240" data-k="h" aria-label="Armar el listado para facturar a consorcios: minutos hoy"></label>
+          <label class="roi-n"><span>Min. después</span><input type="number" min="0" step="1" value="30" data-k="w" aria-label="Armar el listado para facturar a consorcios: minutos con la plataforma"></label>
+          <div class="roi-res"><b class="num" data-o="h">—</b><span>h/mes</span><i class="roi-bar"><i data-o="bar"></i></i></div>
+        </div>
+        <div class="roi-row" data-id="wa" data-f="2" data-u="dia" hidden>
+          <div class="roi-task"><b>Responder WhatsApp de Consorcios</b><span>Consorcios: identificar la unidad, buscar el dato y contestar</span><span class="roi-tags"><span class="roi-ph">Fase 2</span><span class="roi-src">cantidad estimada</span></span></div>
+          <label class="roi-n"><span>Cantidad por día</span><input type="number" min="0" step="1" value="40" data-k="c" aria-label="Responder WhatsApp de Consorcios: cantidad por día"></label>
+          <label class="roi-n"><span>Min. hoy</span><input type="number" min="0" step="1" value="6" data-k="h" aria-label="Responder WhatsApp de Consorcios: minutos hoy"></label>
+          <label class="roi-n"><span>Min. después</span><input type="number" min="0" step="1" value="2" data-k="w" aria-label="Responder WhatsApp de Consorcios: minutos con la plataforma"></label>
+          <div class="roi-res"><b class="num" data-o="h">—</b><span>h/mes</span><i class="roi-bar"><i data-o="bar"></i></i></div>
+        </div>
+      <div class="roi-out">
+        <div class="roi-big">
+          <span>Horas que vuelven al equipo cada mes</span>
+          <b class="num" id="roi-h">—</b>
+          <small id="roi-hs">—</small>
+        </div>
+        <div><span>Equivale a</span><b class="num" id="roi-fte">—</b><small>personas de jornada completa (8 h, 22 días)</small></div>
+        <div><span>Dónde está la mayor parte</span><b id="roi-top" style="font-size:1.05rem;font-family:var(--sans);line-height:1.3">—</b><small id="roi-tops">—</small></div>
+      </div>
+      <div class="roi-money">
+        <label for="roi-cost">Costo mensual de una persona del equipo, con cargas, en pesos<input type="number" id="roi-cost" min="0" step="50000" placeholder="Ej.: 1.500.000" inputmode="numeric"></label>
+        <label for="roi-fee">Cuota mensual de la plataforma, cuando esté el precio<input type="number" id="roi-fee" min="0" step="50000" placeholder="A definir" inputmode="numeric"></label>
+        <div class="roi-verdict" id="roi-verdict" aria-live="polite"><span>Valor del tiempo recuperado</span><b class="num" id="roi-val">—</b><small id="roi-vs">Cargue el costo de una persona para pasarlo a pesos.</small><div class="roi-meter" id="roi-meter" hidden><i id="roi-meter-fill"></i></div></div>
+      </div>
+      <div class="roi-not">
+        <b>Lo que esta cuenta no incluye, y también vale</b>
+        <ul>
+          <li>Los reclamos que hoy no se pueden probar ante un juez: cada trabajo queda con fotos, detalle y conformidad.</li>
+          <li>Los mails que pasan las 48 h sin respuesta y el cliente que escribe a seis números.</li>
+          <li>Lo que se pierde cuando rota una persona: el criterio queda en la plataforma y no en su cabeza.</li>
+          <li>La licencia de Yani: Consorcios sigue funcionando con la misma información.</li>
+        </ul>
       </div>
     </div>
 
@@ -1448,17 +1579,36 @@ h1,h2,h3{text-wrap:balance}
   tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t);});t.addEventListener('keydown',function(e){var k=e.key,j=null;if(k==='ArrowRight'||k==='ArrowDown')j=(i+1)%tabs.length;if(k==='ArrowLeft'||k==='ArrowUp')j=(i-1+tabs.length)%tabs.length;if(j!==null){e.preventDefault();sel(tabs[j]);tabs[j].focus();}});});
 
   var fmt=function(n,d){return n.toLocaleString('es-AR',{maximumFractionDigits:d||0});};
+  var sc=0.6,rowsEl=[].slice.call(document.querySelectorAll('.roi-row')),f2=document.getElementById('roi-f2');
+  function num(el){return Math.max(0,+el.value||0);}
   function calc(){
-    var pp=+document.getElementById('r-pp').value||0,hh=+document.getElementById('r-hh').value||0,pc=+document.getElementById('r-pc').value||0,cost=+document.getElementById('r-cost').value||0;
-    document.getElementById('r-pco').textContent=pc+'%';
-    var base=pp*hh*22,h=base*pc/100;
-    document.getElementById('r-h').textContent=fmt(h);
-    document.getElementById('r-hs').textContent='de '+fmt(base)+' horas por mes en atención';
-    document.getElementById('r-fte').textContent=fmt(h/(8*22),1);
-    if(cost>0){document.getElementById('r-val').textContent='$ '+fmt(h*cost);document.getElementById('r-vs').textContent='por mes, a $ '+fmt(cost)+' la hora';}
-    else{document.getElementById('r-val').textContent='—';document.getElementById('r-vs').textContent='Cargue el costo por hora';}
+    var tot=0,base=0,list=[];
+    rowsEl.forEach(function(r){
+      var on=r.dataset.f==='1'||f2.checked;r.hidden=!on;
+      var c=num(r.querySelector('[data-k=c]')),h=num(r.querySelector('[data-k=h]')),w=Math.min(num(r.querySelector('[data-k=w]')),h);
+      var per=r.dataset.u==='dia'?22:1,hrs=c*per*(h-w)*sc/60,bh=c*per*h/60;
+      r._h=hrs;r.querySelector('[data-o=h]').textContent=fmt(hrs);
+      if(on){tot+=hrs;base+=bh;list.push({t:r.querySelector('.roi-task b').textContent,h:hrs});}
+    });
+    var mx=Math.max.apply(null,rowsEl.map(function(r){return r.hidden?0:r._h;}).concat([1]));
+    rowsEl.forEach(function(r){r.querySelector('[data-o=bar]').style.width=(r.hidden?0:Math.round(r._h/mx*100))+'%';});
+    document.getElementById('roi-h').textContent=fmt(tot);
+    document.getElementById('roi-hs').textContent='de unas '+fmt(base)+' horas que hoy llevan estas tareas'+(base?' ('+fmt(tot/base*100)+'%)':'');
+    var fte=tot/176;document.getElementById('roi-fte').textContent=fmt(fte,1);
+    list.sort(function(a,b){return b.h-a.h;});
+    if(list.length&&tot>0){document.getElementById('roi-top').textContent=list[0].t;document.getElementById('roi-tops').textContent=fmt(list[0].h/tot*100)+'% del ahorro; le sigue '+list[1].t.toLowerCase();}
+    var cost=num(document.getElementById('roi-cost')),fee=num(document.getElementById('roi-fee')),val=fte*cost;
+    var v=document.getElementById('roi-val'),vs=document.getElementById('roi-vs'),m=document.getElementById('roi-meter'),mf=document.getElementById('roi-meter-fill'),box=document.getElementById('roi-verdict');
+    box.classList.remove('ok','short');m.hidden=true;
+    if(!cost){v.textContent='—';vs.textContent='Cargue el costo de una persona para pasarlo a pesos.';return;}
+    v.textContent='$ '+fmt(val);
+    if(!fee){vs.textContent='por mes. Una cuota de hasta ese monto se paga con el tiempo que vuelve.';return;}
+    m.hidden=false;var ratio=val/fee;mf.style.width=Math.min(100,fee/val*100)+'%';
+    if(ratio>=1){box.classList.add('ok');vs.textContent='por mes. La cuota usa el '+fmt(fee/val*100)+'% de ese valor: se cubre '+fmt(ratio,1)+' veces.';}
+    else{box.classList.add('short');vs.textContent='por mes. Cubre el '+fmt(ratio*100)+'% de la cuota con este escenario.';}
   }
-  ['r-pp','r-hh','r-pc','r-cost'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
+  document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){sc=+b.dataset.sc;document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});document.getElementById('roi-sc-note').textContent=sc<1?'Prudente: cuenta solo el 60% del ahorro de cada tarea.':'Probable: cuenta el ahorro completo de cada tarea.';calc();});});
+  document.querySelector('.roi').addEventListener('input',calc);
   calc();
 })();
 </script>
