@@ -854,6 +854,61 @@ h1,h2,h3{text-wrap:balance}
  .minute{break-before:page;break-after:page}
  .minute .wrap{break-inside:avoid}
 }
+
+/* Ficha del cliente */
+.kicker{font:500 .78rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--hl);margin:0 0 10px}
+.ficha{background:var(--surface)}
+.fx{margin-top:28px;padding:18px}
+.fx-search{border:1px solid var(--m-line);border-radius:8px;padding:5px 10px;color:var(--m-ink2);font-size:.78rem;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:260px}
+.fx-top{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:4px 0 14px;border-bottom:1px solid var(--m-line)}
+.fx-av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--m-rosa);color:var(--m-accent-ink)}
+.fx-id b{display:block;font-size:1.15rem}
+.fx-id span{color:var(--m-ink2);font-size:.82rem}
+.fx-kpis{display:flex;gap:8px}
+.fx-kpis div{background:var(--m-surface,#F4F2F2);border-radius:10px;padding:8px 12px;text-align:center;min-width:74px}
+.fx-kpis b{display:block;font:600 1.15rem var(--mono)}
+.fx-kpis span{font-size:.7rem;color:var(--m-ink2)}
+.fx-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr) minmax(0,1fr);gap:18px;margin-top:14px}
+.fx-col{min-width:0}
+.fx-h{font:600 .72rem var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--m-ink2);margin:0 0 8px}
+.fx-units,.fx-docs,.fx-tl{list-style:none;margin:0;padding:0}
+.fx-units li{border:1px solid var(--m-line);border-radius:10px;padding:9px 11px;margin-bottom:8px}
+.fx-units b,.fx-docs b{display:block;font-size:.84rem}
+.fx-units small,.fx-docs small{color:var(--m-ink2);font-size:.74rem;line-height:1.35;display:block}
+.fx-units+.fx-h{margin-top:16px}
+.fx-docs li{display:grid;grid-template-columns:10px 1fr;gap:8px;padding:7px 0;border-top:1px solid var(--m-line)}
+.fx-docs li:first-child{border-top:0}
+.fx-dot{width:8px;height:8px;border-radius:50%;margin-top:6px;display:block}
+.a-com{background:#6B7A2E}
+.fx-filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.fx-filters button{font:500 .76rem var(--sans);border:1px solid var(--m-line);background:var(--m-bg);color:var(--m-ink2);border-radius:999px;padding:5px 10px;cursor:pointer}
+.fx-filters button[aria-pressed=true]{background:var(--m-btn);border-color:var(--m-btn);color:var(--m-btn-ink)}
+.fx-tl li{display:grid;grid-template-columns:72px 10px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--m-line)}
+.fx-tl li:first-child{border-top:0}
+.fx-tl li[hidden]{display:none}
+.fx-when{font:500 .72rem var(--mono);color:var(--m-ink2);padding-top:3px}
+.fx-meta{display:block;font-size:.74rem;color:var(--m-ink2)}
+.fx-meta b{color:var(--m-ink);font-weight:600}
+.fx-ph{font:500 .66rem var(--mono);font-style:normal;border:1px solid var(--m-line);border-radius:999px;padding:0 6px;margin-left:4px}
+.fx-what{display:block;font-size:.88rem;font-weight:500;margin-top:1px}
+.fx-tl small{display:block;color:var(--m-ink2);font-size:.76rem;line-height:1.35}
+.fx-ask .bub{max-width:100%}
+.fx-note{border:1px dashed var(--m-accent);border-radius:10px;padding:9px 11px;font-size:.78rem;color:var(--m-ink2);line-height:1.4;margin-top:4px}
+.fx-note b{display:block;color:var(--m-accent-ink);font-size:.76rem}
+.fx-quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.fx-quotes blockquote{margin:0;border-left:3px solid var(--hl);padding:4px 0 4px 16px}
+.fx-quotes p{margin:0;font-size:1.02rem;line-height:1.45}
+.fx-quotes cite{display:block;margin-top:8px;font:500 .76rem var(--mono);font-style:normal;color:var(--ink-2)}
+.fx-sub{margin-top:44px}
+.fx-fill{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.fx-fill li{border:1px solid var(--line);border-radius:14px;padding:16px;font-size:.9rem;color:var(--ink-2);line-height:1.45;background:var(--bg)}
+.fx-fill li span{display:block;font:500 .72rem var(--mono);color:var(--ink-2);margin-bottom:4px}
+.fx-fill li b{display:block;color:var(--ink);font-size:1rem;margin-bottom:4px}
+.fx-fill li.on{background:var(--ink);border-color:var(--ink);color:color-mix(in srgb,var(--bg) 80%,transparent)}
+.fx-fill li.on b{color:var(--fill)}.fx-fill li.on span{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+@media (max-width:1000px){.fx-grid{grid-template-columns:1fr 1fr}.fx-main{grid-column:1/-1;order:-1}.fx-fill{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.fx-top{grid-template-columns:auto 1fr}.fx-kpis{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr)}.fx-kpis div{min-width:0;padding:8px 4px}.fx-grid,.fx-quotes,.fx-fill{grid-template-columns:1fr}.fx-search{display:none}.fx-tl li{grid-template-columns:64px 8px 1fr;gap:8px}.fx-when{font-size:.64rem}.fx-kpis span{font-size:.72rem}}
+@media print{.ficha{break-before:page}.fx,.fx-quotes,.fx-fill{break-inside:avoid}.fx-filters{display:none}}
 </style>
 </head>
 <body>
@@ -932,7 +987,7 @@ h1,h2,h3{text-wrap:balance}
 <section class="block minute" id="resumen">
   <div class="wrap">
     <h2>En un minuto</h2>
-    <p class="intro">Lo esencial de la propuesta. El resto de la página es el detalle.</p>
+    <p class="intro">El eje de todo es <a href="#ficha">la ficha del cliente</a>: lo que pidió José, que cualquier cosa de un cliente esté en un solo lugar. Cada fase le suma una parte. Esto es lo esencial; el resto de la página es el detalle.</p>
     <div class="m-grid">
       <div class="m-card"><span class="m-k">Qué se hace primero</span><b>Postventa y Consorcios en una plataforma propia</b><p>Reemplaza la web de requerimientos: del mail del propietario a la conformidad firmada, con agenda, app de campo y certificados.</p></div>
       <div class="m-card"><span class="m-k">Cómo se aprueba</span><b>45 días de uso real</b><p>Con acompañamiento diario. La fase siguiente arranca recién con la anterior aprobada en uso.</p></div>
@@ -954,6 +1009,63 @@ h1,h2,h3{text-wrap:balance}
         <li>La exportación de la web de requerimientos y el acceso a la API del sistema de consorcios.</li>
       </ol>
     </div>
+  </div>
+</section>
+
+<!-- FICHA DEL CLIENTE -->
+<section class="block ficha" id="ficha">
+  <div class="wrap">
+    <p class="kicker">El centro de la propuesta</p>
+    <h2>La ficha del cliente: <span class="hl">todo en un solo lugar</span></h2>
+    <p class="intro">Es lo que pidió José desde la primera reunión: que si alguien quiere saber algo de un cliente, lo encuentre todo junto. Sus unidades, los contratos que firmó, los correos, los WhatsApp y las llamadas con las seis áreas, unificados por DNI, con quién dijo qué y cuándo. Nada se borra y todo tiene su fuente.</p>
+
+    <div class="screen win fx" aria-label="Ficha de un cliente, con datos de ejemplo">
+      <div class="win-head"><span class="brand cs-brand">Canter</span><span class="t">Clientes · Ficha</span><span class="fx-search" aria-hidden="true">Buscar por nombre, DNI o unidad</span></div>
+      <div class="fx-top">
+        <div class="cs-av fx-av" aria-hidden="true">MG</div>
+        <div class="fx-id"><b>María Rosa G.</b><span>DNI ••• 412 · cliente desde 2023 · prefiere mail</span></div>
+        <div class="fx-kpis"><div><b>2</b><span>unidades</span></div><div><b>5</b><span>documentos firmados</span></div><div><b>48</b><span>conversaciones</span></div><div><b>6</b><span>áreas</span></div></div>
+      </div>
+      <div class="fx-grid">
+        <aside class="fx-col">
+          <p class="fx-h">Unidades</p>
+          <ul class="fx-units">
+            <li><b>Edificio 11 · 3A</b><small>Propietaria desde 2024 · antes Jorge L. · garantías vigentes</small></li>
+            <li><b>Reserva Tajamar · lote 27</b><small>Boleto 2023 · cuota 4 de 24 · al día</small></li>
+          </ul>
+          <p class="fx-h">Contratos y documentos</p>
+          <ul class="fx-docs"><li><span class="fx-dot a-com" aria-hidden="true"></span><div><b>Boleto de compraventa · lote 27</b><small>Comercial · 2023</small></div></li><li><span class="fx-dot a-adm" aria-hidden="true"></span><div><b>Plan de cuotas · lote 27</b><small>Administración · 2023</small></div></li><li><span class="fx-dot a-leg" aria-hidden="true"></span><div><b>Escritura · Ed. 11 · 3A</b><small>Legales · 2024</small></div></li><li><span class="fx-dot a-cons" aria-hidden="true"></span><div><b>Reglamento de copropiedad · Ed. 11</b><small>Consorcios · 2024</small></div></li><li><span class="fx-dot a-post" aria-hidden="true"></span><div><b>Cuadro de garantías · 3A</b><small>Postventa · posesión 2019</small></div></li></ul>
+        </aside>
+        <div class="fx-col fx-main">
+          <div class="fx-filters" role="group" aria-label="Filtrar la historia">
+            <button type="button" data-f="all" aria-pressed="true">Todo</button><button type="button" data-f="mail" aria-pressed="false">Correos y trabajos</button><button type="button" data-f="wa" aria-pressed="false">WhatsApp</button><button type="button" data-f="call" aria-pressed="false">Llamadas</button><button type="button" data-f="doc" aria-pressed="false">Documentos</button>
+          </div>
+          <ol class="fx-tl" id="fx-tl"><li data-t="mail"><span class="fx-when">Hoy 09:12</span><span class="fx-dot a-post" aria-hidden="true"></span><div><span class="fx-meta"><b>Postventa</b> · Correo <em class="fx-ph">F1</em></span><span class="fx-what">Humedad en el techo del baño · 3A</span><small>Respuesta enviada: garantía vigente, reclamo 2481 abierto</small></div></li><li data-t="wa"><span class="fx-when">28/11</span><span class="fx-dot a-cons" aria-hidden="true"></span><div><span class="fx-meta"><b>Consorcios</b> · WhatsApp <em class="fx-ph">F2</em></span><span class="fx-what">“¿Me reenvían el cupón de noviembre?”</span><small>Enviado por Azul: vence 10/12, pago por SIRO</small></div></li><li data-t="call"><span class="fx-when">14/10</span><span class="fx-dot a-adm" aria-hidden="true"></span><div><span class="fx-meta"><b>Administración</b> · Llamada <em class="fx-ph">F4</em></span><span class="fx-what">Consulta por la cuota 3 del lote 27</span><small>Se explicó el ajuste por tipo de cambio. No se ofreció bonificación</small></div></li><li data-t="mail"><span class="fx-when">02/09</span><span class="fx-dot a-post" aria-hidden="true"></span><div><span class="fx-meta"><b>Postventa</b> · Trabajo <em class="fx-ph">F1</em></span><span class="fx-what">Reclamo 2310 cerrado · pintura del living</span><small>Fotos antes y después, conformidad firmada, apto de Juli</small></div></li><li data-t="doc"><span class="fx-when">15/03/2024</span><span class="fx-dot a-leg" aria-hidden="true"></span><div><span class="fx-meta"><b>Legales</b> · Documento <em class="fx-ph">F4</em></span><span class="fx-what">Cambio de titular del 3A: Jorge L. → María Rosa G.</span><small>Escritura adjunta · se avisó a Consorcios y Postventa</small></div></li><li data-t="doc"><span class="fx-when">10/08/2023</span><span class="fx-dot a-com" aria-hidden="true"></span><div><span class="fx-meta"><b>Comercial</b> · Reunión <em class="fx-ph">F4</em></span><span class="fx-what">Boleto del lote 27 en Reserva Tajamar</span><small>Nota del vendedor: prefiere que le escriban por mail</small></div></li></ol>
+        </div>
+        <aside class="fx-col fx-ask">
+          <p class="fx-h">Pregúntele a la ficha</p>
+          <div class="bub me">¿Alguien le dijo a María Rosa que la cuota 3 iba a estar bonificada?</div>
+          <div class="bub ai">No hay registro de eso. En la llamada del 14/10 con Administración se habló del ajuste por tipo de cambio y no se ofreció bonificación. El plan de cuotas firmado no la prevé.<small>Fuentes: llamada del 14/10 transcripta · plan de cuotas, cláusula 5</small></div>
+          <div class="fx-note"><b>Antes de responder</b>Si alguien está por prometer algo que el contrato no dice, la ficha lo avisa.</div>
+        </aside>
+      </div>
+      <p class="s-sample">Datos de ejemplo · F1 a F4 indican en qué fase se suma cada fuente</p>
+    </div>
+
+    <div class="fx-quotes">
+      <blockquote><p>“Me interesa más la trazabilidad de lo que se le dijo, porque lo que se le dijo es una promesa de la empresa.”</p><cite>José Acevedo</cite></blockquote>
+      <blockquote><p>“Son seis áreas que pueden estar firmando documentos con el mismo cliente, y un cliente puede tener diferentes unidades.”</p><cite>José Acevedo</cite></blockquote>
+      <blockquote><p>“Un software que a mí me permite interrumpirla menos, y que yo pueda buscar la información por mi propia cuenta.”</p><cite>José Acevedo</cite></blockquote>
+    </div>
+
+    <h3 class="fx-sub">Cómo se va completando la ficha</h3>
+    <p class="intro" style="margin-top:6px">La ficha se diseña completa desde la fase 1, con el lugar listo para cada área. Lo que cambia de una fase a otra es cuánto se llena.</p>
+    <ol class="fx-fill">
+      <li class="on"><span>Fase 1</span><b>La base</b>Clientes por DNI con sus unidades y titulares anteriores, cuadro de garantías, reclamos con fotos y conformidad, y los correos de Postventa y Consorcios.</li>
+      <li><span>Fase 2</span><b>Todas las conversaciones</b>Los WhatsApp de cada área y la app del cliente entran a la misma historia, y aparece la consulta con IA.</li>
+      <li><span>Fase 3</span><b>La plata</b>Expensas, pagos, facturas y deudas de cada unidad, leídos del sistema de consorcios y de Administración.</li>
+      <li><span>Fase 4</span><b>Legales, Comercial y Alquileres</b>Contratos firmados, boletos, escrituras y cartas documento, las llamadas grabadas y el control de lo dicho contra lo firmado.</li>
+    </ol>
   </div>
 </section>
 
@@ -1618,6 +1730,8 @@ h1,h2,h3{text-wrap:balance}
     {s:'Cierre',t:'Apto técnico, legajo y certificado',x:'Lucía controla fotos, detalle y conformidad; Juli da el apto técnico y a María le llega el mail de cierre. Todo queda en la ficha y las horas entran solas al certificado quincenal y, si corresponde, al listado del consorcio.',w:'Lucía y Juli · ficha',a:'Postventa',m:'Mail de cierre',e:'Cerrado',d:3,f:'Tiempo total: 3 días. Entra en el tablero del equipo de Ángel.',
      ui:BAR+'<div class="s-title">Ficha · 3A <small>legajo</small></div><ul class="tl"><li><span class="ar"><i class="a-post"></i>Postventa</span><span>Humedad resuelta<small>Reclamo 2481 · 3 días · conformidad firmada</small></span></li><li><span class="ar"><i class="a-cons"></i>Consorcios</span><span>Montante: cargo al consorcio<small>Listado de diciembre</small></span></li><li><span class="ar"><i class="a-adm"></i>Administración</span><span>Factura de pintura<small>Cargada en Monday</small></span></li></ul><p class="s-sample">Datos de ejemplo</p>'}
   ];
+  (function(){var bs=[].slice.call(document.querySelectorAll('.fx-filters button')),li=[].slice.call(document.querySelectorAll('#fx-tl li'));
+    bs.forEach(function(b){b.addEventListener('click',function(){var f=b.dataset.f;bs.forEach(function(x){x.setAttribute('aria-pressed',x===b);});li.forEach(function(l){l.hidden=!(f==='all'||l.dataset.t===f);});});});})();
   var stepsEl=document.getElementById('steps'),cur=0;
   var jp=document.querySelector('#j-print ol');J.forEach(function(st){var li=document.createElement('li');li.innerHTML='<b></b> ';li.querySelector('b').textContent=st.s+'. '+st.t+'.';li.appendChild(document.createTextNode(st.x+(st.f?' '+st.f:'')));jp.appendChild(li);});
   J.forEach(function(st,i){var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.innerHTML='<span class="n">'+(i+1)+'</span>'+st.s;b.addEventListener('click',function(){go(i);});li.appendChild(b);stepsEl.appendChild(li);});
