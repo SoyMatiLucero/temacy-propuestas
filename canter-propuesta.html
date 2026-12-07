@@ -910,6 +910,7 @@ h1,h2,h3{text-wrap:balance}
 @media (max-width:700px){.fx-top{grid-template-columns:auto 1fr}.fx-kpis{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr)}.fx-kpis div{min-width:0;padding:8px 4px}.fx-grid,.fx-quotes,.fx-fill{grid-template-columns:1fr}.fx-search{display:none}.fx-tl li{grid-template-columns:64px 8px 1fr;gap:8px}.fx-when{font-size:.64rem}.fx-kpis span{font-size:.72rem}}
 @media print{.ficha{break-before:page}.fx,.fx-quotes,.fx-fill{break-inside:avoid}.fx-filters{display:none}}
 .price .p-amount{white-space:nowrap}
+.c-steps{margin:0;padding:0;list-style:none;counter-reset:c}.c-steps li{counter-increment:c;position:relative;padding:0 0 18px 46px;color:var(--ink-2);max-width:56ch}.c-steps li::before{content:counter(c);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-weight:700}.c-steps b{display:block;color:var(--ink);font-size:1.08rem;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -920,7 +921,7 @@ h1,h2,h3{text-wrap:balance}
 
       <span class="top-meta">Propuesta para</span><img class="client-logo" src="data:image/png;base64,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" alt="Grupo Canter" width="90" height="27">
     </div>
-    <div class="top-actions"><a class="btn btn-line" href="#fases"><span class="lg">Ver las fases</span><span class="sm">Fases</span></a><a class="btn btn-line pdf-dl" href="canter-propuesta.pdf" download><span class="lg">PDF</span><span class="sm">PDF</span></a><a class="btn btn-fill" href="#siguiente"><span class="lg">Siguiente paso</span><span class="sm">Contacto</span></a></div>
+    <div class="top-actions"><a class="btn btn-line" href="#fases"><span class="lg">Ver los pasos</span><span class="sm">Pasos</span></a><a class="btn btn-line pdf-dl" href="canter-propuesta.pdf" download><span class="lg">PDF</span><span class="sm">PDF</span></a><a class="btn btn-fill" href="#siguiente"><span class="lg">Siguiente paso</span><span class="sm">Contacto</span></a></div>
   </div>
 </header>
 
@@ -930,14 +931,14 @@ h1,h2,h3{text-wrap:balance}
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="context">Postventa, Administración de consorcios y atención al cliente · Diciembre 2026 <span class="draft">borrador v3</span></p>
+      <p class="context">Bandeja única para todas las áreas de Canter · Diciembre 2026 <span class="draft">borrador v6</span></p>
       <h1>Cada cliente, <span class="hl">una sola historia.</span></h1>
-      <p class="lead">Una plataforma propia de Canter, hecha desde cero, que reemplaza la web de requerimientos y une Postventa y Consorcios: cada cliente con su historia, sus unidades y sus garantías; cada reclamo desde el mail hasta la conformidad firmada; la agenda del equipo en el celular y los números del mes sin planillas. Sobre esa base, Canter necesita sumar WhatsApp por área, app para el cliente y consulta con IA.</p>
+      <p class="lead">Una plataforma propia de Canter que arranca por lo que hoy más tiempo se lleva: los WhatsApp y los mails de todas las áreas, juntos en una sola bandeja, con la historia de cada cliente y la IA proponiendo la respuesta. El sistema de gestión que Canter usa hoy sigue como está. Después, cuando el equipo esté listo, se suman la plataforma de requerimientos nueva, Postventa y el resto de las áreas, sobre la misma ficha.</p>
       <div class="figures">
+        <div class="fig"><b class="num">6</b><span>áreas con sus WhatsApp y sus mails en una sola bandeja</span></div>
         <div class="fig"><b class="num">23</b><span>consorcios: 21 edificios, Harmonie y Reserva Tajamar</span></div>
-        <div class="fig"><b class="num">20</b><span>mails por día en Postventa, con respuesta obligatoria en 48 h</span></div>
-        <div class="fig"><b class="num">9.093</b><span>requerimientos en la web actual, que pasan con su historia</span></div>
-        <div class="fig"><b class="num">4</b><span>fases; la primera, Postventa y Consorcios en una plataforma propia</span></div>
+        <div class="fig"><b class="num">0</b><span>cambios en el sistema de gestión actual para arrancar</span></div>
+        <div class="fig"><b class="num">1</b><span>ficha por cliente, con todo lo que habló con cualquier área</span></div>
       </div>
     </div>
 
@@ -949,15 +950,15 @@ h1,h2,h3{text-wrap:balance}
           <div><b>Edificio 11 · Unidad 3A</b><span>Propietaria: María R. (desde 2024; antes Jorge L.) · Posesión: 2019</span></div>
         </div>
         <div class="kpis">
-          <div class="kpi"><span>Garantía</span><b style="font-size:1rem;margin-top:8px"><span class="chip ok2">vigente</span></b></div>
-          <div class="kpi"><span>Pedidos abiertos</span><b>1</b></div>
+          <div class="kpi"><span>Áreas que le escribieron</span><b>3</b></div>
           <div class="kpi"><span>Mensajes del mes</span><b>7</b></div>
+          <div class="kpi"><span>Sin responder</span><b>0</b></div>
         </div>
         <ul class="tl">
-          <li><span class="ar"><i class="a-post"></i>Postventa</span><span>Mail: humedad en el baño<small>Garantía vigente · respuesta aprobada por Postventa</small></span></li>
-          <li><span class="ar"><i class="a-post"></i>Postventa</span><span>Visita jue 10:00 · equipo A<small>Reclamo 2481 · confirmada por WhatsApp</small></span></li>
+          <li><span class="ar"><i class="a-cons"></i>Consorcios</span><span>WhatsApp: pide el cupón de noviembre<small>Respuesta sugerida por la IA · enviada por Consorcios</small></span></li>
+          <li><span class="ar"><i class="a-post"></i>Postventa</span><span>WhatsApp: humedad en el baño<small>Llegó al número de Consorcios · derivado a Postventa</small></span></li>
+          <li><span class="ar"><i class="a-adm"></i>Administración</span><span>Mail: consulta por la cuota 3<small>Respondido por Administración desde la bandeja</small></span></li>
           <li><span class="ar"><i class="a-cons"></i>Consorcios</span><span>Aviso: corte de agua el viernes<small>Enviado a todo el Edificio 11 · por WhatsApp y mail</small></span></li>
-          <li><span class="ar"><i class="a-post"></i>Postventa</span><span>Reclamo 2310 cerrado<small>Fotos, detalle y conformidad firmada · apto de Postventa</small></span></li>
         </ul>
         <p class="s-sample">Datos de ejemplo</p>
       </div>
@@ -988,26 +989,26 @@ h1,h2,h3{text-wrap:balance}
 <section class="block minute" id="resumen">
   <div class="wrap">
     <h2>En un minuto</h2>
-    <p class="intro">El eje de todo es <a href="#ficha">la ficha del cliente</a>: Canter necesita que cualquier cosa de un cliente esté en un solo lugar. Cada fase le suma una parte. Esto es lo esencial; el resto de la página es el detalle.</p>
+    <p class="intro">Arrancamos por lo más crítico: la comunicación. Todos los WhatsApp y los mails de todas las áreas en un solo lugar, cada uno en <a href="#ficha">la ficha del cliente</a>. Lo que hoy funciona no se toca. Esto es lo esencial; el resto de la página es el detalle.</p>
     <div class="m-grid">
-      <div class="m-card"><span class="m-k">Qué se hace primero</span><b>Postventa y Consorcios en una plataforma propia</b><p>Reemplaza la web de requerimientos: del mail del propietario a la conformidad firmada, con agenda, app de campo y certificados.</p></div>
-      <div class="m-card"><span class="m-k">Cómo se aprueba</span><b>45 días de uso real</b><p>Con acompañamiento diario. La fase siguiente arranca recién con la anterior aprobada en uso.</p></div>
-      <div class="m-card"><span class="m-k">Qué devuelve</span><b class="m-num">96 h/mes</b><p>Con los valores de ejemplo y el escenario prudente: media persona de jornada completa. <a href="#inversion">Ver la cuenta</a></p></div>
-      <div class="m-card"><span class="m-k">Inversión</span><b class="m-num">USD 1.944/mes</b><p>18 cuotas por la fase 1 (total USD 35.000, con 23 % de descuento) y un fee de USD 490 por mes. Hosting, IA y WhatsApp, por uso.</p></div>
+      <div class="m-card"><span class="m-k">Paso 1</span><b>Una bandeja para todas las áreas</b><p>Los WhatsApp y los mails de cada área entran a un solo lugar, cada mensaje va al área que corresponde y queda en la historia del cliente. El sistema de gestión actual sigue como hoy.</p></div>
+      <div class="m-card"><span class="m-k">Qué no es</span><b>No es un chatbot</b><p>La IA ordena, deriva y propone la respuesta. Responde siempre una persona del área, con su usuario.</p></div>
+      <div class="m-card"><span class="m-k">Qué devuelve</span><b class="m-num">74 h/mes</b><p>Solo con el paso 1, contando Consorcios y los mensajes mal derivados, con valores de ejemplo y el escenario prudente. <a href="#inversion">Ver la cuenta</a></p></div>
+      <div class="m-card"><span class="m-k">Inversión</span><b>Por paso</b><p>Cada paso con su precio y su plazo. Lo que se hace en el paso 1 no se vuelve a pagar en los siguientes. <a href="#inversion">Ver la inversión</a></p></div>
     </div>
-    <ol class="m-road" aria-label="Las cuatro fases">
-      <li class="on"><span>Fase 1</span>Postventa y Consorcios</li>
-      <li><span>Fase 2</span>WhatsApp, app del cliente e IA</li>
-      <li><span>Fase 3</span>Administración y operativo</li>
-      <li><span>Fase 4</span>Todo Canter</li>
+    <ol class="m-road" aria-label="Cómo se arma">
+      <li class="on"><span>Paso 1</span>Bandeja única</li>
+      <li><span>Paso 2</span>Plataforma nueva</li>
+      <li><span>Paso 3</span>Postventa</li>
+      <li><span>Después</span>El resto de las áreas</li>
     </ol>
     <div class="m-decide">
       <b>Lo que necesitamos definir con Canter</b>
       <ol>
-        <li>Arrancar por Postventa y Consorcios como fase 1.</li>
-        <li>Si la fase 1 tiene que estar en uso antes de la licencia prevista en Consorcios.</li>
-        <li>Los responsables de Postventa y de Consorcios, y quién cubre cada puesto.</li>
-        <li>La exportación de la web de requerimientos y el acceso a la API del sistema de consorcios.</li>
+        <li>Qué números de WhatsApp y qué casillas de mail entran a la bandeja, área por área.</li>
+        <li>Un responsable por área para validar la derivación y las respuestas, y quién lo cubre.</li>
+        <li>Si el sistema de consorcios y la web de requerimientos tienen API, para que la IA los lea.</li>
+        <li>Cuándo conviene pasar de la web actual a la plataforma nueva.</li>
       </ol>
     </div>
   </div>
@@ -1041,7 +1042,7 @@ h1,h2,h3{text-wrap:balance}
           <div class="fx-filters" role="group" aria-label="Filtrar la historia">
             <button type="button" data-f="all" aria-pressed="true">Todo</button><button type="button" data-f="mail" aria-pressed="false">Correos y trabajos</button><button type="button" data-f="wa" aria-pressed="false">WhatsApp</button><button type="button" data-f="call" aria-pressed="false">Llamadas</button><button type="button" data-f="doc" aria-pressed="false">Documentos</button>
           </div>
-          <ol class="fx-tl" id="fx-tl"><li data-t="mail"><span class="fx-when">Hoy 09:12</span><span class="fx-dot a-post" aria-hidden="true"></span><div><span class="fx-meta"><b>Postventa</b> · Correo <em class="fx-ph">F1</em></span><span class="fx-what">Humedad en el techo del baño · 3A</span><small>Respuesta enviada: garantía vigente, reclamo 2481 abierto</small></div></li><li data-t="wa"><span class="fx-when">28/11</span><span class="fx-dot a-cons" aria-hidden="true"></span><div><span class="fx-meta"><b>Consorcios</b> · WhatsApp <em class="fx-ph">F2</em></span><span class="fx-what">“¿Me reenvían el cupón de noviembre?”</span><small>Enviado por Azul: vence 10/12, pago por SIRO</small></div></li><li data-t="call"><span class="fx-when">14/10</span><span class="fx-dot a-adm" aria-hidden="true"></span><div><span class="fx-meta"><b>Administración</b> · Llamada <em class="fx-ph">F4</em></span><span class="fx-what">Consulta por la cuota 3 del lote 27</span><small>Se explicó el ajuste por tipo de cambio. No se ofreció bonificación</small></div></li><li data-t="mail"><span class="fx-when">02/09</span><span class="fx-dot a-post" aria-hidden="true"></span><div><span class="fx-meta"><b>Postventa</b> · Trabajo <em class="fx-ph">F1</em></span><span class="fx-what">Reclamo 2310 cerrado · pintura del living</span><small>Fotos antes y después, conformidad firmada, apto de Postventa</small></div></li><li data-t="doc"><span class="fx-when">15/03/2024</span><span class="fx-dot a-leg" aria-hidden="true"></span><div><span class="fx-meta"><b>Legales</b> · Documento <em class="fx-ph">F4</em></span><span class="fx-what">Cambio de titular del 3A: Jorge L. → María Rosa G.</span><small>Escritura adjunta · se avisó a Consorcios y Postventa</small></div></li><li data-t="doc"><span class="fx-when">10/08/2023</span><span class="fx-dot a-com" aria-hidden="true"></span><div><span class="fx-meta"><b>Comercial</b> · Reunión <em class="fx-ph">F4</em></span><span class="fx-what">Boleto del lote 27 en Reserva Tajamar</span><small>Nota del vendedor: prefiere que le escriban por mail</small></div></li></ol>
+          <ol class="fx-tl" id="fx-tl"><li data-t="mail"><span class="fx-when">Hoy 09:12</span><span class="fx-dot a-post" aria-hidden="true"></span><div><span class="fx-meta"><b>Postventa</b> · Correo <em class="fx-ph">Paso 1</em></span><span class="fx-what">Humedad en el techo del baño · 3A</span><small>Derivado y respondido por Postventa desde la bandeja; el pedido se cargó en la web de requerimientos</small></div></li><li data-t="wa"><span class="fx-when">28/11</span><span class="fx-dot a-cons" aria-hidden="true"></span><div><span class="fx-meta"><b>Consorcios</b> · WhatsApp <em class="fx-ph">Paso 1</em></span><span class="fx-what">“¿Me reenvían el cupón de noviembre?”</span><small>Respondido por Consorcios desde la bandeja: vence 10/12, pago por SIRO</small></div></li><li data-t="call"><span class="fx-when">14/10</span><span class="fx-dot a-adm" aria-hidden="true"></span><div><span class="fx-meta"><b>Administración</b> · Llamada <em class="fx-ph">Después</em></span><span class="fx-what">Consulta por la cuota 3 del lote 27</span><small>Se explicó el ajuste por tipo de cambio. No se ofreció bonificación</small></div></li><li data-t="mail"><span class="fx-when">02/09</span><span class="fx-dot a-post" aria-hidden="true"></span><div><span class="fx-meta"><b>Postventa</b> · Trabajo <em class="fx-ph">Postventa</em></span><span class="fx-what">Reclamo 2310 cerrado · pintura del living</span><small>Fotos antes y después, conformidad firmada, apto de Postventa</small></div></li><li data-t="doc"><span class="fx-when">15/03/2024</span><span class="fx-dot a-leg" aria-hidden="true"></span><div><span class="fx-meta"><b>Legales</b> · Documento <em class="fx-ph">Después</em></span><span class="fx-what">Cambio de titular del 3A: Jorge L. → María Rosa G.</span><small>Escritura adjunta · se avisó a Consorcios y Postventa</small></div></li><li data-t="doc"><span class="fx-when">10/08/2023</span><span class="fx-dot a-com" aria-hidden="true"></span><div><span class="fx-meta"><b>Comercial</b> · Reunión <em class="fx-ph">Después</em></span><span class="fx-what">Boleto del lote 27 en Reserva Tajamar</span><small>Nota del vendedor: prefiere que le escriban por mail</small></div></li></ol>
         </div>
         <aside class="fx-col fx-ask">
           <p class="fx-h">Pregúntele a la ficha</p>
@@ -1050,7 +1051,7 @@ h1,h2,h3{text-wrap:balance}
           <div class="fx-note"><b>Antes de responder</b>Si alguien está por prometer algo que el contrato no dice, la ficha lo avisa.</div>
         </aside>
       </div>
-      <p class="s-sample">Datos de ejemplo · F1 a F4 indican en qué fase se suma cada fuente</p>
+      <p class="s-sample">Datos de ejemplo · la etiqueta indica en qué paso se suma cada fuente</p>
     </div>
 
     <div class="fx-quotes">
@@ -1060,12 +1061,12 @@ h1,h2,h3{text-wrap:balance}
     </div>
 
     <h3 class="fx-sub">Cómo se va completando la ficha</h3>
-    <p class="intro" style="margin-top:6px">La ficha se diseña completa desde la fase 1, con el lugar listo para cada área. Lo que cambia de una fase a otra es cuánto se llena.</p>
+    <p class="intro" style="margin-top:6px">La ficha se diseña completa desde el primer día, con el lugar listo para cada área. Lo que cambia con cada paso es cuánto se llena.</p>
     <ol class="fx-fill">
-      <li class="on"><span>Fase 1</span><b>La base</b>Clientes por DNI con sus unidades y titulares anteriores, cuadro de garantías, reclamos con fotos y conformidad, y los correos de Postventa y Consorcios.</li>
-      <li><span>Fase 2</span><b>Todas las conversaciones</b>Los WhatsApp de cada área y la app del cliente entran a la misma historia, y aparece la consulta con IA.</li>
-      <li><span>Fase 3</span><b>La plata</b>Expensas, pagos, facturas y deudas de cada unidad, leídos del sistema de consorcios y de Administración.</li>
-      <li><span>Fase 4</span><b>Legales, Comercial y Alquileres</b>Contratos firmados, boletos, escrituras y cartas documento, las llamadas grabadas y el control de lo dicho contra lo firmado.</li>
+      <li class="on"><span>Paso 1 · Bandeja</span><b>Las conversaciones de todas las áreas</b>Cada contacto con su edificio, su unidad y el área que lo atiende, y todos sus WhatsApp y mails en orden. La consulta con IA sobre esa historia, con la fuente de cada dato.</li>
+      <li><span>Paso 2 · Plataforma</span><b>Requerimientos, unidades y garantías</b>Los requerimientos migrados con su historia, titulares anteriores, cuadro de garantías, reservas y el portal del vecino.</li>
+      <li><span>Paso 3 · Postventa</span><b>Reclamos y trabajos</b>Cada reclamo con fotos y conformidad firmada, la agenda de los equipos y los avisos al propietario.</li>
+      <li><span>Después</span><b>Contratos y el resto de Canter</b>Contratos, boletos, escrituras y cartas documento, llamadas, la app del cliente con una sola puerta de entrada y el control de lo dicho contra lo firmado.</li>
     </ol>
   </div>
 </section>
@@ -1114,11 +1115,11 @@ h1,h2,h3{text-wrap:balance}
         <span class="vs-lab">Con el sistema</span>
         <div class="inbox" aria-label="Bandeja única de ejemplo">
           <div class="ib-row"><div><b>María R. · Ed. 11 · 3A</b><span>Pide el cupón de noviembre</span></div><div class="ib-meta"><span class="chip info">Consorcios</span><span class="chip ok2">respuesta lista</span></div></div>
-          <div class="ib-row"><div><b>Lucas F. · Ed. 4 · 7B</b><span>Humedad en el techo, adjunta foto</span></div><div class="ib-meta"><span class="chip info">Postventa</span><span class="chip">reclamo 2482</span></div></div>
-          <div class="ib-row"><div><b>Proveedor de limpieza</b><span>Trabajo cerrado con foto · Ed. 2</span></div><div class="ib-meta"><span class="chip info">Operativo</span><span class="chip ok2">cerrado</span></div></div>
+          <div class="ib-row"><div><b>Lucas F. · Ed. 4 · 7B</b><span>Humedad en el techo, adjunta foto</span></div><div class="ib-meta"><span class="chip info">Postventa</span><span class="chip">derivado</span></div></div>
+          <div class="ib-row"><div><b>Julián P. · Ed. 11 · 3A</b><span>¿El contrato se renueva en marzo?</span></div><div class="ib-meta"><span class="chip info">Alquileres</span><span class="chip">derivado</span></div></div>
         </div>
-        <div class="sugg"><span>Respuesta sugerida</span>Hola María, te adjunto el cupón de noviembre de la unidad 3A. Vence el 10/12 y lo podés pagar por SIRO con tu código de pago.<cite>Fuente: sistema de consorcios · se envía cuando Azul la aprueba</cite></div>
-        <p class="vs-note">Un número por área, atendido desde una bandeja con usuarios. La IA identifica la unidad, propone la respuesta y deriva lo que no corresponde al área.</p>
+        <div class="sugg"><span>Respuesta sugerida</span>Hola María, te adjunto el cupón de noviembre de la unidad 3A. Vence el 10/12 y lo podés pagar por SIRO con tu código de pago.<cite>Fuente: sistema de consorcios · se envía cuando Consorcios la aprueba</cite></div>
+        <p class="vs-note">Cada área sigue con su número y su casilla, pero todo se atiende desde una bandeja con usuarios. La IA identifica la unidad, propone la respuesta y deriva lo que no corresponde al área.</p>
       </div>
     </div>
 
@@ -1149,11 +1150,79 @@ h1,h2,h3{text-wrap:balance}
   </div>
 </section>
 
+<!-- BANDEJA -->
+<section class="block" id="bandeja">
+  <div class="wrap">
+    <p class="kicker">Paso 1 · por acá arrancamos</p>
+    <h2>Todos los WhatsApp y los mails, <span class="hl">en una sola bandeja</span></h2>
+    <p class="intro">Lo más crítico hoy es la comunicación: cada área con sus números y sus casillas, clientes que escriben a varias a la vez y medio día que se va en contestar. El paso 1 ataca solo eso, para todas las áreas a la vez, sin cambiar el sistema de gestión que Canter usa hoy.</p>
+    <div class="keep k3">
+      <div><h3>Todos los canales juntos</h3><p>El WhatsApp y el mail de cada área entran a la misma bandeja. Cada área sigue con su número y su casilla; lo que cambia es dónde se atiende.</p></div>
+      <div><h3>Cada mensaje a su área</h3><p>La plataforma reconoce quién escribe y de qué unidad, y lo deriva al área que corresponde. Si llegó mal, el área lo re-deriva en un clic.</p></div>
+      <div><h3>La historia completa</h3><p>Cada conversación queda en la ficha del cliente, a la vista de todas las áreas. Nadie tiene que preguntarle a otra área qué se le dijo.</p></div>
+      <div><h3>La IA propone, una persona envía</h3><p>La respuesta sugerida sale del historial, los reglamentos y las respuestas frecuentes de cada área. Siempre la revisa y la manda alguien del área, con su usuario.</p></div>
+      <div><h3>Nada queda sin responder</h3><p>La bandeja marca lo que lleva más tiempo esperando y avisa si un cliente enojado sigue sin respuesta. Si alguien falta, el resto del área sigue con la misma información.</p></div>
+      <div><h3>Una ficha mínima para arrancar</h3><p>Para derivar bien alcanza con saber quién es cada contacto, de qué edificio y unidad es y a qué área va. Se carga una vez y se completa con el uso.</p></div>
+    </div>
+
+    <h3 class="sub-h">Qué no es y qué no se toca</h3>
+    <div class="keep k3" style="margin-top:12px">
+      <div><h3>No es un chatbot</h3><p>Un chatbot contesta solo. Acá la IA ordena, deriva y sugiere, y responde una persona. Si un tipo de consulta se responde siempre igual y bien, Canter decide si se automatiza.</p></div>
+      <div><h3>El sistema actual sigue igual</h3><p>La web de requerimientos y el sistema de consorcios se siguen usando como hoy. Nadie cambia de herramienta para arrancar.</p></div>
+      <div><h3>Mientras conviven, una carga a mano</h3><p>Si un mensaje genera un pedido, el área lo carga en la web de requerimientos, como hoy. Esa doble carga desaparece cuando Canter pase a la plataforma nueva.</p></div>
+    </div>
+    <div class="rule">
+      <b>Que la IA lea los sistemas actuales depende de que tengan API.</b>
+      <span>El sistema de consorcios tendría una API para leer cupones y estados de cuenta: lo confirmamos con su desarrollador antes de arrancar. El manual de la web de requerimientos no menciona ninguna. Si no hay API, la bandeja funciona igual y ese dato se consulta en el sistema, como hoy.</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONSORCIOS -->
+<section class="block" id="consorcios">
+  <div class="wrap">
+    <p class="kicker">Paso 1 · un ejemplo en Consorcios</p>
+    <h2>Una consulta de Consorcios, <span class="hl">de punta a punta</span></h2>
+    <p class="intro">Así se resuelve con la bandeja un pedido de cupón, que hoy llega a un celular y se contesta a mano. Lo mismo pasa en cada área, con su número y su casilla.</p>
+    <div class="j-body">
+      <div class="j-text">
+        <ol class="c-steps">
+          <li><b>Llega el WhatsApp</b>La propietaria del 3A escribe al número de Consorcios: “¿Me reenvían el cupón de noviembre? No puedo entrar.” El mensaje entra a la bandeja del área, no a un teléfono.</li>
+          <li><b>La plataforma reconoce quién escribe</b>Por el número identifica a la propietaria y su unidad. Si escribe desde otro número, le pregunta el edificio y la unidad, sin confundir los códigos de los edificios.</li>
+          <li><b>Trae el dato y propone la respuesta</b>Si la API del sistema de consorcios lo permite, lee el cupón y el estado de cuenta y arma la respuesta con el vencimiento y la forma de pago, en el tono de Canter. Si no, propone la respuesta y Consorcios adjunta el cupón.</li>
+          <li><b>Consorcios revisa y envía</b>Cualquiera del área, con su usuario, aprueba o ajusta la respuesta. Si el mensaje es para Postventa, como una humedad, lo deriva a la bandeja de Postventa. Mientras se use la web actual, el pedido se carga ahí, como hoy.</li>
+          <li><b>Queda en la ficha</b>La conversación queda en la historia de la unidad, a la vista de Postventa, de Dirección y de quien cubra el puesto. La bandeja marca lo que lleva más tiempo sin respuesta.</li>
+        </ol>
+      </div>
+      <div class="j-screen">
+        <div class="screen phone" aria-label="Pantalla de ejemplo: bandeja de Consorcios">
+          <div class="s-bar"><span>10:14</span><span class="brand cs-brand">Canter</span></div>
+          <div class="s-title">Bandeja Consorcios <small>WhatsApp y mail</small></div>
+          <div class="bub me">¿Me reenvían el cupón de noviembre? No puedo entrar.</div>
+          <div class="s-list">
+            <div class="s-row"><span>Unidad</span><span>Ed. 11 · 3A</span></div>
+            <div class="s-row"><span>Propietaria</span><span>María R.</span></div>
+            <div class="s-row"><span>Cupón de noviembre</span><span class="chip info">vence 10/12</span></div>
+          </div>
+          <div class="sugg"><span>Respuesta sugerida</span>Hola María, te adjunto el cupón de noviembre de la unidad 3A. Vence el 10/12 y lo podés pagar por SIRO con tu código de pago.<cite>Fuente: sistema de consorcios, si su API lo permite</cite></div>
+          <span class="s-btn">Aprobar y enviar</span>
+          <p class="s-sample">Datos de ejemplo</p>
+        </div>
+      </div>
+    </div>
+    <div class="rule">
+      <b>Un número por área, una sola bandeja para todas.</b>
+      <span>Lo que hoy vive en varios teléfonos y casillas pasa a un lugar donde todo el área lo ve, con quién respondió qué y cuándo. Si alguien del área falta, el resto sigue con la misma información.</span>
+    </div>
+  </div>
+</section>
+
 <!-- PLATAFORMA PROPIA -->
 <section class="block" id="plataforma">
   <div class="wrap">
+    <p class="kicker">Paso 2 · en paralelo, sin apuro</p>
     <h2>La web de requerimientos, <span class="hl">hecha de nuevo</span></h2>
-    <p class="intro">Recorrimos el sistema actual pantalla por pantalla. El circuito sirve: generar, derivar, ejecutar, completar y dar el apto técnico. Lo que no sirve es cómo se usa. Proponemos rehacerlo como una plataforma propia de Canter, con todos sus ABM, y que sea la base donde después se conecta todo lo demás.</p>
+    <p class="intro">Recorrimos el sistema actual pantalla por pantalla. El circuito sirve: generar, derivar, ejecutar, completar y dar el apto técnico. Lo que no sirve es cómo se usa. Mientras la bandeja ya funciona, la rehacemos como una plataforma propia de Canter, con todos sus ABM y conectada a la misma ficha. Canter decide cuándo cambiar: hasta ese día, la web actual sigue en uso.</p>
     <div class="vs">
       <div class="vs-col today">
         <span class="vs-lab">Hoy</span>
@@ -1210,7 +1279,7 @@ h1,h2,h3{text-wrap:balance}
     <div class="keep k3">
       <div><h3>Todos los ABM, depurados</h3><p>Edificios, unidades, propietarios e inquilinos, usuarios y áreas, tipos y subtipos, ubicaciones, productos y etapas. Hoy hay 25 tipos con 19 de baja, subtipos huérfanos y proveedores cargados como subtipos: se ordenan al migrar.</p></div>
       <div><h3>El circuito de Postventa, tal cual</h3><p>Entra, el responsable de Postventa autoriza, Coordinación agenda, el equipo trabaja, Coordinación controla y Postventa da el apto técnico. Con visita de inspección y presupuesto a aprobar por el consorcio. Quién ejecuta, cuándo y el contacto son datos, no texto.</p></div>
-      <div><h3>Migración completa</h3><p>Los requerimientos actuales con sus movimientos y fotos, y las unidades con sus propietarios, pasan a la plataforma nueva.</p></div>
+      <div><h3>Migración completa</h3><p>Los requerimientos actuales con sus movimientos y fotos, y las unidades con sus propietarios, pasan a la plataforma nueva el día que Canter decide cambiar.</p></div>
       <div><h3>Agenda, proveedores y reservas</h3><p>La agenda de trabajos que hoy muestra solo un número y una hora, los prestadores que entran a cada edificio y las reservas de los 55 amenities, en el mismo lugar.</p></div>
       <div><h3>Lo que ven los vecinos</h3><p>Un portal nuevo reemplaza la web de autogestión: reclamos con foto, reservas y quién está autorizado a entrar. Nadie pierde nada al apagar la web vieja.</p></div>
       <div><h3>Nada se borra</h3><p>Los usuarios de quien se fue se desactivan y su historia queda. Lo mal cargado se cierra con una razón y se puede restaurar. Cada cambio deja rastro de quién y cuándo.</p></div>
@@ -1220,10 +1289,10 @@ h1,h2,h3{text-wrap:balance}
     <div class="keep k3" style="margin-top:12px">
       <div><h3>Lo que hoy hace Claude</h3><p>El resumen de cada mail, la respuesta sugerida, la carga del requerimiento y los avisos por WhatsApp que Postventa armó con Claude pasan a la plataforma. Con los datos ordenados, la IA no tiene que leer carpetas enteras para cada mail.</p></div>
       <div><h3>Monday de Administración</h3><p>Las facturas de caja chica y los certificados se cargan solos en el tablero que usa Administración, hasta que esa área se sume a la plataforma.</p></div>
-      <div><h3>Sistema de consorcios</h3><p>Sigue siendo la fuente de expensas, cobranza por SIRO y liquidación. Lo leemos por la API que su desarrollador ya dejó lista.</p></div>
+      <div><h3>Sistema de consorcios</h3><p>Sigue siendo la fuente de expensas, cobranza por SIRO y liquidación. Lo leemos por su API, si su desarrollador la confirma.</p></div>
       <div><h3>El correo como medio oficial</h3><p>El acta de posesión fija el correo. Cada reclamo deja una copia por correo con su número, y el cierre se informa por mail.</p></div>
       <div><h3>Jotform</h3><p>Se reemplaza por la conformidad dentro del trabajo: firma, token y audio. Las conformidades anteriores se adjuntan a cada requerimiento al migrar.</p></div>
-      <div><h3>La base de lo que sigue</h3><p>Sobre estas tablas se conectan después WhatsApp, la app del cliente y el resto de las áreas. Por eso va primero.</p></div>
+      <div><h3>Fin de la doble carga</h3><p>Con la plataforma nueva, el pedido que llega por la bandeja se crea como requerimiento desde el mismo mensaje, sin cargarlo a mano en otro sistema.</p></div>
     </div>
   </div>
 </section>
@@ -1231,8 +1300,9 @@ h1,h2,h3{text-wrap:balance}
 <!-- RECORRIDO -->
 <section class="block" id="recorrido">
   <div class="wrap">
+    <p class="kicker">Paso 3 · Postventa, sobre la plataforma nueva</p>
     <h2>El recorrido de un reclamo de Postventa</h2>
-    <p class="intro">Con la fase 1 funcionando, siga un reclamo por humedad desde que llega el mail hasta que queda cerrado, firmado y certificado: quién lo toca, qué registra y qué controla la plataforma.</p>
+    <p class="intro">Con la plataforma nueva y Postventa funcionando, siga un reclamo por humedad desde que llega el mail hasta que queda cerrado, firmado y certificado: quién lo toca, qué registra y qué controla la plataforma.</p>
     <ol class="steps" id="steps"></ol>
     <div class="j-body">
       <div class="j-text" aria-live="polite">
@@ -1266,22 +1336,23 @@ h1,h2,h3{text-wrap:balance}
 <section class="block" id="preguntas">
   <div class="wrap">
     <h2>Preguntas que hoy cuesta responder</h2>
-    <p class="intro">Las que salieron en las tres reuniones, y desde qué fase la plataforma las responde.</p>
+    <p class="intro">Las que salieron en las reuniones, y en qué paso la plataforma las responde.</p>
     <div class="qgrid">
-      <div class="qcard"><p>¿Esta garantía corre? ¿Quién era el dueño anterior?</p><span class="f1">Fase 1</span></div>
-      <div class="qcard"><p>¿Qué tiene que hacer hoy cada equipo, y en qué orden?</p><span class="f1">Fase 1</span></div>
-      <div class="qcard"><p>¿Cuánto resolvió cada equipo de campo esta semana?</p><span class="f1">Fase 1</span></div>
-      <div class="qcard"><p>¿Qué trabajos se cerraron sin fotos o sin conformidad?</p><span class="f1">Fase 1</span></div>
-      <div class="qcard"><p>¿Qué le facturo a cada consorcio este mes?</p><span class="f1">Fase 1</span></div>
-      <div class="qcard"><p>¿Qué rubros, productos y contratistas generan más postventa?</p><span class="f1">Fase 1</span></div>
-      <div class="qcard"><p>¿Qué reclamos siguen abiertos en cada edificio y quién los tiene?</p><span class="f1">Fase 1</span></div>
-      <div class="qcard"><p>¿Qué mails llevan más de 48 h sin respuesta?</p><span class="f1">Fase 1</span></div>
-      <div class="qcard"><p>¿Qué le dijimos a este cliente, por cualquier canal?</p><span>Fase 2</span></div>
-      <div class="qcard"><p>¿Cuánto paga el 3.º A y está al día?</p><span>Fase 2</span></div>
-      <div class="qcard"><p>¿Qué consultas se repiten más y cuánto tardamos en responder?</p><span>Fase 2</span></div>
-      <div class="qcard"><p>¿Quién debe más de 2 meses y a quién ya se le avisó?</p><span>Fase 3</span></div>
-      <div class="qcard"><p>¿Cuánto se recaudó para cada obra extraordinaria?</p><span>Fase 3</span></div>
-      <div class="qcard"><p>¿Qué se le prometió a este cliente y qué dice su contrato?</p><span>Fase 4</span></div>
+      <div class="qcard"><p>¿Qué WhatsApp y mails de cada área siguen sin respuesta, y quién los tiene?</p><span class="f1">Paso 1</span></div>
+      <div class="qcard"><p>¿Qué le dijimos a este cliente, por cualquier canal y desde cualquier área?</p><span class="f1">Paso 1</span></div>
+      <div class="qcard"><p>¿Cuánto paga el 3.º A y está al día?</p><span class="f1">Paso 1, con API</span></div>
+      <div class="qcard"><p>¿Qué consultas se repiten más en cada área y cuánto tardamos en responder?</p><span class="f1">Paso 1</span></div>
+      <div class="qcard"><p>¿Qué reclamos siguen abiertos en cada edificio y quién los tiene?</p><span>Paso 2</span></div>
+      <div class="qcard"><p>¿Esta garantía corre? ¿Quién era el dueño anterior?</p><span>Postventa</span></div>
+      <div class="qcard"><p>¿Qué tiene que hacer hoy cada equipo, y en qué orden?</p><span>Postventa</span></div>
+      <div class="qcard"><p>¿Cuánto resolvió cada equipo de campo esta semana?</p><span>Postventa</span></div>
+      <div class="qcard"><p>¿Qué trabajos se cerraron sin fotos o sin conformidad?</p><span>Postventa</span></div>
+      <div class="qcard"><p>¿Qué le facturo a cada consorcio este mes?</p><span>Postventa</span></div>
+      <div class="qcard"><p>¿Qué rubros, productos y contratistas generan más postventa?</p><span>Postventa</span></div>
+      <div class="qcard"><p>¿Qué mails llevan más de 48 h sin respuesta?</p><span>Postventa</span></div>
+      <div class="qcard"><p>¿Quién debe más de 2 meses y a quién ya se le avisó?</p><span>Después</span></div>
+      <div class="qcard"><p>¿Cuánto se recaudó para cada obra extraordinaria?</p><span>Después</span></div>
+      <div class="qcard"><p>¿Qué se le prometió a este cliente y qué dice su contrato?</p><span>Después</span></div>
     </div>
   </div>
 </section>
@@ -1290,31 +1361,31 @@ h1,h2,h3{text-wrap:balance}
 <section class="block" id="sistema">
   <div class="wrap">
     <h2>Cuatro bloques sobre una <span class="hl">base común</span></h2>
-    <p class="intro">Edificios, unidades, clientes y garantías se cargan una vez en la plataforma, migrados de la web actual. Todo lo que pasa en Postventa, la atención, el operativo y la administración queda en esa misma ficha. Elija un bloque para ver qué incluye.</p>
+    <p class="intro">Edificios, unidades y clientes se cargan una vez en la plataforma. Todo lo que pasa en la atención, Postventa, el operativo y la administración queda en esa misma ficha. Elija un bloque para ver qué incluye y en qué paso llega.</p>
 
     <div class="map" role="tablist" aria-label="Bloques del sistema">
       <button class="engine e1" role="tab" id="tab-req" aria-controls="p-req" aria-selected="true">
-        <span class="e-name">Postventa y requerimientos</span><span class="e-meta">Mail con IA, circuito, agenda, app de campo, conformidad y certificados</span><span class="e-count">Fase 1</span>
+        <span class="e-name">Postventa y requerimientos</span><span class="e-meta">Mail con IA, circuito, agenda, app de campo, conformidad y certificados</span><span class="e-count">Paso 3 · Postventa</span>
       </button>
       <button class="engine e2" role="tab" id="tab-aten" aria-controls="p-aten" aria-selected="false" tabindex="-1">
-        <span class="e-name">Atención</span><span class="e-meta">WhatsApp por área, mail, app de clientes</span><span class="e-count">Fase 2</span>
+        <span class="e-name">Atención</span><span class="e-meta">WhatsApp y mail de todas las áreas en una bandeja; después, la app de clientes</span><span class="e-count">Paso 1 · todas las áreas</span>
       </button>
       <div class="core">
         <span class="e-name">Base común</span>
         <p>Edificios, unidades, clientes por DNI con sus titulares anteriores, cuadro de garantías, usuarios, áreas y catálogos. La historia de cada cliente y cada unidad. Nada se borra: se corrige con rastro.</p>
-        <span class="e-count" style="margin-top:10px">Fase 1</span>
+        <span class="e-count" style="margin-top:10px">El cerebro, una sola vez</span>
       </div>
       <button class="engine e3" role="tab" id="tab-oper" aria-controls="p-oper" aria-selected="false" tabindex="-1">
-        <span class="e-name">Operativo y administración</span><span class="e-meta">Facturación, obras extraordinarias, proveedores, vencimientos y morosos</span><span class="e-count">Fase 3</span>
+        <span class="e-name">Operativo y administración</span><span class="e-meta">Facturación, obras extraordinarias, proveedores, vencimientos y morosos</span><span class="e-count">Después</span>
       </button>
       <button class="engine e4" role="tab" id="tab-dire" aria-controls="p-dire" aria-selected="false" tabindex="-1">
-        <span class="e-name">Consulta con IA</span><span class="e-meta">Preguntas en lenguaje natural sobre cualquier cliente o unidad</span><span class="e-count">Fases 2 y 4</span>
+        <span class="e-name">Consulta con IA</span><span class="e-meta">Preguntas en lenguaje natural sobre cualquier cliente o unidad</span><span class="e-count">Paso 1; crece con cada paso</span>
       </button>
     </div>
 
     <div class="panel" id="p-req" role="tabpanel" aria-labelledby="tab-req">
       <div>
-        <span class="phase-pill">Fase 1</span>
+        <span class="phase-pill">Paso 3 · Postventa</span>
         <h3>Postventa de punta a punta</h3>
         <ul class="caps"><li>Bandeja del mail de Postventa: resumen con antigüedad, titular, garantía y reclamos previos, y respuesta sugerida que Postventa aprueba</li><li>Al aprobar, sale la respuesta y se crea el requerimiento, con control de las 48 h</li><li>Agenda de Coordinación con zonas, autos, trabajos de varios días y tareas backup</li><li>App de campo: lo de hoy por cercanía, fotos con hora y lugar, informe y conformidad con firma, token y audio</li><li>Avisos por WhatsApp al propietario y al consorcio, y mail al cerrar</li><li>Vistas y tableros que Postventa arma por su cuenta; certificado quincenal, caja chica con foto de factura a Monday y listado mensual para Consorcios</li></ul>
       </div>
@@ -1336,9 +1407,9 @@ h1,h2,h3{text-wrap:balance}
 
     <div class="panel" id="p-aten" role="tabpanel" aria-labelledby="tab-aten" hidden>
       <div>
-        <span class="phase-pill">Fase 2</span>
+        <span class="phase-pill">Paso 1 · todas las áreas</span>
         <h3>Una bandeja para todo lo que entra</h3>
-        <ul class="caps"><li>Un número de WhatsApp por área, atendido desde la computadora con usuario propio; reemplaza el bot actual</li><li>Mails de Consorcios y del resto de las áreas con respuesta sugerida a partir del reglamento y del historial</li><li>La app pregunta "¿En qué te podemos ayudar hoy?": el cliente escribe con sus palabras, la IA deriva y el área puede re-derivar</li><li>Revisión del mensaje antes de enviarlo y aviso si un cliente enojado lleva más de 7 h sin respuesta</li><li>El equipo revisa y envía; cuando la respuesta acierta siempre, se automatiza ese tipo de consulta</li><li>App de clientes: expensas, reservas y reclamos con número y foto, que entran como requerimientos</li></ul>
+        <ul class="caps"><li>Paso 1: el WhatsApp y los mails de todas las áreas en una bandeja, con un usuario por persona; reemplaza el bot actual</li><li>Reconoce el contacto y su unidad, deriva al área que corresponde y el área puede re-derivar</li><li>Respuesta sugerida a partir del reglamento, las respuestas frecuentes y el historial; cupón y estado de cuenta del sistema de consorcios si su API lo permite</li><li>Revisión del mensaje antes de enviarlo y aviso si un cliente enojado lleva más de 7 h sin respuesta</li><li>El equipo revisa y envía; si una respuesta acierta siempre, Canter decide si ese tipo de consulta se automatiza</li><li>Después: la app pregunta "¿En qué te podemos ayudar hoy?", el cliente escribe con sus palabras y la IA deriva</li><li>Después: expensas, reservas y reclamos con número y foto desde la app</li></ul>
       </div>
       <div class="screen phone" aria-label="Pantalla de ejemplo: app del cliente">
         <div class="s-bar"><span>9:41</span><span class="brand cs-brand">Canter</span></div>
@@ -1357,7 +1428,7 @@ h1,h2,h3{text-wrap:balance}
 
     <div class="panel" id="p-oper" role="tabpanel" aria-labelledby="tab-oper" hidden>
       <div>
-        <span class="phase-pill">Fase 3</span>
+        <span class="phase-pill">Después</span>
         <h3>El operativo y la administración sin depender de una persona</h3>
         <ul class="caps"><li>Factura electrónica a cada consorcio desde los emisores de Postventa (propios y contratistas), con CUIT o como consumidor final</li><li>Obras extraordinarias: presupuesto aprobado, cuotas, recaudación, contratista y certificación con el precio congelado</li><li>Cada proveedor ve sus trabajos del día, por edificio y por zona</li><li>Alerta cuando un proveedor no respondió a tiempo, antes de que llame el cliente</li><li>Novedades de guardias y limpieza resumidas por edificio, sin leer cada grupo</li><li>Vencimientos de bomberos, tanques, matafuegos y seguros con aviso al proveedor</li><li>Morosos por etapa, facturas con foto y control de montos, libre deuda al instante</li></ul>
       </div>
@@ -1380,9 +1451,9 @@ h1,h2,h3{text-wrap:balance}
 
     <div class="panel" id="p-dire" role="tabpanel" aria-labelledby="tab-dire" hidden>
       <div>
-        <span class="phase-pill">Fases 2 y 4</span>
+        <span class="phase-pill">Paso 1; crece con cada paso</span>
         <h3>Preguntarle a la ficha, no a una persona</h3>
-        <ul class="caps"><li>Preguntas en lenguaje natural sobre una unidad, un edificio o un cliente</li><li>Cada respuesta indica de dónde sale el dato: expensas, un mail, un reclamo, un contrato</li><li>Responde con lo que sabe y avisa cuando falta información</li><li>Cada usuario ve solo lo que su rol le permite</li><li>En la fase 4: conversaciones grabadas y transcriptas, sin precios ni pagos, y aviso cuando lo dicho no coincide con lo firmado</li></ul>
+        <ul class="caps"><li>Preguntas en lenguaje natural sobre una unidad, un edificio o un cliente</li><li>Cada respuesta indica de dónde sale el dato: un WhatsApp, un mail, las expensas, un reclamo o un contrato</li><li>Responde con lo que sabe y avisa cuando falta información</li><li>Cada usuario ve solo lo que su rol le permite</li><li>Más adelante: conversaciones grabadas y transcriptas, sin precios ni pagos, y aviso cuando lo dicho no coincide con lo firmado</li></ul>
       </div>
       <div class="screen phone" aria-label="Pantalla de ejemplo: consulta con IA">
         <div class="s-bar"><span>18:20</span><span class="brand cs-brand">Consultar</span></div>
@@ -1398,136 +1469,133 @@ h1,h2,h3{text-wrap:balance}
 
 
 
-<!-- FASES -->
+<!-- PROPUESTAS -->
 <section class="block" id="fases">
   <div class="wrap">
-    <h2>Cuatro fases, empezando por la base</h2>
-    <p class="intro">Primero, Postventa y Consorcios en una plataforma propia que reemplaza la web de requerimientos: es lo que ya usan todos los días. Después los canales de atención, que es lo que Consorcios necesita resolver. Después la plata y el operativo, y al final el resto de Canter. Cada fase empieza cuando la anterior está aprobada en uso real. Los plazos se confirman al cerrar el alcance.</p>
+    <h2>Un camino por pasos, <span class="hl">un solo cerebro</span></h2>
+    <p class="intro">Canter necesita que el cliente hable con Grupo Canter como una sola entidad y que toda su historia quede en un solo lugar. Proponemos llegar por pasos, empezando por lo que más tiempo se lleva hoy: la comunicación. Cada paso funciona solo, se aprueba con uso real y deja la base del siguiente. Nada de lo que se hace en un paso se tira en el próximo.</p>
     <ol class="phases ph4">
       <li class="phase first">
-        <span class="ph-n">Fase 1 · Plataforma propia</span>
-        <h3>Postventa y Consorcios, unidos</h3>
-        <p class="ph-result">La web de requerimientos se apaga y cada reclamo va del mail a la conformidad firmada en un solo lugar</p>
+        <span class="ph-n">Paso 1 · por acá arrancamos</span>
+        <h3>Toda la comunicación en un solo lugar</h3>
+        <p class="ph-result">Todas las áreas atienden sus WhatsApp y sus mails desde una sola bandeja, con la historia de cada cliente</p>
         <ul>
-          <li>Base, clientes con titulares anteriores y cuadro de garantías</li>
-          <li>Requerimientos y circuito de 6 pasos, sin borrar nada</li>
-          <li>Agenda de Coordinación y app de campo con mapa, fotos y conformidad</li>
-          <li>Avisos por WhatsApp y mail al propietario y al consorcio</li>
-          <li>Mail de Postventa con IA y ficha del cliente</li>
-          <li>Vistas, tableros, certificados, caja chica y Monday</li>
-          <li>Reservas, portal del vecino, prestadores y migración</li>
+          <li>WhatsApp y mail de cada área en la bandeja, con usuarios</li>
+          <li>Cada mensaje derivado al área que corresponde</li>
+          <li>Ficha mínima: contacto, edificio, unidad y área</li>
+          <li>Respuesta sugerida por la IA, que envía una persona</li>
+          <li>Consulta con IA sobre toda la historia del cliente</li>
         </ul>
-        <p class="ph-milestones">Se aprueba con 45 días de uso real y acompañamiento diario</p>
+        <p class="ph-milestones">Se aprueba con 45 días de uso real. El sistema de gestión actual sigue como está</p>
       </li>
       <li class="phase">
-        <span class="ph-n">Fase 2 · Atención</span>
-        <h3>WhatsApp, app del cliente e IA</h3>
+        <span class="ph-n">Paso 2 · en paralelo</span>
+        <h3>La plataforma de requerimientos nueva</h3>
+        <p class="ph-result">Reemplaza la web de requerimientos cuando el equipo esté listo, con toda su historia</p>
+        <ul>
+          <li>Requerimientos y circuito, sin borrar nada</li>
+          <li>Migración de la web actual</li>
+          <li>Titulares anteriores y cuadro de garantías</li>
+          <li>Reservas de amenities, portal del vecino y prestadores</li>
+          <li>El pedido que llega por la bandeja se crea solo</li>
+        </ul>
+        <p class="ph-milestones">Se construye mientras el paso 1 ya funciona; el cambio se hace cuando Canter lo decide</p>
+      </li>
+      <li class="phase">
+        <span class="ph-n">Paso 3 · Postventa</span>
+        <h3>Del mensaje a la conformidad firmada</h3>
+        <p class="ph-result">Cada reclamo va del primer mensaje a la conformidad firmada en un solo lugar</p>
+        <ul>
+          <li>Requerimiento desde la bandeja y control de las 48 h</li>
+          <li>Agenda de Coordinación y app de campo con mapa y fotos</li>
+          <li>Conformidad con firma, token y audio</li>
+          <li>Avisos por WhatsApp y mail al propietario y al consorcio</li>
+          <li>Tableros, certificados, caja chica y Monday</li>
+        </ul>
+        <p class="ph-milestones">Se aprueba con 45 días de uso real en Postventa</p>
+      </li>
+      <li class="phase">
+        <span class="ph-n">Después · el resto de Canter</span>
+        <h3>Contratos, administración y la app del cliente</h3>
         <p class="ph-result">El cliente escribe en un solo lugar y no tiene que saber a qué área</p>
         <ul>
-          <li>WhatsApp por área en la bandeja, empezando por Consorcios</li>
-          <li>App del cliente con derivación por IA, tickets y contratos</li>
-          <li>Expensas leídas del sistema de consorcios</li>
-          <li>Base de conocimiento y consulta con IA</li>
-          <li>Revisión antes de enviar y alertas de atención</li>
-        </ul>
-        <p class="ph-milestones">Se aprueba con un mes real en Harmonie o Reserva Tajamar</p>
-      </li>
-      <li class="phase">
-        <span class="ph-n">Fase 3 · Administración y operativo</span>
-        <h3>La plata y los proveedores</h3>
-        <p class="ph-result">Lo que hoy se controla a mano sale de la plataforma</p>
-        <ul>
-          <li>Factura electrónica a consorcios desde varios emisores</li>
-          <li>Obras extraordinarias de punta a punta</li>
-          <li>Morosos por etapa y débito automático desde el portal</li>
-          <li>Facturas y pagos a proveedores de consorcios</li>
-          <li>Puesto operativo, vencimientos técnicos y guardias</li>
-          <li>Libre deuda, reuniones y votaciones</li>
-        </ul>
-        <p class="ph-milestones">Se cotiza al cerrar la fase 2</p>
-      </li>
-      <li class="phase">
-        <span class="ph-n">Fase 4 · Todo Canter</span>
-        <h3>Arquitectura, Legales y el resto</h3>
-        <p class="ph-result">Cada cliente tiene una sola historia, de la seña en adelante</p>
-        <ul>
-          <li>Arquitectura y gestión de obra</li>
-          <li>Materiales por m² y stock de reposición</li>
-          <li>Legales, Alquileres y Comercial en la ficha</li>
-          <li>Grabación y transcripción de conversaciones</li>
+          <li>App del cliente con una sola puerta de entrada y derivación por IA</li>
+          <li>Contratos, boletos y escrituras en la ficha</li>
+          <li>Facturación, obras extraordinarias y morosos</li>
+          <li>Llamadas grabadas y transcriptas</li>
           <li>Lo dicho contra lo firmado</li>
         </ul>
-        <p class="ph-milestones">Alcance a definir área por área</p>
+        <p class="ph-milestones">Alcance y precio a definir después de relevar cada área</p>
       </li>
     </ol>
 
-    <div class="deliver"><b>Cada fase se entrega con</b><span>Demostración</span><span>Prueba con datos de Canter</span><span>Capacitación</span><span>Aprobación del responsable</span></div>
+    <div class="deliver"><b>Cada paso se entrega con</b><span>Demostración</span><span>Prueba con datos de Canter</span><span>Capacitación</span><span>Aprobación del responsable</span></div>
 
     <div class="pilot">
       <div>
-        <h3>Cómo se aprueba la fase 1</h3>
-        <p>Con 45 días de uso real en Postventa y en todas las áreas que hoy usan la web de requerimientos (Consorcios, L&amp;B, Fixed, limpieza y seguridad), con nosotros pegados a la plataforma y feedback diario de Postventa.</p>
+        <h3>Cómo arranca el paso 1</h3>
+        <p>Con 45 días de uso real en las áreas, con nosotros pegados a la plataforma y feedback diario. La web de requerimientos y el sistema de consorcios se siguen usando como hoy.</p>
       </div>
       <ol>
-        <li>Antes de programar, un prototipo navegable para validar con Postventa, Coordinación, los equipos de campo y Consorcios.</li>
-        <li>Se migran edificios, unidades, clientes y requerimientos: primero los de 2026, después el histórico.</li>
+        <li>Relevamos los números de WhatsApp y las casillas de cada área, y quién atiende cada uno.</li>
+        <li>Armamos la ficha mínima: contactos, edificios, unidades y área, con los datos que Canter ya tiene.</li>
         <li>Cada usuario entra con su cuenta y los permisos de su rol.</li>
-        <li>Los requerimientos nuevos se cargan solo en la plataforma; la web anterior queda para consulta.</li>
-        <li>Ajustamos formularios, agenda y avisos en el día.</li>
-        <li>Al cierre: todos los trabajos con fotos, detalle y conformidad, y el certificado y el listado para Consorcios saliendo de la plataforma.</li>
+        <li>Las áreas atienden sus WhatsApp y sus mails solo desde la bandeja.</li>
+        <li>Ajustamos la derivación, los avisos y las respuestas sugeridas en el día.</li>
+        <li>Con el paso 1 andando, mostramos el prototipo de la plataforma nueva para validarlo con cada área.</li>
       </ol>
     </div>
 
     <details class="more mods">
-      <summary>Ver los 40 módulos de cada fase</summary>
+      <summary>Ver los 40 módulos, por paso</summary>
       <div class="ax-tw">
         <table class="ax-t">
-          <thead><tr><th>Módulo</th><th>Qué incluye</th><th>Fase</th></tr></thead>
+          <thead><tr><th>Módulo</th><th>Qué incluye</th><th>Paso</th></tr></thead>
           <tbody>
-            <tr class="ax-group"><td colspan="3">Fase 1 · Plataforma propia de Postventa y Consorcios</td></tr>
-            <tr><td><span class="ax-id">M·01</span> <span class="ax-name">Base, usuarios y permisos</span></td><td>Ingreso para equipo, operarios, proveedores y clientes; un usuario por persona; roles combinables (Coordinación carga, los equipos ven, Postventa autoriza); usuarios que se desactivan sin perder su historia; registro de quién hizo qué</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
-            <tr><td><span class="ax-id">M·02</span> <span class="ax-name">Edificios y urbanizaciones</span></td><td>21 edificios, Harmonie y Reserva Tajamar con su código, zona, vencimientos y lugar de pago</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
-            <tr><td><span class="ax-id">M·03</span> <span class="ax-name">Unidades</span></td><td>Departamentos, casas, cocheras y locales: piso, tipo, porcentajes, estado judicial, fecha de posesión y ubicaciones por edificio</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
-            <tr><td><span class="ax-id">M·04</span> <span class="ax-name">Clientes y titularidad</span></td><td>Cliente único por DNI con todos sus productos; titulares anteriores con fechas; inquilinos, administradores e inmobiliarias; marca de prioritario o inversor; alta al recibir la unidad, sin esperar la primera expensa</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
-            <tr><td><span class="ax-id">M·05</span> <span class="ax-name">Cuadro de garantías</span></td><td>Garantías por rubro de 15 días a 10 años, por tipo de producto; vigencia calculada desde la posesión original; avisos de mantenimiento al consorcio</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
-            <tr><td><span class="ax-id">M·06</span> <span class="ax-name">Catálogos</span></td><td>Tipos y subtipos depurados, ubicaciones, productos con unidad y precio, estados, etapas y razones de cierre</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
-            <tr><td><span class="ax-id">M·07</span> <span class="ax-name">Requerimientos</span></td><td>Alta corta desde computadora o celular, fotos y videos sin límite, canal de origen, quién ejecuta, cuándo, contacto y quién paga; detección de duplicados</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
-            <tr><td><span class="ax-id">M·08</span> <span class="ax-name">Circuito y cierre</span></td><td>Los 6 pasos de Postventa, visita de inspección y presupuesto con aprobación del consorcio; derivar, demorar, rechazar y cancelar con razón; papelera y restauración; historial limpio; no se cierra sin fotos, detalle y conformidad</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
-            <tr><td><span class="ax-id">M·09</span> <span class="ax-name">Agenda de ejecuciones</span></td><td>Vistas día, semana y mes por persona, equipo, auto y edificio; reglas de jornada, zonas (Harmonie en un día), dos autos, trabajos de varios días, tareas backup y reprogramación</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
-            <tr><td><span class="ax-id">M·10</span> <span class="ax-name">App de campo</span></td><td>Lo de hoy de cada persona, ordenado por cercanía con mapa; fotos con hora y geolocalización; aviso de llegada y de demora; informe de visita; pasos guiados</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
-            <tr><td><span class="ax-id">M·11</span> <span class="ax-name">Conformidad con respaldo</span></td><td>Firma en pantalla, token al mail o celular del propietario y audio opcional; legajo de cada trabajo; reemplaza Jotform</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
-            <tr><td><span class="ax-id">M·12</span> <span class="ax-name">Avisos automáticos</span></td><td>WhatsApp al propietario para confirmar la visita, aviso al consorcio por trabajos en espacios comunes, aviso de cambios de turno, mail de cierre y alertas de vencidos</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
-            <tr><td><span class="ax-id">M·13</span> <span class="ax-name">Equipos y proveedores</span></td><td>Equipos de Postventa y Consorcio, operarios, externos y contratistas; prestadores con DNI, foto, seguro y vencimientos; cierre de sus trabajos con foto y monto</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
-            <tr><td><span class="ax-id">M·14</span> <span class="ax-name">Vistas y tableros</span></td><td>Filtros guardados que arma cada usuario; rendimiento por equipo y operario; resumen diario; control de 48 h; rubros, productos y contratistas que generan postventa</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
-            <tr><td><span class="ax-id">M·15</span> <span class="ax-name">Certificados y trabajos a consorcios</span></td><td>Certificado quincenal desde la agenda; reparto de horas entre Canter y cada consorcio; listado mensual que Consorcios valida antes del 20; mano de obra, materiales, ganancia y costos fijos por consorcio</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
-            <tr><td><span class="ax-id">M·16</span> <span class="ax-name">Caja chica, facturas y Monday</span></td><td>Fondo fijo y entregas; foto de la factura en la orden de trabajo; aprobación de Postventa; carga automática en el Monday de Administración; control del papel; cierre antes del 1 de cada mes; alerta de montos fuera de lo habitual</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
-            <tr><td><span class="ax-id">M·17</span> <span class="ax-name">Mail de Postventa con IA</span></td><td>Bandeja de la casilla de Postventa; resumen con contexto; respuesta sugerida que se aprueba antes de enviar; crea el requerimiento; reconoce comentarios; ofrece días libres de la agenda</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
-            <tr><td><span class="ax-id">M·18</span> <span class="ax-name">Ficha del cliente</span></td><td>Requerimientos, mails de varias cuentas, documentos y contratos, notas del equipo y legajos de cada trabajo, por cliente y por unidad</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
-            <tr><td><span class="ax-id">M·19</span> <span class="ax-name">Reservas de amenities</span></td><td>Los 55 asadores, hidros y SUM: reglas, reservas, confirmación y listado para el encargado</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
-            <tr><td><span class="ax-id">M·20</span> <span class="ax-name">Portal del vecino</span></td><td>Reemplaza la web de autogestión: reclamos con foto, reservas y prestadores autorizados</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
-            <tr><td><span class="ax-id">M·21</span> <span class="ax-name">Consultas</span></td><td>Filtros combinados, búsqueda y exportación a Excel</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
-            <tr><td><span class="ax-id">M·22</span> <span class="ax-name">Migración</span></td><td>Requerimientos con movimientos y fotos, edificios, unidades, personas, catálogos y conformidades; primero 2026, después el histórico</td><td><span class="ax-ph ph1">Fase 1</span></td></tr>
-            <tr class="ax-group"><td colspan="3">Fase 2 · Atención y canales</td></tr>
-            <tr><td><span class="ax-id">M·23</span> <span class="ax-name">WhatsApp por área</span></td><td>Un número por área en una bandeja con usuarios; reemplaza el bot actual; todo queda en la ficha</td><td><span class="ax-ph ph2">Fase 2</span></td></tr>
-            <tr><td><span class="ax-id">M·24</span> <span class="ax-name">App del cliente</span></td><td>"¿En qué te podemos ayudar hoy?", texto libre y foto; la IA deriva y el área re-deriva; tickets con estado; varias unidades; contratos visibles; web app con notificaciones; copia formal por correo</td><td><span class="ax-ph ph2">Fase 2</span></td></tr>
-            <tr><td><span class="ax-id">M·25</span> <span class="ax-name">Expensas y estado de cuenta</span></td><td>Lectura del sistema de consorcios por su API</td><td><span class="ax-ph ph2">Fase 2</span></td></tr>
-            <tr><td><span class="ax-id">M·26</span> <span class="ax-name">Base de conocimiento</span></td><td>Reglamentos, manual de uso, cuadro de garantías y comunicados; la misma información para quien compró por inmobiliaria o reventa</td><td><span class="ax-ph ph2">Fase 2</span></td></tr>
-            <tr><td><span class="ax-id">M·27</span> <span class="ax-name">Consulta con IA</span></td><td>Preguntas en lenguaje natural sobre clientes y unidades, con la fuente de cada dato y según el rol</td><td><span class="ax-ph ph2">Fase 2</span></td></tr>
-            <tr><td><span class="ax-id">M·28</span> <span class="ax-name">Alertas de atención</span></td><td>Revisión del mensaje antes de enviarlo; tono del cliente; escalado si lleva más de 7 h sin respuesta; lenguaje claro con el cliente</td><td><span class="ax-ph ph2">Fase 2</span></td></tr>
-            <tr class="ax-group"><td colspan="3">Fase 3 · Administración y operativo</td></tr>
-            <tr><td><span class="ax-id">M·29</span> <span class="ax-name">Factura electrónica</span></td><td>Facturas a los consorcios desde varios emisores (propios y contratistas), con punto de venta y tipo de comprobante; consorcios con CUIT o consumidor final</td><td><span class="ax-ph ph3">Fase 3</span></td></tr>
-            <tr><td><span class="ax-id">M·30</span> <span class="ax-name">Obras extraordinarias</span></td><td>Presupuesto, aprobación en reunión, cuotas, recaudación, contratista, precio congelado, certificación de mano de obra y material</td><td><span class="ax-ph ph3">Fase 3</span></td></tr>
-            <tr><td><span class="ax-id">M·31</span> <span class="ax-name">Morosos y cobranza</span></td><td>Avisos por etapa, lista de quién respondió y alta y baja del débito automático desde el portal</td><td><span class="ax-ph ph3">Fase 3</span></td></tr>
-            <tr><td><span class="ax-id">M·32</span> <span class="ax-name">Facturas y pagos de consorcios</span></td><td>El proveedor sube la foto y elige el consorcio; agenda de pagos; alerta de montos</td><td><span class="ax-ph ph3">Fase 3</span></td></tr>
-            <tr><td><span class="ax-id">M·33</span> <span class="ax-name">Operativo de consorcios</span></td><td>Trabajos de proveedores por día y zona, alerta si no responden, vencimientos técnicos y novedades de guardias y limpieza resumidas</td><td><span class="ax-ph ph3">Fase 3</span></td></tr>
-            <tr><td><span class="ax-id">M·34</span> <span class="ax-name">Libre deuda, reuniones y votaciones</span></td><td>Libre deuda desde la app, asistencia y presupuestos de reuniones, votos ponderados por porcentaje</td><td><span class="ax-ph ph3">Fase 3</span></td></tr>
-            <tr class="ax-group"><td colspan="3">Fase 4 · El resto de Canter</td></tr>
-            <tr><td><span class="ax-id">M·35</span> <span class="ax-name">Arquitectura y obra</span></td><td>Gestión de obra, extras y ampliaciones, con lo que hoy vive en Dropbox</td><td><span class="ax-ph ph4">Fase 4</span></td></tr>
-            <tr><td><span class="ax-id">M·36</span> <span class="ax-name">Materiales y reposición</span></td><td>Consumos por m², topes de reposición y stock para reparaciones futuras</td><td><span class="ax-ph ph4">Fase 4</span></td></tr>
-            <tr><td><span class="ax-id">M·37</span> <span class="ax-name">Legales</span></td><td>Contratos firmados (seña, boleto, acta de posesión, reglamento), cambios de titular y cartas documento en la ficha</td><td><span class="ax-ph ph4">Fase 4</span></td></tr>
-            <tr><td><span class="ax-id">M·38</span> <span class="ax-name">Alquileres y Comercial</span></td><td>Sus clientes, documentos y conversaciones en la misma ficha</td><td><span class="ax-ph ph4">Fase 4</span></td></tr>
-            <tr><td><span class="ax-id">M·39</span> <span class="ax-name">Grabación y transcripción</span></td><td>Reuniones y llamadas grabadas con aviso, transcriptas, sin registrar precios ni pagos</td><td><span class="ax-ph ph4">Fase 4</span></td></tr>
-            <tr><td><span class="ax-id">M·40</span> <span class="ax-name">Lo dicho contra lo firmado</span></td><td>Aviso cuando una conversación contradice un contrato</td><td><span class="ax-ph ph4">Fase 4</span></td></tr>
+            <tr class="ax-group"><td colspan="3">Paso 1 · bandeja única para todas las áreas</td></tr>
+            <tr><td><span class="ax-id">M·01</span> <span class="ax-name">Base, usuarios y permisos</span></td><td>Ingreso para cada persona del equipo; un usuario por persona; roles por área; usuarios que se desactivan sin perder su historia; registro de quién hizo qué</td><td><span class="ax-ph ph1">Paso 1</span></td></tr>
+            <tr><td><span class="ax-id">M·02</span> <span class="ax-name">Edificios y urbanizaciones</span></td><td>21 edificios, Harmonie y Reserva Tajamar con su código, zona, vencimientos y lugar de pago</td><td><span class="ax-ph ph1">Paso 1</span></td></tr>
+            <tr><td><span class="ax-id">M·03</span> <span class="ax-name">Unidades</span></td><td>Departamentos, casas, cocheras y locales por edificio; en el paso 2 se suman porcentajes, estado judicial, fecha de posesión y ubicaciones</td><td><span class="ax-ph ph1">Paso 1</span></td></tr>
+            <tr><td><span class="ax-id">M·04</span> <span class="ax-name">Contactos y ficha mínima</span></td><td>Cada contacto con su DNI, teléfonos y mails, su edificio, su unidad, si es propietario, inquilino o inmobiliaria y el área que lo atiende; se carga una vez y se completa con el uso</td><td><span class="ax-ph ph1">Paso 1</span></td></tr>
+            <tr><td><span class="ax-id">M·05</span> <span class="ax-name">Bandeja única de todas las áreas</span></td><td>El WhatsApp y el mail de cada área en una bandeja con usuarios; cada área conserva su número y su casilla; reemplaza el bot actual; identifica el contacto y la unidad; deriva al área y el área re-deriva; marca lo que lleva tiempo sin respuesta; todo queda en la ficha</td><td><span class="ax-ph ph1">Paso 1</span></td></tr>
+            <tr><td><span class="ax-id">M·06</span> <span class="ax-name">Respuesta sugerida con IA</span></td><td>La IA propone la respuesta con el historial, los reglamentos y las respuestas frecuentes del área; una persona la revisa y la envía; cupón y estado de cuenta del sistema de consorcios si su API lo permite</td><td><span class="ax-ph ph1">Paso 1</span></td></tr>
+            <tr><td><span class="ax-id">M·07</span> <span class="ax-name">Ficha del cliente</span></td><td>Todas las conversaciones de todas las áreas por cliente y por unidad, con notas del equipo; después suma requerimientos, documentos, contratos y legajos de cada trabajo</td><td><span class="ax-ph ph1">Paso 1</span></td></tr>
+            <tr><td><span class="ax-id">M·08</span> <span class="ax-name">Base de conocimiento</span></td><td>Reglamentos, manual de uso, cuadro de garantías y comunicados; la misma información para quien compró por inmobiliaria o reventa</td><td><span class="ax-ph ph1">Paso 1</span></td></tr>
+            <tr><td><span class="ax-id">M·09</span> <span class="ax-name">Consulta con IA</span></td><td>Preguntas en lenguaje natural sobre clientes y unidades, con la fuente de cada dato y según el rol</td><td><span class="ax-ph ph1">Paso 1</span></td></tr>
+            <tr><td><span class="ax-id">M·10</span> <span class="ax-name">Alertas de atención</span></td><td>Revisión del mensaje antes de enviarlo; tono del cliente; escalado si lleva más de 7 h sin respuesta; lenguaje claro con el cliente</td><td><span class="ax-ph ph1">Paso 1</span></td></tr>
+            <tr class="ax-group"><td colspan="3">Paso 2 · plataforma de requerimientos nueva, en paralelo</td></tr>
+            <tr><td><span class="ax-id">M·11</span> <span class="ax-name">Cuadro de garantías</span></td><td>Garantías por rubro de 15 días a 10 años, por tipo de producto; vigencia calculada desde la posesión original; avisos de mantenimiento al consorcio</td><td><span class="ax-ph ph2">Paso 2</span></td></tr>
+            <tr><td><span class="ax-id">M·12</span> <span class="ax-name">Catálogos</span></td><td>Tipos y subtipos depurados, ubicaciones, productos con unidad y precio, estados, etapas y razones de cierre</td><td><span class="ax-ph ph2">Paso 2</span></td></tr>
+            <tr><td><span class="ax-id">M·13</span> <span class="ax-name">Requerimientos</span></td><td>Alta corta desde computadora o celular, fotos y videos sin límite, canal de origen, quién ejecuta, cuándo, contacto y quién paga; detección de duplicados</td><td><span class="ax-ph ph2">Paso 2</span></td></tr>
+            <tr><td><span class="ax-id">M·14</span> <span class="ax-name">Circuito y cierre</span></td><td>El circuito de 6 pasos, visita de inspección y presupuesto con aprobación del consorcio; derivar, demorar, rechazar y cancelar con razón; papelera y restauración; historial limpio; no se cierra sin fotos, detalle y conformidad</td><td><span class="ax-ph ph2">Paso 2</span></td></tr>
+            <tr><td><span class="ax-id">M·15</span> <span class="ax-name">Consultas</span></td><td>Filtros combinados, búsqueda y exportación a Excel</td><td><span class="ax-ph ph2">Paso 2</span></td></tr>
+            <tr><td><span class="ax-id">M·16</span> <span class="ax-name">Migración</span></td><td>Requerimientos con movimientos y fotos, unidades, personas, catálogos y conformidades; primero 2026, después el histórico; el día que Canter decide cambiar</td><td><span class="ax-ph ph2">Paso 2</span></td></tr>
+            <tr><td><span class="ax-id">M·17</span> <span class="ax-name">Reservas de amenities</span></td><td>Los 55 asadores, hidros y SUM: reglas, reservas, confirmación y listado para el encargado</td><td><span class="ax-ph ph2">Paso 2</span></td></tr>
+            <tr><td><span class="ax-id">M·18</span> <span class="ax-name">Portal del vecino</span></td><td>Reemplaza la web de autogestión: reclamos con foto, reservas y prestadores autorizados</td><td><span class="ax-ph ph2">Paso 2</span></td></tr>
+            <tr class="ax-group"><td colspan="3">Paso 3 · Postventa</td></tr>
+            <tr><td><span class="ax-id">M·19</span> <span class="ax-name">Agenda de ejecuciones</span></td><td>Vistas día, semana y mes por persona, equipo, auto y edificio; reglas de jornada, zonas (Harmonie en un día), dos autos, trabajos de varios días, tareas backup y reprogramación</td><td><span class="ax-ph ph2">Postventa</span></td></tr>
+            <tr><td><span class="ax-id">M·20</span> <span class="ax-name">App de campo</span></td><td>Lo de hoy de cada persona, ordenado por cercanía con mapa; fotos con hora y geolocalización; aviso de llegada y de demora; informe de visita; pasos guiados</td><td><span class="ax-ph ph2">Postventa</span></td></tr>
+            <tr><td><span class="ax-id">M·21</span> <span class="ax-name">Conformidad con respaldo</span></td><td>Firma en pantalla, token al mail o celular del propietario y audio opcional; legajo de cada trabajo; reemplaza Jotform</td><td><span class="ax-ph ph2">Postventa</span></td></tr>
+            <tr><td><span class="ax-id">M·22</span> <span class="ax-name">Avisos automáticos</span></td><td>WhatsApp al propietario para confirmar la visita, aviso al consorcio por trabajos en espacios comunes, aviso de cambios de turno, mail de cierre y alertas de vencidos</td><td><span class="ax-ph ph2">Postventa</span></td></tr>
+            <tr><td><span class="ax-id">M·23</span> <span class="ax-name">Equipos y proveedores</span></td><td>Equipos de Postventa y Consorcio, operarios, externos y contratistas; prestadores con DNI, foto, seguro y vencimientos; cierre de sus trabajos con foto y monto</td><td><span class="ax-ph ph2">Postventa</span></td></tr>
+            <tr><td><span class="ax-id">M·24</span> <span class="ax-name">Vistas y tableros</span></td><td>Filtros guardados que arma cada usuario; rendimiento por equipo y operario; resumen diario; control de 48 h; rubros, productos y contratistas que generan postventa</td><td><span class="ax-ph ph2">Postventa</span></td></tr>
+            <tr><td><span class="ax-id">M·25</span> <span class="ax-name">Certificados y trabajos a consorcios</span></td><td>Certificado quincenal desde la agenda; reparto de horas entre Canter y cada consorcio; listado mensual que Consorcios valida antes del 20; mano de obra, materiales, ganancia y costos fijos por consorcio</td><td><span class="ax-ph ph2">Postventa</span></td></tr>
+            <tr><td><span class="ax-id">M·26</span> <span class="ax-name">Caja chica, facturas y Monday</span></td><td>Fondo fijo y entregas; foto de la factura en la orden de trabajo; aprobación de Postventa; carga automática en el Monday de Administración; control del papel; cierre antes del 1 de cada mes; alerta de montos fuera de lo habitual</td><td><span class="ax-ph ph2">Postventa</span></td></tr>
+            <tr><td><span class="ax-id">M·27</span> <span class="ax-name">Mail de Postventa con IA</span></td><td>Sobre la bandeja: resumen con antigüedad, titular, garantía y reclamos previos; crea el requerimiento; reconoce comentarios; ofrece días libres de la agenda</td><td><span class="ax-ph ph2">Postventa</span></td></tr>
+            <tr class="ax-group"><td colspan="3">Después · el resto de Canter</td></tr>
+            <tr><td><span class="ax-id">M·28</span> <span class="ax-name">App del cliente</span></td><td>"¿En qué te podemos ayudar hoy?", texto libre y foto; la IA deriva y el área re-deriva; tickets con estado; varias unidades; contratos visibles; web app con notificaciones; copia formal por correo</td><td><span class="ax-ph ph4">Después</span></td></tr>
+            <tr><td><span class="ax-id">M·29</span> <span class="ax-name">Factura electrónica</span></td><td>Facturas a los consorcios desde varios emisores (propios y contratistas), con punto de venta y tipo de comprobante; consorcios con CUIT o consumidor final</td><td><span class="ax-ph ph4">Después</span></td></tr>
+            <tr><td><span class="ax-id">M·30</span> <span class="ax-name">Obras extraordinarias</span></td><td>Presupuesto, aprobación en reunión, cuotas, recaudación, contratista, precio congelado, certificación de mano de obra y material</td><td><span class="ax-ph ph4">Después</span></td></tr>
+            <tr><td><span class="ax-id">M·31</span> <span class="ax-name">Morosos y cobranza</span></td><td>Avisos por etapa, lista de quién respondió y alta y baja del débito automático desde el portal</td><td><span class="ax-ph ph4">Después</span></td></tr>
+            <tr><td><span class="ax-id">M·32</span> <span class="ax-name">Facturas y pagos de consorcios</span></td><td>El proveedor sube la foto y elige el consorcio; agenda de pagos; alerta de montos</td><td><span class="ax-ph ph4">Después</span></td></tr>
+            <tr><td><span class="ax-id">M·33</span> <span class="ax-name">Operativo de consorcios</span></td><td>Trabajos de proveedores por día y zona, alerta si no responden, vencimientos técnicos y novedades de guardias y limpieza resumidas</td><td><span class="ax-ph ph4">Después</span></td></tr>
+            <tr><td><span class="ax-id">M·34</span> <span class="ax-name">Libre deuda, reuniones y votaciones</span></td><td>Libre deuda desde la app, asistencia y presupuestos de reuniones, votos ponderados por porcentaje</td><td><span class="ax-ph ph4">Después</span></td></tr>
+            <tr><td><span class="ax-id">M·35</span> <span class="ax-name">Arquitectura y obra</span></td><td>Gestión de obra, extras y ampliaciones, con lo que hoy vive en Dropbox</td><td><span class="ax-ph ph4">Después</span></td></tr>
+            <tr><td><span class="ax-id">M·36</span> <span class="ax-name">Materiales y reposición</span></td><td>Consumos por m², topes de reposición y stock para reparaciones futuras</td><td><span class="ax-ph ph4">Después</span></td></tr>
+            <tr><td><span class="ax-id">M·37</span> <span class="ax-name">Legales</span></td><td>Contratos firmados (seña, boleto, acta de posesión, reglamento), cambios de titular y cartas documento en la ficha</td><td><span class="ax-ph ph4">Después</span></td></tr>
+            <tr><td><span class="ax-id">M·38</span> <span class="ax-name">Alquileres y Comercial</span></td><td>Sus clientes, documentos y conversaciones en la misma ficha</td><td><span class="ax-ph ph4">Después</span></td></tr>
+            <tr><td><span class="ax-id">M·39</span> <span class="ax-name">Grabación y transcripción</span></td><td>Reuniones y llamadas grabadas con aviso, transcriptas, sin registrar precios ni pagos</td><td><span class="ax-ph ph4">Después</span></td></tr>
+            <tr><td><span class="ax-id">M·40</span> <span class="ax-name">Lo dicho contra lo firmado</span></td><td>Aviso cuando una conversación contradice un contrato</td><td><span class="ax-ph ph4">Después</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -1542,90 +1610,98 @@ h1,h2,h3{text-wrap:balance}
     <p class="intro">Importes en USD, IVA no incluido, pagaderos en pesos al dólar MEP del día de pago. Como en todos nuestros proyectos, la propuesta económica sale de un cálculo de retorno: lo que se paga tiene que poder cubrirse con el tiempo que el equipo recupera.</p>
     <div class="prices p3">
       <div class="price main">
-        <div class="p-label">Puesta en marcha · fase 1</div>
-        <div class="p-amount">USD 1.944<small>/ mes</small></div>
-        <div class="p-foot">18 cuotas iguales · total USD 35.000</div>
-        <div class="p-disc"><s>USD 45.500</s><span>23 % de descuento incluido</span></div>
-        <div class="p-foot" style="margin-top:14px">Postventa y Consorcios en la plataforma propia, la ficha del cliente, la migración y los 45 días de acompañamiento.</div>
+        <div class="p-label">Paso 1 · Bandeja única</div>
+        <div class="p-amount">A confirmar</div>
+        <div class="p-foot">En cuotas mensuales. Incluye la ficha mínima, la bandeja de todas las áreas, la respuesta sugerida con IA y los 45 días de acompañamiento.</div>
       </div>
       <div class="price">
-        <div class="p-label">Fee mensual</div>
-        <div class="p-amount">USD 490<small>/ mes</small></div>
-        <div class="p-foot">Copias de seguridad, monitoreo, actualizaciones y soporte de la plataforma.</div>
+        <div class="p-label">Paso 2 · Plataforma nueva</div>
+        <div class="p-amount">A confirmar</div>
+        <div class="p-foot">Se contrata cuando Canter quiera. Incluye la migración de la web actual. Lo hecho en el paso 1 no se vuelve a pagar.</div>
       </div>
       <div class="price">
-        <div class="p-label">Consumos variables</div>
-        <div class="p-amount">Por uso</div>
-        <div class="p-foot">Hosting, IA, WhatsApp y correo, aparte del fee. Las fases 2, 3 y 4 se cotizan aparte, al terminar la anterior.</div>
+        <div class="p-label">Postventa y lo que sigue</div>
+        <div class="p-amount">A confirmar</div>
+        <div class="p-foot">Cada área se cotiza al relevarla. Un solo fee mensual de USD 490 (copias de seguridad, monitoreo, actualizaciones y soporte). Hosting, IA, WhatsApp y correo, por uso.</div>
       </div>
     </div>
 
     <h3 style="margin-top:56px">Cuánto tiempo le devuelve la plataforma al equipo</h3>
-    <p class="intro" style="margin-top:8px">Cada fila es una tarea que hoy hacen Postventa, Consorcios y Dirección. Las cantidades marcadas <em>de la reunión</em> salen de lo que nos dijeron; las <em>estimadas</em> y los minutos de cada tarea son una estimación nuestra. Todo se puede cambiar: ponga los números de Canter y la cuenta se rehace sola.</p>
+    <p class="intro" style="margin-top:8px">Cada fila es una tarea que hoy hacen las áreas. Del paso 1 contamos Consorcios, que es el área que ya medimos, y los mensajes que llegan al área equivocada; el resto de las áreas se suma cuando tengamos sus volúmenes. Las cantidades marcadas <em>de la reunión</em> salen de lo que nos dijeron; las <em>estimadas</em> y los minutos de cada tarea son una estimación nuestra. Todo se puede cambiar: ponga los números de Canter y la cuenta se rehace sola.</p>
     <div class="roi">
       <div class="roi-bar-top">
         <div class="seg" role="group" aria-label="Escenario">
           <button type="button" data-sc="0.6" aria-pressed="true">Prudente</button>
           <button type="button" data-sc="1" aria-pressed="false">Probable</button>
         </div>
-        <label class="roi-tog"><input type="checkbox" id="roi-f2"> Sumar la fase 2 (WhatsApp de Consorcios)</label>
+        <div class="seg" role="group" aria-label="Paso" id="roi-prop">
+          <button type="button" data-p="c" aria-pressed="true">Paso 1</button>
+          <button type="button" data-p="all" aria-pressed="false">Con Postventa</button>
+        </div>
         <p class="roi-sc-note" id="roi-sc-note">Prudente: cuenta solo el 60% del ahorro de cada tarea.</p>
       </div>
       <div class="roi-head" aria-hidden="true"><span>Tarea</span><span>Cantidad</span><span>Min. hoy</span><span>Min. después</span><span>Ahorro</span></div>
-        <div class="roi-row" data-id="mail" data-f="1" data-u="dia">
-          <div class="roi-task"><b>Leer y responder mails de Postventa</b><span>Postventa: buscar garantía, titular, posesión y antecedentes de cada mail</span><span class="roi-tags"><span class="roi-ph">Fase 1</span><span class="roi-src dato">cantidad de la reunión</span></span></div>
-          <label class="roi-n"><span>Cantidad por día</span><input type="number" min="0" step="1" value="20" data-k="c" aria-label="Leer y responder mails de Postventa: cantidad por día"></label>
-          <label class="roi-n"><span>Min. hoy</span><input type="number" min="0" step="1" value="12" data-k="h" aria-label="Leer y responder mails de Postventa: minutos hoy"></label>
-          <label class="roi-n"><span>Min. después</span><input type="number" min="0" step="1" value="4" data-k="w" aria-label="Leer y responder mails de Postventa: minutos con la plataforma"></label>
+        <div class="roi-row" data-id="wa" data-f="c" data-u="dia">
+          <div class="roi-task"><b>Responder WhatsApp y mails de Consorcios</b><span>Consorcios: identificar la unidad, buscar el dato y contestar</span><span class="roi-tags"><span class="roi-ph">Paso 1</span><span class="roi-src">cantidad estimada</span></span></div>
+          <label class="roi-n"><span>Cantidad por día</span><input type="number" min="0" step="1" value="40" data-k="c" aria-label="Responder WhatsApp y mails de Consorcios: cantidad por día"></label>
+          <label class="roi-n"><span>Min. hoy</span><input type="number" min="0" step="1" value="6" data-k="h" aria-label="Responder WhatsApp y mails de Consorcios: minutos hoy"></label>
+          <label class="roi-n"><span>Min. después</span><input type="number" min="0" step="1" value="2" data-k="w" aria-label="Responder WhatsApp y mails de Consorcios: minutos con la plataforma"></label>
           <div class="roi-res"><b class="num" data-o="h">—</b><span>h/mes</span><i class="roi-bar"><i data-o="bar"></i></i></div>
         </div>
-        <div class="roi-row" data-id="turno" data-f="1" data-u="dia">
-          <div class="roi-task"><b>Coordinar turnos con propietarios</b><span>Coordinación: llamar, confirmar, avisar llegada o demora</span><span class="roi-tags"><span class="roi-ph">Fase 1</span><span class="roi-src dato">cantidad de la reunión</span></span></div>
-          <label class="roi-n"><span>Cantidad por día</span><input type="number" min="0" step="1" value="8" data-k="c" aria-label="Coordinar turnos con propietarios: cantidad por día"></label>
-          <label class="roi-n"><span>Min. hoy</span><input type="number" min="0" step="1" value="10" data-k="h" aria-label="Coordinar turnos con propietarios: minutos hoy"></label>
-          <label class="roi-n"><span>Min. después</span><input type="number" min="0" step="1" value="3" data-k="w" aria-label="Coordinar turnos con propietarios: minutos con la plataforma"></label>
+        <div class="roi-row" data-id="deriv" data-f="c" data-u="dia">
+          <div class="roi-task"><b>Reenviar mensajes que llegaron al área equivocada</b><span>Todas las áreas: reenviar, avisar a la otra área y volver a preguntarle al cliente</span><span class="roi-tags"><span class="roi-ph">Paso 1</span><span class="roi-src">cantidad estimada</span></span></div>
+          <label class="roi-n"><span>Cantidad por día</span><input type="number" min="0" step="1" value="10" data-k="c" aria-label="Reenviar mensajes que llegaron al área equivocada: cantidad por día"></label>
+          <label class="roi-n"><span>Min. hoy</span><input type="number" min="0" step="1" value="5" data-k="h" aria-label="Reenviar mensajes que llegaron al área equivocada: minutos hoy"></label>
+          <label class="roi-n"><span>Min. después</span><input type="number" min="0" step="1" value="1" data-k="w" aria-label="Reenviar mensajes que llegaron al área equivocada: minutos con la plataforma"></label>
           <div class="roi-res"><b class="num" data-o="h">—</b><span>h/mes</span><i class="roi-bar"><i data-o="bar"></i></i></div>
         </div>
-        <div class="roi-row" data-id="cierre" data-f="1" data-u="dia">
-          <div class="roi-task"><b>Controlar cierres</b><span>Coordinación: juntar fotos, detalle y conformidad de cada trabajo</span><span class="roi-tags"><span class="roi-ph">Fase 1</span><span class="roi-src dato">cantidad de la reunión</span></span></div>
-          <label class="roi-n"><span>Cantidad por día</span><input type="number" min="0" step="1" value="8" data-k="c" aria-label="Controlar cierres: cantidad por día"></label>
-          <label class="roi-n"><span>Min. hoy</span><input type="number" min="0" step="1" value="8" data-k="h" aria-label="Controlar cierres: minutos hoy"></label>
-          <label class="roi-n"><span>Min. después</span><input type="number" min="0" step="1" value="2" data-k="w" aria-label="Controlar cierres: minutos con la plataforma"></label>
-          <div class="roi-res"><b class="num" data-o="h">—</b><span>h/mes</span><i class="roi-bar"><i data-o="bar"></i></i></div>
-        </div>
-        <div class="roi-row" data-id="hist" data-f="1" data-u="dia">
-          <div class="roi-task"><b>Buscar la historia de una unidad</b><span>Todas las áreas: qué pasó, quién fue, qué se le dijo</span><span class="roi-tags"><span class="roi-ph">Fase 1</span><span class="roi-src">cantidad estimada</span></span></div>
+        <div class="roi-row" data-id="hist" data-f="b" data-u="dia">
+          <div class="roi-task"><b>Buscar la historia de una unidad</b><span>Todas las áreas: qué pasó, quién fue, qué se le dijo</span><span class="roi-tags"><span class="roi-ph">Paso 1</span><span class="roi-src">cantidad estimada</span></span></div>
           <label class="roi-n"><span>Cantidad por día</span><input type="number" min="0" step="1" value="15" data-k="c" aria-label="Buscar la historia de una unidad: cantidad por día"></label>
           <label class="roi-n"><span>Min. hoy</span><input type="number" min="0" step="1" value="10" data-k="h" aria-label="Buscar la historia de una unidad: minutos hoy"></label>
           <label class="roi-n"><span>Min. después</span><input type="number" min="0" step="1" value="1" data-k="w" aria-label="Buscar la historia de una unidad: minutos con la plataforma"></label>
           <div class="roi-res"><b class="num" data-o="h">—</b><span>h/mes</span><i class="roi-bar"><i data-o="bar"></i></i></div>
         </div>
-        <div class="roi-row" data-id="caja" data-f="1" data-u="mes">
-          <div class="roi-task"><b>Cargar facturas de caja chica</b><span>Equipos de campo: Monday a mano y papel</span><span class="roi-tags"><span class="roi-ph">Fase 1</span><span class="roi-src">cantidad estimada</span></span></div>
+        <div class="roi-row" data-id="mail" data-f="p" data-u="dia">
+          <div class="roi-task"><b>Leer y responder mails de Postventa</b><span>Postventa: buscar garantía, titular, posesión y antecedentes de cada mail</span><span class="roi-tags"><span class="roi-ph">Postventa · paso 3</span><span class="roi-src dato">cantidad de la reunión</span></span></div>
+          <label class="roi-n"><span>Cantidad por día</span><input type="number" min="0" step="1" value="20" data-k="c" aria-label="Leer y responder mails de Postventa: cantidad por día"></label>
+          <label class="roi-n"><span>Min. hoy</span><input type="number" min="0" step="1" value="12" data-k="h" aria-label="Leer y responder mails de Postventa: minutos hoy"></label>
+          <label class="roi-n"><span>Min. después</span><input type="number" min="0" step="1" value="4" data-k="w" aria-label="Leer y responder mails de Postventa: minutos con la plataforma"></label>
+          <div class="roi-res"><b class="num" data-o="h">—</b><span>h/mes</span><i class="roi-bar"><i data-o="bar"></i></i></div>
+        </div>
+        <div class="roi-row" data-id="turno" data-f="p" data-u="dia">
+          <div class="roi-task"><b>Coordinar turnos con propietarios</b><span>Coordinación: llamar, confirmar, avisar llegada o demora</span><span class="roi-tags"><span class="roi-ph">Postventa · paso 3</span><span class="roi-src dato">cantidad de la reunión</span></span></div>
+          <label class="roi-n"><span>Cantidad por día</span><input type="number" min="0" step="1" value="8" data-k="c" aria-label="Coordinar turnos con propietarios: cantidad por día"></label>
+          <label class="roi-n"><span>Min. hoy</span><input type="number" min="0" step="1" value="10" data-k="h" aria-label="Coordinar turnos con propietarios: minutos hoy"></label>
+          <label class="roi-n"><span>Min. después</span><input type="number" min="0" step="1" value="3" data-k="w" aria-label="Coordinar turnos con propietarios: minutos con la plataforma"></label>
+          <div class="roi-res"><b class="num" data-o="h">—</b><span>h/mes</span><i class="roi-bar"><i data-o="bar"></i></i></div>
+        </div>
+        <div class="roi-row" data-id="cierre" data-f="p" data-u="dia">
+          <div class="roi-task"><b>Controlar cierres</b><span>Coordinación: juntar fotos, detalle y conformidad de cada trabajo</span><span class="roi-tags"><span class="roi-ph">Postventa · paso 3</span><span class="roi-src dato">cantidad de la reunión</span></span></div>
+          <label class="roi-n"><span>Cantidad por día</span><input type="number" min="0" step="1" value="8" data-k="c" aria-label="Controlar cierres: cantidad por día"></label>
+          <label class="roi-n"><span>Min. hoy</span><input type="number" min="0" step="1" value="8" data-k="h" aria-label="Controlar cierres: minutos hoy"></label>
+          <label class="roi-n"><span>Min. después</span><input type="number" min="0" step="1" value="2" data-k="w" aria-label="Controlar cierres: minutos con la plataforma"></label>
+          <div class="roi-res"><b class="num" data-o="h">—</b><span>h/mes</span><i class="roi-bar"><i data-o="bar"></i></i></div>
+        </div>
+        <div class="roi-row" data-id="caja" data-f="p" data-u="mes">
+          <div class="roi-task"><b>Cargar facturas de caja chica</b><span>Equipos de campo: Monday a mano y papel</span><span class="roi-tags"><span class="roi-ph">Postventa · paso 3</span><span class="roi-src">cantidad estimada</span></span></div>
           <label class="roi-n"><span>Cantidad por mes</span><input type="number" min="0" step="1" value="60" data-k="c" aria-label="Cargar facturas de caja chica: cantidad por mes"></label>
           <label class="roi-n"><span>Min. hoy</span><input type="number" min="0" step="1" value="6" data-k="h" aria-label="Cargar facturas de caja chica: minutos hoy"></label>
           <label class="roi-n"><span>Min. después</span><input type="number" min="0" step="1" value="1" data-k="w" aria-label="Cargar facturas de caja chica: minutos con la plataforma"></label>
           <div class="roi-res"><b class="num" data-o="h">—</b><span>h/mes</span><i class="roi-bar"><i data-o="bar"></i></i></div>
         </div>
-        <div class="roi-row" data-id="cert" data-f="1" data-u="mes">
-          <div class="roi-task"><b>Armar el certificado de mano de obra</b><span>Postventa: cada 15 días, qué hizo cada chico y dónde</span><span class="roi-tags"><span class="roi-ph">Fase 1</span><span class="roi-src dato">cantidad de la reunión</span></span></div>
+        <div class="roi-row" data-id="cert" data-f="p" data-u="mes">
+          <div class="roi-task"><b>Armar el certificado de mano de obra</b><span>Postventa: cada 15 días, qué hizo cada chico y dónde</span><span class="roi-tags"><span class="roi-ph">Postventa · paso 3</span><span class="roi-src dato">cantidad de la reunión</span></span></div>
           <label class="roi-n"><span>Cantidad por mes</span><input type="number" min="0" step="1" value="2" data-k="c" aria-label="Armar el certificado de mano de obra: cantidad por mes"></label>
           <label class="roi-n"><span>Min. hoy</span><input type="number" min="0" step="1" value="180" data-k="h" aria-label="Armar el certificado de mano de obra: minutos hoy"></label>
           <label class="roi-n"><span>Min. después</span><input type="number" min="0" step="1" value="20" data-k="w" aria-label="Armar el certificado de mano de obra: minutos con la plataforma"></label>
           <div class="roi-res"><b class="num" data-o="h">—</b><span>h/mes</span><i class="roi-bar"><i data-o="bar"></i></i></div>
         </div>
-        <div class="roi-row" data-id="list" data-f="1" data-u="mes">
-          <div class="roi-task"><b>Armar el listado para facturar a consorcios</b><span>Postventa y Consorcios: antes del 20, exportando Monday a Excel</span><span class="roi-tags"><span class="roi-ph">Fase 1</span><span class="roi-src dato">cantidad de la reunión</span></span></div>
+        <div class="roi-row" data-id="list" data-f="p" data-u="mes">
+          <div class="roi-task"><b>Armar el listado para facturar a consorcios</b><span>Postventa y Consorcios: antes del 20, exportando Monday a Excel</span><span class="roi-tags"><span class="roi-ph">Postventa · paso 3</span><span class="roi-src dato">cantidad de la reunión</span></span></div>
           <label class="roi-n"><span>Cantidad por mes</span><input type="number" min="0" step="1" value="1" data-k="c" aria-label="Armar el listado para facturar a consorcios: cantidad por mes"></label>
           <label class="roi-n"><span>Min. hoy</span><input type="number" min="0" step="1" value="240" data-k="h" aria-label="Armar el listado para facturar a consorcios: minutos hoy"></label>
           <label class="roi-n"><span>Min. después</span><input type="number" min="0" step="1" value="30" data-k="w" aria-label="Armar el listado para facturar a consorcios: minutos con la plataforma"></label>
-          <div class="roi-res"><b class="num" data-o="h">—</b><span>h/mes</span><i class="roi-bar"><i data-o="bar"></i></i></div>
-        </div>
-        <div class="roi-row" data-id="wa" data-f="2" data-u="dia" hidden>
-          <div class="roi-task"><b>Responder WhatsApp de Consorcios</b><span>Consorcios: identificar la unidad, buscar el dato y contestar</span><span class="roi-tags"><span class="roi-ph">Fase 2</span><span class="roi-src">cantidad estimada</span></span></div>
-          <label class="roi-n"><span>Cantidad por día</span><input type="number" min="0" step="1" value="40" data-k="c" aria-label="Responder WhatsApp de Consorcios: cantidad por día"></label>
-          <label class="roi-n"><span>Min. hoy</span><input type="number" min="0" step="1" value="6" data-k="h" aria-label="Responder WhatsApp de Consorcios: minutos hoy"></label>
-          <label class="roi-n"><span>Min. después</span><input type="number" min="0" step="1" value="2" data-k="w" aria-label="Responder WhatsApp de Consorcios: minutos con la plataforma"></label>
           <div class="roi-res"><b class="num" data-o="h">—</b><span>h/mes</span><i class="roi-bar"><i data-o="bar"></i></i></div>
         </div>
       <div class="roi-out">
@@ -1639,16 +1715,16 @@ h1,h2,h3{text-wrap:balance}
       </div>
       <div class="roi-money">
         <label for="roi-cost">Costo mensual de una persona del equipo, con cargas, en USD<input type="number" id="roi-cost" min="0" step="50" placeholder="Ej.: 1.200" inputmode="numeric"></label>
-        <label for="roi-fee">Lo que paga Canter por mes en las 18 cuotas (cuota + fee), en USD<input type="number" id="roi-fee" min="0" step="50" placeholder="Ej.: 2.434" inputmode="numeric"></label>
+        <label for="roi-fee">Lo que pagaría Canter por mes (cuota + fee), en USD<input type="number" id="roi-fee" min="0" step="50" placeholder="Ej.: 2.434" inputmode="numeric"></label>
         <div class="roi-verdict" id="roi-verdict" aria-live="polite"><span>Valor del tiempo recuperado</span><b class="num" id="roi-val">—</b><small id="roi-vs">Cargue el costo de una persona para pasarlo a dólares.</small><div class="roi-meter" id="roi-meter" hidden><i id="roi-meter-fill"></i></div></div>
       </div>
       <div class="roi-not">
         <b>Lo que esta cuenta no incluye, y también vale</b>
         <ul>
           <li>Los reclamos que hoy no se pueden probar ante un juez: cada trabajo queda con fotos, detalle y conformidad.</li>
-          <li>Los mails que pasan las 48 h sin respuesta y el cliente que escribe a seis números.</li>
+          <li>El cliente que escribe a seis números y los mensajes que se pierden entre áreas.</li>
           <li>Lo que se pierde cuando rota una persona: el criterio queda en la plataforma y no en su cabeza.</li>
-          <li>Una licencia en Consorcios: el área sigue funcionando con la misma información.</li>
+          <li>Una ausencia en cualquier área: el resto sigue con la misma información.</li>
         </ul>
       </div>
     </div>
@@ -1657,13 +1733,13 @@ h1,h2,h3{text-wrap:balance}
       <div>
         <h3>Lo que necesitamos de Canter</h3>
         <ul>
-          <li>Exportación completa de la web de requerimientos, con fotos, o acceso a su base</li>
-          <li>Un usuario de Postventa en la web actual y acceso a la API del sistema de consorcios</li>
-          <li>Cuadro de garantías vigente, actas de posesión y manuales de uso tipo</li>
-          <li>Las carpetas que hoy usa Claude en Postventa (contratos y planillas de Reserva, MID y Harmonie)</li>
-          <li>El tablero de Monday que usa Administración para facturas y certificados</li>
-          <li>Responsables: uno en Postventa y uno en Consorcios, con su reemplazo</li>
+          <li>Los números de WhatsApp y las casillas de mail de cada área, y quién atiende cada uno</li>
+          <li>Un responsable por área, con su reemplazo</li>
+          <li>Un listado de contactos con su edificio y su unidad, del sistema de consorcios o de la web actual</li>
+          <li>Acceso a la API del sistema de consorcios, si existe, y un usuario en la web actual</li>
+          <li>Reglamentos, comunicados y las respuestas frecuentes de cada área</li>
           <li>Feedback diario durante los 45 días del lanzamiento</li>
+          <li>Para el paso 2: exportación completa de la web de requerimientos, con fotos, o acceso a su base</li>
         </ul>
       </div>
       <div>
@@ -1671,19 +1747,19 @@ h1,h2,h3{text-wrap:balance}
         <ul>
           <li>Mensajes de WhatsApp según la tarifa de Meta</li>
           <li>Consumo de IA (lo que cobra el proveedor de IA por uso)</li>
-          <li>Grabación de llamadas, si se suma en la fase 4 (costo por minuto)</li>
+          <li>Grabación de llamadas, si se suma más adelante (costo por minuto)</li>
           <li>Cambios en el sistema de consorcios que dependan de su desarrollador</li>
         </ul>
       </div>
       <div>
         <h3>Para validar</h3>
         <ul>
-          <li>Cómo se exportan los datos de la web actual y a nombre de quién están</li>
-          <li>Validez de la conformidad con token y audio, con el abogado de Canter</li>
-          <li>Si la fase 1 tiene que estar lista antes de la licencia prevista en Consorcios</li>
-          <li>Volumen real de mails, mensajes y reservas por semana</li>
-          <li>Plantillas de WhatsApp que hoy usan Postventa y Consorcios</li>
-          <li>Qué consorcio hace el piloto de la fase 2</li>
+          <li>Si el sistema de consorcios y la web de requerimientos tienen API, y qué dejan leer</li>
+          <li>Qué números son de WhatsApp Business y cómo se conectan a la bandeja sin cambiar de número</li>
+          <li>Volumen real de mails y WhatsApp por semana, por área</li>
+          <li>Plantillas de WhatsApp que hoy usa cada área</li>
+          <li>Cuándo conviene pasar de la web actual a la plataforma nueva</li>
+          <li>Para Postventa: validez de la conformidad con token y audio, con el abogado de Canter</li>
         </ul>
       </div>
     </div>
@@ -1694,10 +1770,10 @@ h1,h2,h3{text-wrap:balance}
 <section class="block" id="siguiente">
   <div class="wrap">
     <h2>Siguiente paso</h2>
-    <p class="intro">Una reunión con Dirección, Postventa y Consorcios para recorrer esta propuesta, confirmar el alcance de la fase 1 y ver cómo se exportan los datos actuales. Con eso cerramos precio y plazos y armamos el prototipo para validar con el equipo.</p>
+    <p class="intro">Una reunión con Dirección y un responsable de cada área para listar los números y las casillas que entran a la bandeja, ver quién atiende cada uno y confirmar si los sistemas actuales tienen API. Con eso cerramos precio y plazo del paso 1 y arrancamos.</p>
     <div class="cta">
       <div>
-        <h2>Revisemos la fase 1</h2>
+        <h2>Arranquemos por la bandeja única</h2>
         <p>Matías Lucero · mlucero@temacy.com · +54 9 351 258 5909</p>
       </div>
       <div class="btns">
@@ -1712,7 +1788,7 @@ h1,h2,h3{text-wrap:balance}
 
 <footer>
   <div class="wrap">
-    <span>temacy · Propuesta para Grupo Canter · borrador v3 · 01/12/2026</span>
+    <span>temacy · Propuesta para Grupo Canter · borrador v6 · 07/12/2026</span>
     <span>Los datos de las pantallas son de ejemplo.</span>
   </div>
 </footer>
@@ -1767,12 +1843,12 @@ h1,h2,h3{text-wrap:balance}
   tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t);});t.addEventListener('keydown',function(e){var k=e.key,j=null;if(k==='ArrowRight'||k==='ArrowDown')j=(i+1)%tabs.length;if(k==='ArrowLeft'||k==='ArrowUp')j=(i-1+tabs.length)%tabs.length;if(j!==null){e.preventDefault();sel(tabs[j]);tabs[j].focus();}});});
 
   var fmt=function(n,d){return n.toLocaleString('es-AR',{maximumFractionDigits:d||0});};
-  var sc=0.6,rowsEl=[].slice.call(document.querySelectorAll('.roi-row')),f2=document.getElementById('roi-f2');
+  var sc=0.6,rowsEl=[].slice.call(document.querySelectorAll('.roi-row')),prop='c';
   function num(el){return Math.max(0,+el.value||0);}
   function calc(){
     var tot=0,base=0,list=[];
     rowsEl.forEach(function(r){
-      var on=r.dataset.f==='1'||f2.checked;r.hidden=!on;
+      var on=prop==='all'||r.dataset.f==='b'||r.dataset.f===prop;r.hidden=!on;
       var c=num(r.querySelector('[data-k=c]')),h=num(r.querySelector('[data-k=h]')),w=Math.min(num(r.querySelector('[data-k=w]')),h);
       var per=r.dataset.u==='dia'?22:1,hrs=c*per*(h-w)*sc/60,bh=c*per*h/60;
       r._h=hrs;r.querySelector('[data-o=h]').textContent=fmt(hrs);
@@ -1784,7 +1860,7 @@ h1,h2,h3{text-wrap:balance}
     document.getElementById('roi-hs').textContent='de unas '+fmt(base)+' horas que hoy llevan estas tareas'+(base?' ('+fmt(tot/base*100)+'%)':'');
     var fte=tot/176;document.getElementById('roi-fte').textContent=fmt(fte,1);
     list.sort(function(a,b){return b.h-a.h;});
-    if(list.length&&tot>0){document.getElementById('roi-top').textContent=list[0].t;document.getElementById('roi-tops').textContent=fmt(list[0].h/tot*100)+'% del ahorro; le sigue '+list[1].t.toLowerCase();}
+    if(list.length&&tot>0){document.getElementById('roi-top').textContent=list[0].t;document.getElementById('roi-tops').textContent=fmt(list[0].h/tot*100)+'% del ahorro'+(list[1]?'; le sigue '+list[1].t.toLowerCase():'');}
     var cost=num(document.getElementById('roi-cost')),fee=num(document.getElementById('roi-fee')),val=fte*cost;
     var v=document.getElementById('roi-val'),vs=document.getElementById('roi-vs'),m=document.getElementById('roi-meter'),mf=document.getElementById('roi-meter-fill'),box=document.getElementById('roi-verdict');
     box.classList.remove('ok','short');m.hidden=true;
@@ -1795,7 +1871,8 @@ h1,h2,h3{text-wrap:balance}
     if(ratio>=1){box.classList.add('ok');vs.textContent='por mes. La cuota usa el '+fmt(fee/val*100)+'% de ese valor: se cubre '+fmt(ratio,1)+' veces.';}
     else{box.classList.add('short');vs.textContent='por mes. Cubre el '+fmt(ratio*100)+'% de la cuota con este escenario.';}
   }
-  document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){sc=+b.dataset.sc;document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});document.getElementById('roi-sc-note').textContent=sc<1?'Prudente: cuenta solo el 60% del ahorro de cada tarea.':'Probable: cuenta el ahorro completo de cada tarea.';calc();});});
+  document.querySelectorAll('#roi-prop button').forEach(function(b){b.addEventListener('click',function(){prop=b.dataset.p;document.querySelectorAll('#roi-prop button').forEach(function(x){x.setAttribute('aria-pressed',x===b);});calc();});});
+  document.querySelectorAll('.seg button[data-sc]').forEach(function(b){b.addEventListener('click',function(){sc=+b.dataset.sc;document.querySelectorAll('.seg button[data-sc]').forEach(function(x){x.setAttribute('aria-pressed',x===b);});document.getElementById('roi-sc-note').textContent=sc<1?'Prudente: cuenta solo el 60% del ahorro de cada tarea.':'Probable: cuenta el ahorro completo de cada tarea.';calc();});});
   document.querySelector('.roi').addEventListener('input',calc);
   calc();
 })();
